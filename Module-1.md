@@ -232,7 +232,7 @@ Following are some features of GitLab:
 * Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
 * More Spontaneous User interface and authentication features.
 * User Permission and Branch protection are enhanced.
-  
+
 GitHub: It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. A graphical web-based Git repository hosting service is called [GitHub]. It is the largest coding group on the planet. When you publish a piece of code or a project on GitHub, it gets a lot of attention. Programmers can find source codes in a variety of languages and make and monitor changes using Git, a command-line interface.
 Following are some features of GitHub: 
 * Specifies milestones and labels to the projects.
