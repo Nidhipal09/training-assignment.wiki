@@ -227,19 +227,19 @@ There is no particular command for forking the repository; instead, it is a serv
 ## GitLab and GitHub-
 GitLab: GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process.
 Following are some features of GitLab: 
-Open-source community edition repository management platform.
-Easy Maintaining of a repository on a server.
-Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
-More Spontaneous User interface and authentication features.
-User Permission and Branch protection are enhanced.
+* Open-source community edition repository management platform.
+* Easy Maintaining of a repository on a server.
+* Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
+* More Spontaneous User interface and authentication features.
+* User Permission and Branch protection are enhanced.
   
 GitHub: It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. A graphical web-based Git repository hosting service is called [GitHub]. It is the largest coding group on the planet. When you publish a piece of code or a project on GitHub, it gets a lot of attention. Programmers can find source codes in a variety of languages and make and monitor changes using Git, a command-line interface.
 Following are some features of GitHub: 
-Specifies milestones and labels to the projects.
-Comparison view between branches is allowed.
-GitHub Pages allows us to publish and host websites within GitHub.
-Syntax highlight feature.
-It allows third-party API integrations for bug tracking and cloud hosting.
+* Specifies milestones and labels to the projects.
+* Comparison view between branches is allowed.
+* GitHub Pages allows us to publish and host websites within GitHub.
+* Syntax highlight feature.
+* It allows third-party API integrations for bug tracking and cloud hosting.
 
 Both GitLab and GitHub are web-based repositories that help in code management and remote file sharing.
 Gitlab is more secure than Github. Github is less secure as security Dashboard, License Compliance is missing in GitHub.
