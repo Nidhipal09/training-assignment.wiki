@@ -245,6 +245,5 @@ Both GitLab and GitHub are web-based repositories that help in code management a
 Gitlab is more secure than Github. Github is less secure as security Dashboard, License Compliance is missing in GitHub.
 GitLab is open-source for community edition. GitHub is not open source.
 
- 
 
     
