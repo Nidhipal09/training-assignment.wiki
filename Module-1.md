@@ -254,7 +254,8 @@ GitLab is open-source for community edition. GitHub is not open source.
 ![WhatsApp Image 2023-01-20 at 11 42 23 AM](https://user-images.githubusercontent.com/89642500/214487371-b3c2fae1-ba22-46b5-9497-0923e6904389.jpeg)
 ![WhatsApp Image 2023-01-20 at 11 42 18 AM](https://user-images.githubusercontent.com/89642500/214487290-fd2ac978-6365-485e-a553-2d6d6122736f.jpeg)
 
-`import java.util.Scanner;
+```java
+import java.util.Scanner;
 
 public class AVL {
 
@@ -454,5 +455,6 @@ public class AVL {
     }
   }
 
-}`
+}
+```
 
