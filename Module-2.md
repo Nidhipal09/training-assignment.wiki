@@ -17,3 +17,5 @@ Serialization is a mechanism of converting the state of an object into a byte st
 ![](https://media.geeksforgeeks.org/wp-content/cdn-uploads/gq/2016/01/serialize-deserialize-java.png)
 
 
+
+
