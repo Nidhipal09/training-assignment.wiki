@@ -1,0 +1,17 @@
+# 25-01-2023
+
+## JavaBean class
+A JavaBean is just a standard. It is a regular Java class, except it follows certain conventions:
+
+1. All properties are private (use getters/setters).
+2. A public no-argument constructor.
+3. Implements Serializable.
+
+## Serializable interface
+Serializability of a class is enabled by the class implementing the java.io.Serializable interface. Classes that do not implement this interface will not have any of their state serialized or deserialized. The serialization interface has no methods or fields and serves only to identify the semantics of being serializable.
+
+Serializable objects can be written to streams, and hence files, object databases, anything really.
+
+"Serialization" -- a process that converts an instance into a stream of bytes. Those bytes can be stored in files, sent over a network connection, etc., and have enough information to allow a JVM (at least, one that knows about the object's type) to reconstruct the object later -- possibly in a different instance of the application, or even on a whole other machine!
+Serialization is a mechanism of converting the state of an object into a byte stream. Deserialization is the reverse process where the byte stream is used to recreate the actual Java object in memory. This mechanism is used to persist the object. The byte stream created is platform independent. So, the object serialized on one platform can be deserialized on a different platform. To make a Java object serializable we implement the java.io.Serializable interface.
+![](https://media.geeksforgeeks.org/wp-content/cdn-uploads/gq/2016/01/serialize-deserialize-java.png)
