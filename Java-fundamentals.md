@@ -52,20 +52,18 @@ The access level of a public modifier is everywhere. It can be accessed from wit
 
 # Arrays
 ### Arrays are used to store multiple values in a single variable, instead of declaring separate variables for each value.
-To declare an array, define the variable type with square brackets:  
-`String[] cars;`
+To declare an array, define the variable type with square brackets: `String[] cars;`
 
-We have now declared a variable that holds an array of strings. To insert values to it, you can place the values in a comma-separated list, inside curly braces:
-`String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};`
+We have now declared a variable that holds an array of strings. To insert values to it, you can place the values in a comma-separated list, inside curly braces: `String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};`
 
-**Access the Elements of an Array** - `cars[i]` //where i= 0-3 
+**Access the Elements of an Array** - `cars[i]` //where i= 0-3   
 **Change an Array Element** - `cars[i] = "Opel";`
 
 ## Multidimensional Arrays
-A multidimensional array is an array of arrays. Multidimensional arrays are useful when you want to store data as a tabular form, like a table with rows and columns.
-
+### A multidimensional array is an array of arrays. Multidimensional arrays are useful when you want to store data as a tabular form, like a table with rows and columns.
 `int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };`
-**Access Elements** - `myNumbers[1][2]`
+
+**Access Elements** - `myNumbers[1][2]`  
 **Change Element Values** - `myNumbers[1][2] = 9;`
 
 # Enums
@@ -78,10 +76,10 @@ To create an enum, use the enum keyword (instead of class or interface), and sep
   `HIGH`
 `}`
 
-You can access enum constants with the dot syntax:
+You can access enum constants with the dot syntax:  
 `Level myVar = Level.MEDIUM;`
 
-**Enum is short for "enumerations", which means "specifically listed".**
+**Enum is short for "enumerations", which means "specifically listed".**  
 The only difference is that enum constants are public, static and final (unchangeable - cannot be overridden).
 
 # Initialization Blocks
