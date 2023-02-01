@@ -67,10 +67,10 @@ class Main {
 }
 ```
 
-Output
-cobj is instance of Child
-cobj is instance of Parent
-cobj is instance of Object
+Output  
+cobj is instance of Child  
+cobj is instance of Parent  
+cobj is instance of Object   
 
 # Conditional
 There are three types of the conditional operator in Java
@@ -93,9 +93,9 @@ System.out.println((x<z || y>z) && x<y);
 }  
 ```
 
-Output
-true
-false 
+Output  
+true  
+false      
 
 ## Ternary Operator
 The ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. It can be used instead of the if-else statement.
@@ -119,7 +119,7 @@ System.out.println("The largest numbers is:  "+largestNumber);
 }  
 ```
 
-Output
+Output    
 The largest number is: 89
 
 ![](https://static.javatpoint.com/core/images/conditional-operator-in-java3.png)
@@ -158,13 +158,12 @@ public class arithop {
 }
 ```
 
-output
-
-Sum is: 16
-Difference is : 8
-Multiplied value is : 48
-Quotient is : 3
-Remainder is : 0
+output   
+Sum is: 16   
+Difference is : 8   
+Multiplied value is : 48   
+Quotient is : 3   
+Remainder is : 0    
 
 
 
