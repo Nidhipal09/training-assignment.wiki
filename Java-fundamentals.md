@@ -120,5 +120,83 @@ In Java, when we create an object of the class it occupies some space in the mem
 It is a special method that automatically gets called when an object is no longer used. When an object completes its life-cycle the garbage collector deletes that object and deallocates or releases the memory occupied by the object.
 The Java Object class provides the finalize() method that works the same as the destructor.
 
+# Class
+Everything in Java is associated with classes and objects, along with its attributes and methods. For example: in real life, a car is an object. The car has attributes, such as weight and color, and methods, such as drive and brake.
+
+### A Class is like an object constructor, or a "blueprint" for creating objects.
+
+## Create a Class
+To create a class, use the keyword class:
+
+Main.java
+Create a class named "Main" with a variable x:
+
+```java
+public class Main {
+  int x = 5;
+}
+```
+
+## Create an Object
+In Java, an object is created from a class. We have already created the class named Main, so now we can use this to create objects.
+
+To create an object of Main, specify the class name, followed by the object name, and use the keyword new:
+
+Create an object called "myObj" and print the value of x:
+
+```java
+public class Main {
+  int x = 5;
+
+  public static void main(String[] args) {
+    Main myObj = new Main();
+    System.out.println(myObj.x);
+  }
+}
+```
+
+# Interface
+An interface is a completely "abstract class" that is used to group related methods with empty bodies:
+
+### Java Interface also represents the IS-A relationship.
+
+## How to declare an interface?
+
+```java
+interface <interface_name>{  
+      
+    // declare constant fields  
+    // declare methods that abstract   
+    // by default.  
+}  
+```
+
+Interface fields are public, static and final by default, and the methods are public and abstract.
+
+![](https://static.javatpoint.com/images/interface.png)
+
+![](https://static.javatpoint.com/images/core/interfacerelation.jpg)
+
+Java Interface Example
+In this example, the Printable interface has only one method, and its implementation is provided in the A class.
+
+```java
+interface printable{  
+void print();  
+}  
+class A implements printable{  
+public void print(){System.out.println("Hello");}  
+  
+public static void main(String args[]){  
+A6 obj = new A6();  
+obj.print();  
+ }  
+}  
+```
+
+
+
+
+
 
 
