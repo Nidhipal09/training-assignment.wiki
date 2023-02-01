@@ -21,7 +21,7 @@ A class can also be defined as a blueprint from which you can create an individu
 
 # Inheritance
 ### Inheritance in Java is a mechanism in which one object acquires all the properties and behaviors of a parent object.
-The idea behind inheritance in Java is that you can create new [classes](https://www.javatpoint.com/object-and-class-in-java) that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
+The idea behind inheritance in Java is that you can create new classes that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
 
 **Inheritance represents the IS-A relationship which is also known as a parent-child relationship.**
 
@@ -53,9 +53,9 @@ class Programmer extends Employee{
 }  
 }  
 ```
-output:
-Programmer salary is:40000.0
-Bonus of programmer is:10000
+output:  
+Programmer salary is:40000.0  
+Bonus of programmer is:10000  
 
 ## Types of inheritance
 ![](https://static.javatpoint.com/images/core/typesofinheritance.jpg)
@@ -79,9 +79,9 @@ d.eat();
 }}  
 ```
 
-Output:
-barking...
-eating...
+Output:   
+barking...    
+eating...   
 
 ### Multilevel Inheritance
 
@@ -104,10 +104,10 @@ d.eat();
 }}  
 ```
 
-Output:
-weeping...
-barking...
-eating...
+Output:  
+weeping...   
+barking...  
+eating...    
 
 ### Hierarchical Inheritance
 When two or more classes inherits a single class, it is known as hierarchical inheritance. 
@@ -131,9 +131,9 @@ c.eat();
 }}  
 ```
 
-Output:
-meowing...
-eating...
+Output:   
+meowing...    
+eating...     
 
 ### Why multiple inheritance is not supported in java?
 Consider a scenario where A, B, and C are three classes. The C class inherits A and B classes. If A and B classes have the same method and you call it from child class object, there will be ambiguity to call the method of A or B class.
@@ -156,8 +156,8 @@ class C extends A,B{//suppose if it were
 }  
 ```
 
-output:
-Compile Time Error
+output:   
+Compile Time Error    
 
 # Polymorphism
 The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be displayed in more than one form. 
@@ -181,9 +181,9 @@ System.out.println(Adder.add(11,11,11));
 }}
 ```
 
-Output:
-22
-33
+Output:  
+22  
+33  
 
 2. By changing the data type
 In this example, we have created two methods that differs in data type. The first add method receives two integer arguments and second add method receives two double arguments.
@@ -199,9 +199,9 @@ System.out.println(Adder.add(11,11));
 System.out.println(Adder.add(12.3,12.6));  
 }}  
 ```
-Output:
-22
-24.9
+Output:   
+22   
+24.9   
 
 ## Method Overriding
 ### If subclass (child class) has the same method as declared in the parent class, it is known as method overriding in Java.
@@ -238,10 +238,10 @@ System.out.println("AXIS Rate of Interest: "+a.getRateOfInterest());
 }  
 ```
 
-Output:
-SBI Rate of Interest: 8
-ICICI Rate of Interest: 7
-AXIS Rate of Interest: 9
+Output:   
+SBI Rate of Interest: 8   
+ICICI Rate of Interest: 7   
+AXIS Rate of Interest: 9   
 
 # Abstraction
 ### Abstraction is a process of hiding the implementation details and showing only functionality to the user.
@@ -303,8 +303,8 @@ d.draw();
 }}  
 ```
 
-Output:
-drawing circle
+Output:   
+drawing circle   
 
 # Encapsulation
 ### Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines.
