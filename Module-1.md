@@ -9,9 +9,20 @@ It includes operating system settings, hardware configuration, software configur
 Git supports a command called git config that lets you get and set configuration variables that control all facets of how Git looks and operates. It is used to set Git configuration values on a global or local project level.
 
 Setting user.name and user.email are the necessary configuration options as your name and email will show up in your commit messages.
-### * Setting username- `git config --global user.name "Name"`
-### * Setting email id- `git config --global user.email  "email"`
-### * `git config -list  `- This command will list all your settings.
+### * Setting username- 
+```java
+git config --global user.name "Name"
+```
+
+### * Setting email id- 
+```java 
+git config --global user.email  "email"
+```
+
+### * This command will list all your settings.
+```java 
+git config -list
+```
 
 The git config command can accept arguments to specify the configuration level. The following configuration levels are available in the Git config.
 1. local- It is the default level in Git. Git config will write to a local level if no configuration option is given. 
@@ -30,18 +41,26 @@ It is used to record the changes in the repository. It is the next command after
 
 Commits are the snapshots of the project. Every commit is recorded in the master branch of the repository. We can recall the commits or revert it to the older version. Two different commits will never overwrite because each commit has its own commit-id. This commit-id is a cryptographic number created by SHA (Secure Hash Algorithm) algorithm.
 
-### `git commit`. 
+```java
+git commit
+``` 
 It will prompt a default editor and ask for a commit message. 
-### `git commit -a`. 
+
+```java
+git commit -a
+```
 The commit command also provides -a option to specify some commits. It is used to commit the snapshots of all changes. This option only consider already added files in Git. It will not commit the newly created files. 
-### `git commit -m` "Commit message." 
-The -m option of commit command lets you to write the commit message on the command line. 
+
+```java       
+git commit -m "commit message"
+```
+The -m option of the commit command lets you write the commit message on the command line. 
 
 # Stages of a file - Untracked, Staged, Tracked & Modified/Dirty
 1. **Tracked**: Tracked files are such files that are previously staged or committed.
 2. **Untracked**: Untracked files are such files that are not previously staged or committed.
 3. **Ignored**: Ignored files are such files that are explicitly ignored by git. We have to tell git to ignore such files.
-4. **Staged**: The file has been added to git's version control but changes have not been committed. Git-status is used to understand what stage the files in a repository are at.
+4. **Staged**: The file has been added to its version control but changes have not been committed. Git status is used to understand what stage the files in a repository are at.
 
 # .gitignore
 The term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git.
@@ -52,52 +71,87 @@ Now, to share it on Git, we have to commit it.
 # Diffing
 Git diff is a command-line utility. It's a multiuse Git command. When it is executed, it runs a diff function on Git data sources. These data sources can be files, branches, commits, and more. It is used to show changes between commits, commit, and working tree, etc.
 
-* **Scenerio1**: Track the changes that have not been staged.
-* **Scenerio2**: Track the changes that have staged but not committed.
-* **Scenerio3**: Track the changes after committing a file.
-* **Scenario4**: Track the changes between two commits.
+* **Scenario 1**: Track the changes that have not been staged.
+* **Scenario 2**: Track the changes that have been staged but not committed.
+* **Scenario 3**: Track the changes after committing a file.
+* **Scenario 4**: Track the changes between two commits.
 
-### `git diff <commit1> <commit2>  `. The git diff command lets track the changes between two commits. 
-### `git diff --staged  `. To check the staged changes, run the git diff command along with --staged option.
+```java
+git diff <commit1> <commit2>
+``` 
+The git diff command lets track the changes between two commits. 
+
+```java
+git diff --staged  
+```
+To check the staged changes, run the git diff command along with the --staged option.
 
 # Branching
-A branch is a version of the repository that diverges from the main working project. It is a feature available in most modern version control systems. A Git project can have more than one branch. These branches are a pointer to a snapshot of your changes. When you want to add a new feature or fix a bug, you spawn a new branch to summarize your changes. So, it is complex to merge the unstable code with the main code base and also facilitates you to clean up your future history before merging with the main branch.
+A branch is a version of the repository that diverges from the main working project. It is a feature available in most modern version control systems. A Git project can have more than one branch. These branches are a pointer to a snapshot of your changes. When you want to add a new feature or fix a bug, you spawn a new branch to summarize your changes. So, it is complex to merge the unstable code with the main code base and it also facilitates you to clean up your future history before merging with the main branch.
 
-**The master branch is a default branch in Git.** It is instantiated when first commit made on the project. When you make the first commit, you're given a master branch to the starting commit point. 
+**The master branch is a default branch in Git.** It is instantiated when the first commit is made on the project. When you make the first commit, you're given a master branch to the starting commit point. 
 
 The git branch command allows you to create, list, rename and delete branches.
 
-### Create Branch- `git branch  <branch name> `
-### List Branch- `git branch --list  `
-### Delete Branch- `git branch -d <branch name> ` 
-### Delete a Remote Branch- `git push origin -delete <branch name>  `
-### Switch Branch- `git checkout<branch name>  `
-### Rename Branch- `git branch -m <old branch name><new branch name>`
-### Merge Branch- `git merge <branch name>  `
+### Create Branch- 
+```java 
+git branch  <branch name>
+```
+### List Branch- 
+```java
+git branch --list  
+```
+
+### Delete Branch-
+```java    
+git branch -d <branch name>   
+```
+
+### Delete a Remote Branch-
+```java
+git push origin -delete <branch name>    
+``` 
+
+### Switch Branch- 
+```java
+git checkout<branch name>  
+```
+### Rename Branch- 
+```java 
+git branch -m <old branch name><new branch name>
+```
+### Merge Branch- 
+```java
+git merge <branch name>
+```
 
 # Log command
 Git log is a utility tool to review and read a history of everything that happens to a repository. Multiple options can be used with a git log to make history more specific.
 
 Generally, the git log is a record of commits. A git log contains the following data:
 
-A commit hash, which is a 40 character checksum data generated by SHA (Secure Hash Algorithm) algorithm. It is a unique number.
-**Commit Author metadata**: The information of authors such as author name and email.
-**Commit Date metadata**: It's a date timestamp for the time of the commit.
-**Commit title/message**: It is the overview of the commit given in the commit message.
+A commit hash is a 40-character checksum data generated by SHA (Secure Hash Algorithm) algorithm. It is a unique number.    
+**Commit Author metadata**: The information of authors such as author name and email.     
+**Commit Date metadata**: It's a date timestamp for the time of the commit.     
+**Commit title/message**: It is the overview of the commit given in the commit message.      
 
 _How to Exit the git log Command? Press the q (Q for quit). _
 
-### `git log --oneline`. 
+```java
+git log --oneline
+``` 
 So, usually we can say that the --oneline flag causes git log to display:
 One commit per line
 The first seven characters of the SHA
 The commit message
 
-### `git log --patch`. 
+```java
+git log --patch
+``` 
 We can say that the --patch flag is used to display:
 Modified files
 The location of the lines that you added or removed
-Specific changes that have been made.
+Specific changes have been made.
 
 **Filtering the Commit History**- We can filter the output according to our needs. It's a unique feature of Git. We can apply many filters like amount, date, author, and more on output. 
 1. By Amount: We can limit the number of output commit by using git log command. It is the most specific command. This command will remove the complexity if you are interested in fewer commits. 
@@ -109,47 +163,64 @@ Specific changes that have been made.
 The term reset stands for undoing changes. The git reset command is used to reset the changes. The git reset command has three core forms of invocation. These forms are as follows.
 ## Soft- 
 The soft option does not touch the index file or working tree at all, but it resets the Head as all options do. When the soft mode runs, the refs pointers updated, and the resets stop there. It will act as git amend command.
-### `git reset --soft commit-id`
+```java
+git reset --soft commit-id
+```
 ## Mixed- 
 A mixed option is a default option of the git reset command. If we would not pass any argument, then the git reset command considered as --mixed as default option. A mixed option updates the ref pointers. The staging area also reset to the state of a specified commit. The undone changes transferred to the working directory. 
-### `git reset --mixed  `
+```java
+git reset --mixed  
+```
 ## Hard- 
 It will first move the Head and update the index with the contents of the commits. It is the most direct, unsafe, and frequently used option. The --hard option changes the Commit History, and ref pointers are updated to the specified commit. Then, the Staging Index and Working Directory need to reset to match that of the specified commit. Any previously pending commits to the Staging Index and the Working Directory gets reset to match Commit Tree. It means any awaiting work will be lost.
-### `git reset --hard  `
+```java
+git reset --hard  
+```
 
 
 If we say in terms of Git, then Git is a tool that resets the current state of HEAD to a specified state. It is a sophisticated and versatile tool for undoing changes. It acts as a time machine for Git. You can jump up and forth between the various commits. 
 
 # Revert
 In Git, the term revert is used to revert some changes. The git revert command is used to apply revert operation. It is an undo type command. However, it is not a traditional undo alternative. It does not delete any data in this process; instead, it will create a new change with the opposite effect and thereby undo the specified commit. Generally, git revert is a commit. If you want to remove something from history then git revert is a wrong choice.
-### `git revert   `
+
+```java 
+git revert   
+```
 
 **< commit>**: The commit option is used to revert a commit. To revert a commit, we need the commit reference id. The git log command can access it.
-`git revert <commit-id>  `
+```java
+git revert <commit-id>  
+```
 **<edit>**: It is used to edit the commit message before reverting the commit. It is a default option in git revert command.
-`git revert -e <commit-id> `
+```java
+git revert -e <commit-id> 
+```
 
 # Cherry Pick
 Applying some commit from one branch into another branch. 
 In case you made a mistake and committed a change into the wrong branch, but do not want to merge the whole branch. You can revert the commit and apply it on another branch.
 
 Suppose you are working with a team of developers on a medium to large-sized project. Some changes proposed by another team member and you want to apply some of them to your main project, not all. Since managing the changes between several Git branches can become a complex task, and you don't want to merge a whole branch into another branch. You only need to pick one or two specific commits. To pick some changes into your main project branch from other branches is called cherry-picking.
-### `git cherry-pick <commit id>  `
+```java
+git cherry-pick <commit id>  
+```
 
 uses- 
-* **Scenerio1**: Accidently make a commit in a wrong branch.
-* **Scenario2**: Made the changes proposes by another team member.
+* **Scenario 1**: Accidently make a commit in the wrong branch.
+* **Scenario 2**: Made the changes proposed by another team member.
 
 # Merge conflicts- 
-The "git merge" command- The git merge command is used to merge the branches. It can be used in various context. Some are as follows:
-* **Scenario1**: To merge the specified commit to currently active branch
-* **Scenario2**: To merge commits into the master branch.
+The "git merge" command- The git merge command is used to merge the branches. It can be used in various contexts. Some are as follows:
+* **Scenario 1**: To merge the specified commit to the currently active branch
+* **Scenario 2**: To merge commits into the master branch.
 
 **Git Merge Conflict**- When two branches are trying to merge, and both are edited at the same time and in the same file, Git won't be able to identify which version is to take for changes. Such a situation is called merge conflict. If such a situation occurs, it stops just before the merge commit so that you can resolve the conflicts manually.
 
 **Resolve Conflict**: git mergetool- To resolve the conflict, it is necessary to know whether the conflict occurs and why it occurs. Git merge tool command is used to resolve the conflict.
 
-### `git rebase --continue`. 
+```java
+git rebase --continue
+``` 
 To resolve the conflict, enter in the insert mode by merely pressing I key and make changes as you want. Press the Esc key, to come out from insert mode. Type the: w! at the bottom of the editor to save and exit the changes. To accept the changes, use the rebase command.
 
 # Stashing
@@ -157,26 +228,41 @@ Sometimes you want to switch the branches, but you are working on an incomplete 
 
 Generally, the stash's meaning is "store something safely in a hidden place." The sense in Git is also the same for stash; Git temporarily saves your data safely without committing. 
 
-### `git stash  `
+```java
+git stash
+```
 
 # Remote
 In Git, the term remote is concerned with the remote repository. It is a shared repository that all team members use to exchange their changes. A remote repository is stored on a code hosting service like an internal server, GitHub, Subversion, and more.
 
 The developers can perform many operations with the remote server. These operations can be a clone, fetch, push, pull, and more.
 
-### `git remote`. 
+```java
+git remote
+``` 
 The git remote command allows accessing the connection between remote and local.
-### `git remote -v`. 
+```java
+git remote -v
+``` 
 To show the URLs that Git has stored as a short name.
-### `git remote add <short name><remote URL>`. 
+```java
+git remote add <short name><remote URL>
+``` 
 When we fetch a repository implicitly, git adds a remote for the repository. Also, we can explicitly add a remote for a repository. We can add a remote as a shot nickname or short name.
-### `git remote set-url <remote name><newURL>`. 
+```java
+git remote set-url <remote name><newURL>
+```
 We can change the URL of a remote repository. The git remote set command is used to change the URL of the repository.
 
 # Git push
 The push term refers to upload local repository content to a remote repository. Pushing is an act of transfer commits from your local repository to a remote repository. Pushing is capable of overwriting changes.
-### `git push <option> [<Remote URL><branch name>]`
-### `git push origin master  `. 
+```java
+git push <option> [<Remote URL><branch name>]
+```
+
+```java 
+git push origin master  
+``` 
 Generally, the term origin stands for the remote repository, and master is considered as the main branch. So, the entire statement "git push origin master" pushed the local content on the master branch of the remote location.
 
 # Git pull
@@ -184,7 +270,9 @@ The term pull is used to receive data from GitHub. It fetches and merges changes
 
 Pull request is a process for a developer to notify team members that they have completed a feature. Once their feature branch is ready, the developer files a pull request via their remote server account. Pull request announces all the team members that they need to review the code and merge it into the master branch.
 
-### `git pull <option> [<repository URL>]  `. 
+```java 
+git pull <option> [<repository URL>]  
+``` 
 The pull command is used to access the changes (commits)from a remote repository to the local repository. It updates the local branches with the remote-tracking branches. Remote tracking branches are branches that have been set up to push and pull from the remote repository. Generally, it is a collection of the fetch and merges command. First, it fetches the changes from remote and combined them with the local repository.
 
 # Merge Request
@@ -192,7 +280,10 @@ The concept of git merging is basically to merge multiple sequences of commits, 
 
 What happens is when we try to merge two branches, git takes two commit pointers and starts searching for a common base commit in those two specified bit branches. When git finds the common base commit it simply creates a “merge commit” automatically and merges each queued merge commit sequence.
 
-A git merge operation is performed by running the command ### `git merge <name of the branch to be merged>`
+A git merge operation is performed by running the command
+```java 
+git merge <name of the branch to be merged>
+```
 
 # GitLab and GitHub
 ## GitLab: 
