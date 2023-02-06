@@ -112,7 +112,7 @@ W
 
 ### Java FileInputStream example 2: read all characters
 
-```java  
+```java
 import java.io.FileInputStream;  
 public class DataStreamExample {  
      public static void main(String args[]){    
@@ -128,9 +128,10 @@ public class DataStreamExample {
         }  
 }
 }
+```
 
 Output:    
-Welcome to javaTpoint      
+Welcome to javaTpoint        
 
                          
 ## BufferedOutputStream
