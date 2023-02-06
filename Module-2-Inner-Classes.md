@@ -48,7 +48,7 @@ class TestMemberOuter1{
 }
 ```
 
-Output:
+Output:     
 data is 30
 
 ## Java Anonymous inner class
@@ -73,7 +73,7 @@ class TestAnonymousInner{
 }  
 ```
 
-output:
+output:     
 nice fruits
 
 ### Java anonymous inner class example using interface
@@ -92,7 +92,7 @@ class TestAnnonymousInner1{
 }  
 ```
 
-Output:
+Output:     
 nice fruits
 
 ## Java Local inner class
@@ -115,7 +115,7 @@ public class localInner1{
 }  
 ```
 
-Output:
+Output:     
 30
 
 ## Java static nested class
@@ -137,7 +137,7 @@ class TestOuter1{
 }  
 ```
 
-Output:
+Output:     
 data is 30
 
 ### Java static nested class example with a static method
@@ -155,5 +155,5 @@ public class TestOuter2{
 }  
 ```
 
-Output:
+Output:     
 data is 30
