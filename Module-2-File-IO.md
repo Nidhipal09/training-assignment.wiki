@@ -130,8 +130,9 @@ public class DataStreamExample {
 }
 
 Output:    
-Welcome to javaTpoint
+Welcome to javaTpoint      
 
+                         
 ## BufferedOutputStream
 Java BufferedOutputStream class is used for buffering an output stream. It internally uses buffer to store data. It adds more efficiency than to write data directly into a stream. So, it makes the performance fast.
 
