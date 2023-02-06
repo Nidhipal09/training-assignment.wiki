@@ -106,13 +106,12 @@ public class TryCatchExample1 {
       
 }  
 ```
-output
+output:    
 Exception in thread "main" java.lang.ArithmeticException: / by zero
 
 **There might be 100 lines of code after the exception. If the exception is not handled, all the code below the exception won't be executed.**
 
 ### Solution by exception handling
-TryCatchExample2.java
 
 ```java
 public class TryCatchExample2 {  
@@ -133,12 +132,9 @@ public class TryCatchExample2 {
 } 
 ``` 
 
-output
+output:   
 java.lang.ArithmeticException: / by zero
 rest of the code
-
-
-TryCatchExample3.java
 
 ```java
 public class TryCatchExample3 {  
@@ -161,7 +157,7 @@ public class TryCatchExample3 {
 }  
 ```
 
-Output
+Output:    
 java.lang.ArithmeticException: / by zero
 
 ```java
@@ -183,7 +179,7 @@ public class TryCatchExample5 {
 } 
 ``` 
 
-Output
+Output:     
 Can't divided by zero
 
 Example-
@@ -209,7 +205,7 @@ public class TryCatchExample8 {
 }  
 ```
 
-Output
+Output:      
 Exception in thread "main" java.lang.ArithmeticException: / by zero
 
 ## Java Catch Multiple Exceptions
@@ -247,7 +243,7 @@ public class MultipleCatchBlock {
 }  
 ```
 
-Output
+Output:      
 ArrayIndexOutOfBounds Exception occurs
 rest of the code
 
@@ -281,7 +277,7 @@ public class MultipleCatchBlock3 {
 }  
 ```
 
-Output
+Output:      
 Arithmetic Exception occurs
 rest of the code
 
@@ -314,7 +310,7 @@ public class MultipleCatchBlock {
 } 
 ``` 
 
-Output:
+Output:     
 Parent Exception occurs
 rest of the code
 
@@ -335,7 +331,7 @@ class MultipleCatchBlock5{
 }  
 ``` 
 
-Output:
+Output:    
 Compile-time error
 
 ## Java Nested try block
@@ -390,7 +386,7 @@ public class NestedTryBlock{
 }  
 ```
 
-Output:
+Output:     
 going to divide by 0
 java.lang.ArithmeticException: / by zero
 java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
@@ -432,15 +428,15 @@ public class TestFinallyBlock1{
     }    
 ```
 
-Output:
+Output:     
 Inside the try block
 finally block is always executed
 Exxception in thread "main" java.lang.ArithmeticException: / by zero
   at TestFinallyBlock1.main(TestFinallyBlock1.java:9) 
 
-## Java throw keyword
+# Java throw keyword
 
-The Java throw keyword is used to throw an exception explicitly.
+The Java throw keyword is used to **throw an exception explicitly**.
 
 We specify the exception object which is to be thrown. The Exception has some message with it that provides the error description. These exceptions may be related to user inputs, server, etc.
 
@@ -474,15 +470,16 @@ public class TestThrow2 {
         }   
         catch (FileNotFoundException e)   
         {  
-            e.printStackTrace();  
+            System.out.println(e);
         }  
         System.out.println("rest of the code...");    
   }    
 }    
 ```
 
-Output:
-![](https://static.javatpoint.com/core/images/java-throw-keyword2.png)
+Output:    
+java.io.FileNotFoundException
+rest of the code...
 
 # Java Exception Propagation
 An exception is first thrown from the top of the stack and if it is not caught, it drops down the call stack to the previous method. If not caught there, the exception again drops down to the previous method, and so on until they are caught or until they reach the very bottom of the call stack. This is called exception propagation.
@@ -508,7 +505,7 @@ class TestExceptionPropagation1{
 }  
 ```
 
-Output:
+Output:     
 exception handled
        normal flow...
 
@@ -517,7 +514,7 @@ exception handled
 # Java throws keyword
 The Java throws keyword is used to declare an exception. It gives an information to the programmer that there may occur an exception.
 
-Syntax of Java throws
+Syntax of Java throws     
 return_type method_name() throws exception_class_name{  
 //method code  
 }  
@@ -544,7 +541,7 @@ class Testthrows1{
 }  
 ```
 
-Output:
+Output:    
 exception handled
 normal flow...
 
@@ -601,8 +598,9 @@ public class TestCustomException1
 ```
 
 Output:
-![](https://static.javatpoint.com/core/images/java-custom-exception.png)
-
+Caught the exception
+Exception occurred: InvalidAgeException: age is not valid to vote
+rest of the code...
 
 
 
