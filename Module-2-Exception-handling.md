@@ -597,7 +597,7 @@ public class TestCustomException1
 }  
 ```
 
-Output:
+Output:    
 Caught the exception
 Exception occurred: InvalidAgeException: age is not valid to vote
 rest of the code...
