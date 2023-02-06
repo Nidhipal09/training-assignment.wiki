@@ -4,7 +4,7 @@ The equals() and hashcode() are the two important methods provided by the Object
 ## Java equals()
 In java equals() method is used **to compare equality of two Objects**. The equality can be compared in two ways:
 
-_**1. Shallow comparison:**_ The default implementation of equals method is defined in Java.lang.Object class which simply checks if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. Since Object class has no data members that define its state, it is also known as shallow comparison.
+_**1. Shallow comparison:**_ The default implementation of equals method is defined in Java.lang.Object class which simply checks if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. Since Object class has no data members that define its state, it is also known as shallow comparison.    
 _**2. Deep Comparison:**_ Suppose a class provides its own implementation of equals() method in order to compare the Objects of that class w.r.t state of the Objects. That means data members (i.e. fields) of Objects are to be compared with one another. Such Comparison based on data members is known as deep comparison.
 
 The java equals() is a method of lang.Object class, and it is used to compare two objects.
@@ -55,12 +55,13 @@ class Test_hash_equal{
 }  
 ```
 
-Output:
-a & b are equal variables, and their respective hash values are: 1965574029 & 1965574029
+Output:     
+a & b are equal variables, and their respective hash values are: 1965574029 & 1965574029    
 c & d are Un-equal variables, and their respective hash values are: 74113750 & 71933245
 
-# Collections- Collection framework, Collections classes, Iterator, Comparable and comparator is explained here:  
-
+# Collections- 
+Collection framework, Collections classes, Iterator, Comparable and comparator is explained here:  
+link- https://drive.google.com/file/d/1SzstOBPw-Pme-JvT3SBuzSudGe4SJqUc/view?usp=share_link
 
 # Collections Sorting
 
