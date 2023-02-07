@@ -61,7 +61,7 @@ c & d are Un-equal variables, and their respective hash values are: 74113750 & 7
 
 # Collections- 
 Collection framework, Collections classes, Iterator, Comparable and comparator is explained here:  
-link- https://drive.google.com/drive/folders/1LX6XE5P-zcjfVQIsyGC75S0xEASlOfhd?usp=share_link
+link- https://drive.google.com/file/d/1LdnX1OrFvImYuGM9GEa_q_jziQAS7Dd4/view?usp=share_link
 
 # Collections Sorting
 
