@@ -101,9 +101,8 @@ It is child interface of Collection.
 * If we want to represent a group of individual objects prior to processing then we should go for Queue.
 Ex: before sending a mail all mail id's we have to store somewhere and in which order we saved in the same order mail's should be delivered (First in First out) for this requirement Queue concept is the best choice.
 
-*All the above interfaces
-(Collection, List, Set, SortedSet, NavigableSet and Queue) meant for representing a group of individual objects.
-* If we want to represent a group of objects as key value pairs then we should go for Map Interface.
+_All the above interfaces (Collection, List, Set, SortedSet, NavigableSet and Queue) meant for representing a group of individual objects._
+_If we want to represent a group of objects as key value pairs then we should go for Map Interface._
 
 ### vii. Map:
 * Map is not the child interface of Collection.
@@ -164,10 +163,10 @@ class ArrayListExample {
 }
 ```
 
-Output
-[1, 2, 3, 4, 5]
-[1, 2, 3, 5]
-1 2 3 5 
+Output       
+[1, 2, 3, 4, 5]    
+[1, 2, 3, 5]   
+1 2 3 5     
 
 ## LinkedList- 
 This class is an implementation of the LinkedList data structure which is a linear data structure where the elements are not stored in contiguous locations and every element is a separate object with a data part and address part. The elements are linked using pointers and addresses. Each element is known as a node.
@@ -209,9 +208,9 @@ public class GFG {
 }
 ```
 
-Output
-[D, A, E, B, C]
-[A]
+Output        
+[D, A, E, B, C]   
+[A]   
 
 ## Stack- 
 The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
@@ -278,16 +277,16 @@ class Test
 }
 ```
 
-Output:
-Pop Operation:
-4
-3
-2
-1
-0
-Element on stack top: 4
-Element is found at position: 3
-Element not found
+Output:    
+Pop Operation:    
+4   
+3  
+2 
+1 
+0 
+Element on stack top: 4  
+Element is found at position: 3 
+Element not found 
 
 ## ArrayDeque- 
 It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
@@ -420,35 +419,35 @@ public class GGFG {
 }
 ```
 
-Output
-Element : 10
-Element : 20
-Element : 30
-Element : 40
-Element : 50
-Using clear() 
-Above elements are removed now
-Elements of deque using Iterator :
-291
-564
-24
-14
-Elements of deque in reverse order :
-14
-24
-564
-291
+Output   
+Element : 10 
+Element : 20 
+Element : 30 
+Element : 40 
+Element : 50 
+Using clear()  
+Above elements are removed now 
+Elements of deque using Iterator : 
+291 
+564 
+24 
+14  
+Elements of deque in reverse order : 
+14 
+24 
+564 
+291 
 
-Head Element using element(): 291
-Head Element using getFirst(): 291
-Last Element using getLast(): 14
+Head Element using element(): 291 
+Head Element using getFirst(): 291 
+Last Element using getLast(): 14 
 
-Array Size : 4
-Array elements :  291 564 24 14
-Head element : 291
-Head element poll : 291
-Head element remove : 2365
-The final array is: [984, 265, 564, 24, 14]
+Array Size : 4 
+Array elements :  291 564 24 14 
+Head element : 291 
+Head element poll : 291 
+Head element remove : 2365 
+The final array is: [984, 265, 564, 24, 14] 
 
 ## HashSet- 
 The HashSet class implements the Set interface, backed by a hash table which is actually a HashMap instance. No guarantee is made as to the iteration order of the set which means that the class does not guarantee the constant order of elements over time. This class permits the null element.
@@ -487,8 +486,8 @@ class CollectionObjectStorage {
 }
 ```
 
-Output:
-1
+Output:  
+1  
 
 ## HashMap- 
 HashMap<K, V> is a part of Java’s collection since Java 1.2. This class is found in java.util package. It provides the basic implementation of the Map interface of Java. It stores the data in (Key, Value) pairs, and you can access them by an index of another type (e.g. an Integer). One object is used as a key (index) to another object (value). If you try to insert the duplicate key, it will replace the element of the corresponding key.
@@ -539,10 +538,10 @@ public class GFG {
 }
 ```
 
-Output
-Size of map is:- 3
-{vaibhav=20, vishal=10, sachin=30}
-value for key "vishal" is:- 10
+Output   
+Size of map is:- 3 
+{vaibhav=20, vishal=10, sachin=30} 
+value for key "vishal" is:- 10 
 
 ## Comparable and Comparator in Java
 
@@ -607,16 +606,16 @@ class Main
 }
 ```
 
-Output: 
-Movies after sorting : 
+Output:    
+Movies after sorting :  
 
-Star Wars 8.7 1977
+Star Wars 8.7 1977 
 
-Empire Strikes Back 8.8 1980
+Empire Strikes Back 8.8 1980 
 
-Return of the Jedi 8.4 1983
+Return of the Jedi 8.4 1983  
 
-Force Awakens 8.3 2015
+Force Awakens 8.3 2015   
 
 Now, suppose we want to sort movies by their rating and names as well. When we make a collection element comparable(by having it implement Comparable), we get only one chance to implement the compareTo() method. The solution is using Comparator.
 
@@ -719,24 +718,24 @@ class Main
 }
 ```
 
-Output : 
-Sorted by rating
-8.3 Force Awakens 2015
-8.4 Return of the Jedi 1983
-8.7 Star Wars 1977
-8.8 Empire Strikes Back 1980
+Output :     
+Sorted by rating   
+8.3 Force Awakens 2015 
+8.4 Return of the Jedi 1983 
+8.7 Star Wars 1977  
+8.8 Empire Strikes Back 1980 
 
-Sorted by name
-Empire Strikes Back 8.8 1980
-Force Awakens 8.3 2015
-Return of the Jedi 8.4 1983
-Star Wars 8.7 1977
+Sorted by name   
+Empire Strikes Back 8.8 1980 
+Force Awakens 8.3 2015 
+Return of the Jedi 8.4 1983 
+Star Wars 8.7 1977   
 
-Sorted by year
-1977 8.7 Star Wars 
-1980 8.8 Empire Strikes Back 
-1983 8.4 Return of the Jedi 
-2015 8.3 Force Awakens
+Sorted by year   
+1977 8.7 Star Wars  
+1980 8.8 Empire Strikes Back  
+1983 8.4 Return of the Jedi  
+2015 8.3 Force Awakens 
  
 # Collections Sorting
 
