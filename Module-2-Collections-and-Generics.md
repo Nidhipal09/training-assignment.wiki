@@ -120,7 +120,8 @@ If we want to represent a group of key value pairs according to some sorting ord
 ![Screenshot_2020-05-15-10-32-27-732_com google android youtube](https://user-images.githubusercontent.com/89642500/217222699-1c52862b-776f-48d8-96df-e1b5adfce360.png)
 ![Screenshot_2020-05-15-10-32-47-896_com google android youtube](https://user-images.githubusercontent.com/89642500/217222726-b804bc81-e274-426a-bcb8-e7d55e92108a.png)
 
-## ArrayList- This class is found in [java.util](https://www.geeksforgeeks.org/java-util-package-java/) package. The main advantages of ArrayList are, if we declare an array then it’s needed to mention the size but in ArrayList, it is not needed to mention the size of ArrayList if you want to mention the size then you can do it.
+## ArrayList- 
+This class is found in java.util package. The main advantages of ArrayList are, if we declare an array then it’s needed to mention the size but in ArrayList, it is not needed to mention the size of ArrayList if you want to mention the size then you can do it.
 
 ```java
 // Java program to demonstrate the
@@ -212,7 +213,8 @@ Output
 [D, A, E, B, C]
 [A]
 
-## Stack- The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
+## Stack- 
+The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
 
 ```java
 // Java code for stack implementation
@@ -287,7 +289,8 @@ Element on stack top: 4
 Element is found at position: 3
 Element not found
 
-## ArrayDeque- It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
+## ArrayDeque- 
+It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
 
 ```java
 // Java program to Implement ArrayDeque in Java
