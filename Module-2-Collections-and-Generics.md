@@ -61,6 +61,678 @@ c & d are Un-equal variables, and their respective hash values are: 74113750 & 7
 
 # Collections- 
 
+## What is Collection?
+If we want to represent a group of individual objects as a single entity then we should go for Collection.
+
+## What is Collection Framework?
+It defines several classes and interfaces which can be used a group of objects as single entity.
+
+## 9-Key Interfaces of Collection Framework
+### i. Collection :
+* If we want to represent a group of individual objects as a single entity then we should go for Collection.
+* Collection interface defines the most common methods which are applicable for any Collection object.
+* In general collection interface is considered as root interface of Collection Framework.
+
+### ii. List:
+List is child interface of Collection.
+* If we want to represent a group of individual objects as a single entity where duplicates are allowed and insertion order preserved then we should go for List.
+
+### iii. Set:
+* It is the child interface of Collection.
+* If we want to represent a group of individual objects as a single entity where duplicates are not allowed and insertion order not preserved then we should go for Set.
+
+**Difference between List & Set**
+List
+* Duplicates are allowed
+* Insertion order preserved
+Set
+* Duplicates are not allowed
+* Insertion order not preserved
+
+iv. SortedSet:
+It is the child interface of Set.
+If we want to represent a group of individual objects as a single entity where duplicates are not allowed but all objects should be inserted according to some sorting orde then we should go for SortedSet.
+
+v. NavigableSet:
+* It is the child interface of SortedSet if defines several methods for navigation purposes.
+
+vi. Queue :
+It is child interface of Collection.
+* If we want to represent a group of individual objects prior to processing then we should go for Queue.
+Ex: before sending a mail all mail id's we have to store somewhere and in which order we saved in the same order mail's should be delivered (First in First out) for this requirement Queue concept is the best choice.
+
+*All the above interfaces
+(Collection, List, Set, SortedSet, NavigableSet and Queue) meant for representing a group of individual objects.
+* If we want to represent a group of objects as key value pairs then we should go for Map Interface.
+
+vii. Map:
+* Map is not the child interface of Collection.
+* If we want to represent a group of individual objects as key value pairs then should go for Map.
+Both key and value are objects, duplicated keys are not allowed but values can be duplicated
+
+viii. SortedMap:
+* It is the child interface of map.
+If we want to represent a group of key value pairs according to some sorting order of keys then we should go for SortedMap
+
+ix. NavigableMap:
+* It is the child interface of sorted map, it defines several utility methods for navigation purpose.
+
+![Screenshot_2020-05-15-10-32-27-732_com google android youtube](https://user-images.githubusercontent.com/89642500/217222699-1c52862b-776f-48d8-96df-e1b5adfce360.png)
+![Screenshot_2020-05-15-10-32-47-896_com google android youtube](https://user-images.githubusercontent.com/89642500/217222726-b804bc81-e274-426a-bcb8-e7d55e92108a.png)
+
+ArrayList- This class is found in [java.util](https://www.geeksforgeeks.org/java-util-package-java/) package. The main advantages of ArrayList are, if we declare an array then it’s needed to mention the size but in ArrayList, it is not needed to mention the size of ArrayList if you want to mention the size then you can do it.
+
+// Java program to demonstrate the
+// working of ArrayList in Java
+
+import java.io.*;
+import java.util.*;
+
+class ArrayListExample {
+	public static void main(String[] args)
+	{
+		// Size of the
+		// ArrayList
+		int n = 5;
+
+		// Declaring the ArrayList with
+		// initial size n
+		ArrayList<Integer> arrli
+			= new ArrayList<Integer>(n);
+
+		// Appending new elements at
+		// the end of the list
+		for (int i = 1; i <= n; i++)
+			arrli.add(i);
+
+		// Printing elements
+		System.out.println(arrli);
+
+		// Remove element at index 3
+		arrli.remove(3);
+
+		// Displaying the ArrayList
+		// after deletion
+		System.out.println(arrli);
+
+		// Printing elements one by one
+		for (int i = 0; i < arrli.size(); i++)
+			System.out.print(arrli.get(i) + " ");
+	}
+}
+
+Output
+[1, 2, 3, 4, 5]
+[1, 2, 3, 5]
+1 2 3 5 
+
+This class is an implementation of the [LinkedList data structure](https://www.geeksforgeeks.org/data-structures/linked-list/) which is a linear data structure where the elements are not stored in contiguous locations and every element is a separate object with a data part and address part. The elements are linked using pointers and addresses. Each element is known as a node.
+
+// Java Program to Demonstrate
+// Implementation of LinkedList
+// class
+
+// Importing required classes
+import java.util.*;
+
+// Main class
+public class GFG {
+
+	// Driver code
+	public static void main(String args[])
+	{
+		// Creating object of the
+		// class linked list
+		LinkedList<String> ll = new LinkedList<String>();
+
+		// Adding elements to the linked list
+		ll.add("A");
+		ll.add("B");
+		ll.addLast("C");
+		ll.addFirst("D");
+		ll.add(2, "E");
+
+		System.out.println(ll);
+
+		ll.remove("B");
+		ll.remove(3);
+		ll.removeFirst();
+		ll.removeLast();
+
+		System.out.println(ll);
+	}
+}
+
+Output
+[D, A, E, B, C]
+[A]
+
+Stack- The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
+
+// Java code for stack implementation
+
+import java.io.*;
+import java.util.*;
+
+class Test
+{
+	// Pushing element on the top of the stack
+	static void stack_push(Stack<Integer> stack)
+	{
+		for(int i = 0; i < 5; i++)
+		{
+			stack.push(i);
+		}
+	}
+	
+	// Popping element from the top of the stack
+	static void stack_pop(Stack<Integer> stack)
+	{
+		System.out.println("Pop Operation:");
+
+		for(int i = 0; i < 5; i++)
+		{
+			Integer y = (Integer) stack.pop();
+			System.out.println(y);
+		}
+	}
+
+	// Displaying element on the top of the stack
+	static void stack_peek(Stack<Integer> stack)
+	{
+		Integer element = (Integer) stack.peek();
+		System.out.println("Element on stack top: " + element);
+	}
+	
+	// Searching element in the stack
+	static void stack_search(Stack<Integer> stack, int element)
+	{
+		Integer pos = (Integer) stack.search(element);
+
+		if(pos == -1)
+			System.out.println("Element not found");
+		else
+			System.out.println("Element is found at position: " + pos);
+	}
+
+
+	public static void main (String[] args)
+	{
+		Stack<Integer> stack = new Stack<Integer>();
+
+		stack_push(stack);
+		stack_pop(stack);
+		stack_push(stack);
+		stack_peek(stack);
+		stack_search(stack, 2);
+		stack_search(stack, 6);
+	}
+}
+
+Output:
+
+Pop Operation:
+4
+3
+2
+1
+0
+Element on stack top: 4
+Element is found at position: 3
+Element not found
+
+ArrayDeque- It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
+
+// Java program to Implement ArrayDeque in Java
+//
+
+// Importing utility classes
+import java.util.*;
+
+// ArrayDequeDemo
+public class GGFG {
+	public static void main(String[] args)
+	{
+		// Creating and initializing deque
+		// Declaring object of integer type
+		Deque<Integer> de_que = new ArrayDeque<Integer>(10);
+
+		// Operations 1
+		// add() method
+
+		// Adding custom elements
+		// using add() method to insert
+		de_que.add(10);
+		de_que.add(20);
+		de_que.add(30);
+		de_que.add(40);
+		de_que.add(50);
+
+		// Iterating using for each loop
+		for (Integer element : de_que) {
+			// Print the corresponding element
+			System.out.println("Element : " + element);
+		}
+
+		// Operation 2
+		// clear() method
+		System.out.println("Using clear() ");
+
+		// Clearing all elements using clear() method
+		de_que.clear();
+
+		// Operations 3
+		// addFirst() method
+
+		// Inserting at the start
+		de_que.addFirst(564);
+		de_que.addFirst(291);
+
+		// Operation 4
+		// addLast() method
+		// Inserting at end
+		de_que.addLast(24);
+		de_que.addLast(14);
+
+		// Display message
+		System.out.println(
+			"Above elements are removed now");
+
+		// Iterators
+
+		// Display message
+		System.out.println(
+			"Elements of deque using Iterator :");
+
+		for (Iterator itr = de_que.iterator();
+			itr.hasNext();) {
+			System.out.println(itr.next());
+		}
+
+		// descendingIterator()
+		// To reverse the deque order
+		System.out.println(
+			"Elements of deque in reverse order :");
+
+		for (Iterator dItr = de_que.descendingIterator();
+			dItr.hasNext();) {
+			System.out.println(dItr.next());
+		}
+
+		// Operation 5
+		// element() method : to get Head element
+		System.out.println(
+			"\nHead Element using element(): "
+			+ de_que.element());
+
+		// Operation 6
+		// getFirst() method : to get Head element
+		System.out.println("Head Element using getFirst(): "
+						+ de_que.getFirst());
+
+		// Operation 7
+		// getLast() method : to get last element
+		System.out.println("Last Element using getLast(): "
+						+ de_que.getLast());
+
+		// Operation 8
+		// toArray() method :
+		Object[] arr = de_que.toArray();
+		System.out.println("\nArray Size : " + arr.length);
+
+		System.out.print("Array elements : ");
+
+		for (int i = 0; i < arr.length; i++)
+			System.out.print(" " + arr[i]);
+
+		// Operation 9
+		// peek() method : to get head
+		System.out.println("\nHead element : "
+						+ de_que.peek());
+
+		// Operation 10
+		// poll() method : to get head
+		System.out.println("Head element poll : "
+						+ de_que.poll());
+
+		// Operation 11
+		// push() method
+		de_que.push(265);
+		de_que.push(984);
+		de_que.push(2365);
+
+		// Operation 12
+		// remove() method : to get head
+		System.out.println("Head element remove : "
+						+ de_que.remove());
+
+		System.out.println("The final array is: " + de_que);
+	}
+}
+
+output: 
+Output
+Element : 10
+Element : 20
+Element : 30
+Element : 40
+Element : 50
+Using clear() 
+Above elements are removed now
+Elements of deque using Iterator :
+291
+564
+24
+14
+Elements of deque in reverse order :
+14
+24
+564
+291
+
+Head Element using element(): 291
+Head Element using getFirst(): 291
+Last Element using getLast(): 14
+
+Array Size : 4
+Array elements :  291 564 24 14
+Head element : 291
+Head element poll : 291
+Head element remove : 2365
+The final array is: [984, 265, 564, 24, 14]
+
+HashSet- The HashSet class implements the [Set interface](https://www.geeksforgeeks.org/set-in-java/), backed by a hash table which is actually a [HashMap](https://www.geeksforgeeks.org/java-util-hashmap-in-java/) instance. No guarantee is made as to the iteration order of the set which means that the class does not guarantee the constant order of elements over time. This class permits the null element.
+
+// Java program to illustrate the concept
+// of Collection objects storage in a HashSet
+import java.io.*;
+import java.util.*;
+
+class CollectionObjectStorage {
+	
+	public static void main(String[] args)
+	{
+		// Instantiate an object of HashSet
+		HashSet<ArrayList> set = new HashSet<>();
+
+		// create ArrayList list1
+		ArrayList<Integer> list1 = new ArrayList<>();
+
+		// create ArrayList list2
+		ArrayList<Integer> list2 = new ArrayList<>();
+
+		// Add elements using add method
+		list1.add(1);
+		list1.add(2);
+		list2.add(1);
+		list2.add(2);
+		set.add(list1);
+		set.add(list2);
+
+		// print the set size to understand the
+		// internal storage of ArrayList in Set
+		System.out.println(set.size());
+	}
+}
+Output:
+1
+
+HashMap- HashMap<K, V> is a part of Java’s collection since Java 1.2. This class is found in java.util package. It provides the basic implementation of the Map interface of Java. It stores the data in (Key, Value) pairs, and you can access them by an index of another type (e.g. an Integer). One object is used as a key (index) to another object (value). If you try to insert the duplicate key, it will replace the element of the corresponding key.
+
+// Java program to illustrate HashMap class of java.util
+// package
+
+// Importing HashMap class
+import java.util.HashMap;
+
+// Main class
+public class GFG {
+
+	// Main driver method
+	public static void main(String[] args)
+	{
+		// Create an empty hash map by declaring object
+		// of string and integer type
+		HashMap<String, Integer> map = new HashMap<>();
+
+		// Adding elements to the Map
+		// using standard put() method
+		map.put("vishal", 10);
+		map.put("sachin", 30);
+		map.put("vaibhav", 20);
+
+		// Print size and content of the Map
+		System.out.println("Size of map is:- "
+						+ map.size());
+
+		// Printing elements in object of Map
+		System.out.println(map);
+
+		// Checking if a key is present and if
+		// present, print value by passing
+		// random element
+		if (map.containsKey("vishal")) {
+
+			// Mapping
+			Integer a = map.get("vishal");
+
+			// Printing value for the corresponding key
+			System.out.println("value for key"
+							+ " \"vishal\" is:- " + a);
+		}
+	}
+}
+
+Output
+Size of map is:- 3
+{vaibhav=20, vishal=10, sachin=30}
+value for key "vishal" is:- 10
+
+Comparable and Comparator in Java
+
+Java provides two interfaces to sort objects using data members of the class: 
+ 
+
+Comparable
+
+Using Comparable Interface
+
+A comparable object is capable of comparing itself with another object. The class itself must implements the java.lang.Comparable interface to compare its instances. 
+// A Java program to demonstrate use of Comparable
+import java.io.*;
+import java.util.*;
+
+// A class 'Movie' that implements Comparable
+class Movie implements Comparable<Movie>
+{
+	private double rating;
+	private String name;
+	private int year;
+
+	// Used to sort movies by year
+	public int compareTo(Movie m)
+	{
+		return this.year - m.year;
+	}
+
+	// Constructor
+	public Movie(String nm, double rt, int yr)
+	{
+		this.name = nm;
+		this.rating = rt;
+		this.year = yr;
+	}
+
+	// Getter methods for accessing private data
+	public double getRating() { return rating; }
+	public String getName() { return name; }
+	public int getYear()	 { return year; }
+}
+
+// Driver class
+class Main
+{
+	public static void main(String[] args)
+	{
+		ArrayList<Movie> list = new ArrayList<Movie>();
+		list.add(new Movie("Force Awakens", 8.3, 2015));
+		list.add(new Movie("Star Wars", 8.7, 1977));
+		list.add(new Movie("Empire Strikes Back", 8.8, 1980));
+		list.add(new Movie("Return of the Jedi", 8.4, 1983));
+
+		Collections.sort(list);
+
+		System.out.println("Movies after sorting : ");
+		for (Movie movie: list)
+		{
+			System.out.println(movie.getName() + " " +
+							movie.getRating() + " " +
+							movie.getYear());
+		}
+	}
+}
+Output: 
+ 
+
+Movies after sorting : 
+
+Star Wars 8.7 1977
+
+Empire Strikes Back 8.8 1980
+
+Return of the Jedi 8.4 1983
+
+Force Awakens 8.3 2015
+
+Now, suppose we want to sort movies by their rating and names as well. When we make a collection element comparable(by having it implement Comparable), we get only one chance to implement the compareTo() method. The solution is using [Comparator.](https://www.geeksforgeeks.org/comparator-interface-java/)
+
+
+Comparator
+Unlike Comparable, Comparator is external to the element type we are comparing. It’s a separate class. We create multiple separate classes (that implement Comparator) to compare by different members.
+//A Java program to demonstrate Comparator interface
+import java.io.*;
+import java.util.*;
+
+// A class 'Movie' that implements Comparable
+class Movie implements Comparable<Movie>
+{
+	private double rating;
+	private String name;
+	private int year;
+
+	// Used to sort movies by year
+	public int compareTo(Movie m)
+	{
+		return this.year - m.year;
+	}
+
+	// Constructor
+	public Movie(String nm, double rt, int yr)
+	{
+		this.name = nm;
+		this.rating = rt;
+		this.year = yr;
+	}
+
+	// Getter methods for accessing private data
+	public double getRating() { return rating; }
+	public String getName() { return name; }
+	public int getYear()	 { return year; }
+}
+
+// Class to compare Movies by ratings
+class RatingCompare implements Comparator<Movie>
+{
+	public int compare(Movie m1, Movie m2)
+	{
+		if (m1.getRating() < m2.getRating()) return -1;
+		if (m1.getRating() > m2.getRating()) return 1;
+		else return 0;
+	}
+}
+
+// Class to compare Movies by name
+class NameCompare implements Comparator<Movie>
+{
+	public int compare(Movie m1, Movie m2)
+	{
+		return m1.getName().compareTo(m2.getName());
+	}
+}
+
+// Driver class
+class Main
+{
+	public static void main(String[] args)
+	{
+		ArrayList<Movie> list = new ArrayList<Movie>();
+		list.add(new Movie("Force Awakens", 8.3, 2015));
+		list.add(new Movie("Star Wars", 8.7, 1977));
+		list.add(new Movie("Empire Strikes Back", 8.8, 1980));
+		list.add(new Movie("Return of the Jedi", 8.4, 1983));
+
+		// Sort by rating : (1) Create an object of ratingCompare
+		//				 (2) Call Collections.sort
+		//				 (3) Print Sorted list
+		System.out.println("Sorted by rating");
+		RatingCompare ratingCompare = new RatingCompare();
+		Collections.sort(list, ratingCompare);
+		for (Movie movie: list)
+			System.out.println(movie.getRating() + " " +
+							movie.getName() + " " +
+							movie.getYear());
+
+
+		// Call overloaded sort method with RatingCompare
+		// (Same three steps as above)
+		System.out.println("\nSorted by name");
+		NameCompare nameCompare = new NameCompare();
+		Collections.sort(list, nameCompare);
+		for (Movie movie: list)
+			System.out.println(movie.getName() + " " +
+							movie.getRating() + " " +
+							movie.getYear());
+
+		// Uses Comparable to sort by year
+		System.out.println("\nSorted by year");
+		Collections.sort(list);
+		for (Movie movie: list)
+			System.out.println(movie.getYear() + " " +
+							movie.getRating() + " " +
+							movie.getName()+" ");
+	}
+}
+
+Output : 
+
+Sorted by rating
+8.3 Force Awakens 2015
+8.4 Return of the Jedi 1983
+8.7 Star Wars 1977
+8.8 Empire Strikes Back 1980
+
+Sorted by name
+Empire Strikes Back 8.8 1980
+Force Awakens 8.3 2015
+Return of the Jedi 8.4 1983
+Star Wars 8.7 1977
+
+Sorted by year
+1977 8.7 Star Wars 
+1980 8.8 Empire Strikes Back 
+1983 8.4 Return of the Jedi 
+2015 8.3 Force Awakens
+ 
+
+
+
+
+
+
+
+
+
+
 
 # Collections Sorting
 
@@ -164,6 +836,13 @@ Mukesh
 Saurav
 Tahir
 Viru
+
+
+
+
+
+
+
 
 # Generics
   
