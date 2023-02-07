@@ -80,10 +80,10 @@ Output:
 New thread created
 
 ### Some Built-in Java Functional Interfaces
-**Runnable** –> This interface only contains the run() method.
-**Comparable** –> This interface only contains the compareTo() method.
-**ActionListener** –> This interface only contains the actionPerformed() method.
-**Callable** –> This interface only contains the call() method.
+**Runnable** –> This interface only contains the run() method.         
+**Comparable** –> This interface only contains the compareTo() method.    
+**ActionListener** –> This interface only contains the actionPerformed() method.    
+**Callable** –> This interface only contains the call() method.    
 
 Java SE 8 included four main kinds of functional interfaces which can be applied in multiple situations. These are:
 * Consumer
