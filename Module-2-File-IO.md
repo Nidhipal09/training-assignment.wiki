@@ -66,7 +66,7 @@ public class FileOutputStreamExample {
     public static void main(String args[]){    
            try{    
              FileOutputStream fout=new FileOutputStream("D:\\testout.txt");    
-             String s="Welcome to javaTpoint.";    
+             String s="Welcome";    
              byte b[]=s.getBytes();//converting string into byte array    
              fout.write(b);    
              fout.close();    
@@ -80,7 +80,7 @@ Output:
 Success...
 
 testout.txt   
-Welcome to javaTpoint.
+Welcome.
 
 
 ## FileInputStream
@@ -105,7 +105,7 @@ public class DataStreamExample {
 ```
 
 Note: Before running the code, a text file named as "testout.txt" is required to be created. In this file, we are having following content:   
-Welcome to javatpoint.
+Welcome
 
 Output:   
 W
@@ -131,7 +131,7 @@ public class DataStreamExample {
 ```
 
 Output:    
-Welcome to javaTpoint        
+Welcome         
 
                          
 ## BufferedOutputStream
@@ -143,7 +143,7 @@ public class BufferedOutputStreamExample{
 public static void main(String args[])throws Exception{    
      FileOutputStream fout=new FileOutputStream("D:\\testout.txt");    
      BufferedOutputStream bout=new BufferedOutputStream(fout);    
-     String s="Welcome to javaTpoint.";    
+     String s="Welcome";    
      byte b[]=s.getBytes();    
      bout.write(b);    
      bout.flush();    
@@ -158,7 +158,7 @@ Output:
 Success
 
 testout.txt
-Welcome to javaTpoint.
+Welcome
 
 
 ## BufferedInputStream
@@ -183,10 +183,10 @@ public class BufferedInputStreamExample{
 ```
 
 Here, we are assuming that you have following data in "testout.txt" file:    
-javaTpoint
+Welcome
 
 Output:    
-javaTpoint
+Welcome
 
 
 ## Java FileWriter Class
