@@ -26,7 +26,7 @@ public class Main {
 }
 ```
 ​
-output:
+output:    
 5
 9
 8
@@ -56,7 +56,7 @@ class Test {
 }
 ```
 
-output:
+output:    
 New thread created
 
 Java 8 onwards, we can assign lambda expression to its functional interface object like this:
@@ -76,7 +76,7 @@ class Test {
 }
 ```
 
-Output
+Output:     
 New thread created
 
 ### Some Built-in Java Functional Interfaces
@@ -94,7 +94,8 @@ Java SE 8 included four main kinds of functional interfaces which can be applied
 # 1. Consumer 
 The consumer interface of the functional interface is the one that accepts only one argument or a gentrified argument. The consumer interface has no return value. It returns nothing.
 
-## Bi-Consumer – Bi-Consumer is the most exciting variant of the Consumer interface. The consumer interface takes only one argument, but on the other side, the Bi-Consumer interface takes two arguments. Both, Consumer and Bi-Consumer have no return value. It also returns nothing just like the Consumer interface. It is used in iterating through the entries of the map. 
+## Bi-Consumer – 
+Bi-Consumer is the most exciting variant of the Consumer interface. The consumer interface takes only one argument, but on the other side, the Bi-Consumer interface takes two arguments. Both, Consumer and Bi-Consumer have no return value. It also returns nothing just like the Consumer interface. It is used in iterating through the entries of the map. 
 
 ### Syntax / Prototype of Consumer Functional Interface – 
 Consumer<Integer> consumer = (value) -> System.out.println(value);
@@ -104,7 +105,8 @@ This implementation of the Java Consumer functional interface prints the value p
 # 2. Predicate 
 In scientific logic, a function that accepts an argument and, in return, generates a boolean value as an answer is known as a predicate. Similarly, in the java programming language, a predicate functional interface of java is a type of function which accepts a single value or argument and does some sort of processing on it, and returns a boolean (True/ False) answer. The implementation of the Predicate functional interface also encapsulates the logic of filtering (a process that is used to filter stream components on the base of a provided predicate) in Java.
 
-## Bi-Predicate – Bi-Predicate is also an extension of the Predicate functional interface, which, instead of one, takes two arguments, does some processing, and returns the boolean value.
+## Bi-Predicate – 
+Bi-Predicate is also an extension of the Predicate functional interface, which, instead of one, takes two arguments, does some processing, and returns the boolean value.
 
 ### Syntax of Predicate Functional Interface – 
 public interface Predicate<T> {
@@ -117,7 +119,8 @@ Predicate predicate = (value) -> value != null;
 # 3. Function  
 A function is a type of functional interface in Java that receives only a single argument and returns a value after the required processing.
 
-## Bi-Function – The Bi-Function is substantially related to a Function. Besides, it takes two arguments, whereas Function accepts one argument. 
+## Bi-Function – 
+The Bi-Function is substantially related to a Function. Besides, it takes two arguments, whereas Function accepts one argument. 
 
 ### The prototype and syntax of Bi-Function is given below –
 @FunctionalInterface
@@ -129,7 +132,8 @@ public interface BiFunction<T, U, R>
 
 In the above code of interface, T, U are the inputs, and there is only one output that is R
 
-## Unary Operator and Binary Operator – There are also two other functional interfaces which are named as Unary Operator and Binary Operator. They both extend the Function and Bi-Function, respectively.
+## Unary Operator and Binary Operator – 
+There are also two other functional interfaces which are named as Unary Operator and Binary Operator. They both extend the Function and Bi-Function, respectively.
 
 The prototype of the Unary Operator and Binary Operator is given below –
 
