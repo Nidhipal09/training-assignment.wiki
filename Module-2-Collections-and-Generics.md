@@ -89,14 +89,14 @@ Set
 * Duplicates are not allowed
 * Insertion order not preserved
 
-iv. SortedSet:
+### iv. SortedSet:
 It is the child interface of Set.
 If we want to represent a group of individual objects as a single entity where duplicates are not allowed but all objects should be inserted according to some sorting orde then we should go for SortedSet.
 
-v. NavigableSet:
+### v. NavigableSet:
 * It is the child interface of SortedSet if defines several methods for navigation purposes.
 
-vi. Queue :
+### vi. Queue :
 It is child interface of Collection.
 * If we want to represent a group of individual objects prior to processing then we should go for Queue.
 Ex: before sending a mail all mail id's we have to store somewhere and in which order we saved in the same order mail's should be delivered (First in First out) for this requirement Queue concept is the best choice.
@@ -105,23 +105,24 @@ Ex: before sending a mail all mail id's we have to store somewhere and in which 
 (Collection, List, Set, SortedSet, NavigableSet and Queue) meant for representing a group of individual objects.
 * If we want to represent a group of objects as key value pairs then we should go for Map Interface.
 
-vii. Map:
+### vii. Map:
 * Map is not the child interface of Collection.
 * If we want to represent a group of individual objects as key value pairs then should go for Map.
 Both key and value are objects, duplicated keys are not allowed but values can be duplicated
 
-viii. SortedMap:
+### viii. SortedMap:
 * It is the child interface of map.
 If we want to represent a group of key value pairs according to some sorting order of keys then we should go for SortedMap
 
-ix. NavigableMap:
+### ix. NavigableMap:
 * It is the child interface of sorted map, it defines several utility methods for navigation purpose.
 
 ![Screenshot_2020-05-15-10-32-27-732_com google android youtube](https://user-images.githubusercontent.com/89642500/217222699-1c52862b-776f-48d8-96df-e1b5adfce360.png)
 ![Screenshot_2020-05-15-10-32-47-896_com google android youtube](https://user-images.githubusercontent.com/89642500/217222726-b804bc81-e274-426a-bcb8-e7d55e92108a.png)
 
-ArrayList- This class is found in [java.util](https://www.geeksforgeeks.org/java-util-package-java/) package. The main advantages of ArrayList are, if we declare an array then it’s needed to mention the size but in ArrayList, it is not needed to mention the size of ArrayList if you want to mention the size then you can do it.
+## ArrayList- This class is found in [java.util](https://www.geeksforgeeks.org/java-util-package-java/) package. The main advantages of ArrayList are, if we declare an array then it’s needed to mention the size but in ArrayList, it is not needed to mention the size of ArrayList if you want to mention the size then you can do it.
 
+```java
 // Java program to demonstrate the
 // working of ArrayList in Java
 
@@ -160,14 +161,17 @@ class ArrayListExample {
 			System.out.print(arrli.get(i) + " ");
 	}
 }
+```
 
 Output
 [1, 2, 3, 4, 5]
 [1, 2, 3, 5]
 1 2 3 5 
 
-This class is an implementation of the [LinkedList data structure](https://www.geeksforgeeks.org/data-structures/linked-list/) which is a linear data structure where the elements are not stored in contiguous locations and every element is a separate object with a data part and address part. The elements are linked using pointers and addresses. Each element is known as a node.
+## LinkedList- 
+This class is an implementation of the LinkedList data structure which is a linear data structure where the elements are not stored in contiguous locations and every element is a separate object with a data part and address part. The elements are linked using pointers and addresses. Each element is known as a node.
 
+```java
 // Java Program to Demonstrate
 // Implementation of LinkedList
 // class
@@ -202,13 +206,15 @@ public class GFG {
 		System.out.println(ll);
 	}
 }
+```
 
 Output
 [D, A, E, B, C]
 [A]
 
-Stack- The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
+## Stack- The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
 
+```java
 // Java code for stack implementation
 
 import java.io.*;
@@ -268,9 +274,9 @@ class Test
 		stack_search(stack, 6);
 	}
 }
+```
 
 Output:
-
 Pop Operation:
 4
 3
@@ -281,10 +287,10 @@ Element on stack top: 4
 Element is found at position: 3
 Element not found
 
-ArrayDeque- It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
+## ArrayDeque- It is also known as Array Double Ended Queue or Array Deck. This is a special kind of array that grows and allows users to add or remove an element from both sides of the queue. 
 
+```java
 // Java program to Implement ArrayDeque in Java
-//
 
 // Importing utility classes
 import java.util.*;
@@ -409,8 +415,8 @@ public class GGFG {
 		System.out.println("The final array is: " + de_que);
 	}
 }
+```
 
-output: 
 Output
 Element : 10
 Element : 20
@@ -441,8 +447,10 @@ Head element poll : 291
 Head element remove : 2365
 The final array is: [984, 265, 564, 24, 14]
 
-HashSet- The HashSet class implements the [Set interface](https://www.geeksforgeeks.org/set-in-java/), backed by a hash table which is actually a [HashMap](https://www.geeksforgeeks.org/java-util-hashmap-in-java/) instance. No guarantee is made as to the iteration order of the set which means that the class does not guarantee the constant order of elements over time. This class permits the null element.
+## HashSet- 
+The HashSet class implements the Set interface, backed by a hash table which is actually a HashMap instance. No guarantee is made as to the iteration order of the set which means that the class does not guarantee the constant order of elements over time. This class permits the null element.
 
+```java
 // Java program to illustrate the concept
 // of Collection objects storage in a HashSet
 import java.io.*;
@@ -474,11 +482,15 @@ class CollectionObjectStorage {
 		System.out.println(set.size());
 	}
 }
+```
+
 Output:
 1
 
-HashMap- HashMap<K, V> is a part of Java’s collection since Java 1.2. This class is found in java.util package. It provides the basic implementation of the Map interface of Java. It stores the data in (Key, Value) pairs, and you can access them by an index of another type (e.g. an Integer). One object is used as a key (index) to another object (value). If you try to insert the duplicate key, it will replace the element of the corresponding key.
+## HashMap- 
+HashMap<K, V> is a part of Java’s collection since Java 1.2. This class is found in java.util package. It provides the basic implementation of the Map interface of Java. It stores the data in (Key, Value) pairs, and you can access them by an index of another type (e.g. an Integer). One object is used as a key (index) to another object (value). If you try to insert the duplicate key, it will replace the element of the corresponding key.
 
+```java
 // Java program to illustrate HashMap class of java.util
 // package
 
@@ -522,22 +534,21 @@ public class GFG {
 		}
 	}
 }
+```
 
 Output
 Size of map is:- 3
 {vaibhav=20, vishal=10, sachin=30}
 value for key "vishal" is:- 10
 
-Comparable and Comparator in Java
+## Comparable and Comparator in Java
 
 Java provides two interfaces to sort objects using data members of the class: 
- 
-
-Comparable
-
-Using Comparable Interface
+###  Comparable
 
 A comparable object is capable of comparing itself with another object. The class itself must implements the java.lang.Comparable interface to compare its instances. 
+
+```java
 // A Java program to demonstrate use of Comparable
 import java.io.*;
 import java.util.*;
@@ -591,9 +602,9 @@ class Main
 		}
 	}
 }
-Output: 
- 
+```
 
+Output: 
 Movies after sorting : 
 
 Star Wars 8.7 1977
@@ -604,11 +615,12 @@ Return of the Jedi 8.4 1983
 
 Force Awakens 8.3 2015
 
-Now, suppose we want to sort movies by their rating and names as well. When we make a collection element comparable(by having it implement Comparable), we get only one chance to implement the compareTo() method. The solution is using [Comparator.](https://www.geeksforgeeks.org/comparator-interface-java/)
+Now, suppose we want to sort movies by their rating and names as well. When we make a collection element comparable(by having it implement Comparable), we get only one chance to implement the compareTo() method. The solution is using Comparator.
 
-
-Comparator
+### Comparator
 Unlike Comparable, Comparator is external to the element type we are comparing. It’s a separate class. We create multiple separate classes (that implement Comparator) to compare by different members.
+
+```java
 //A Java program to demonstrate Comparator interface
 import java.io.*;
 import java.util.*;
@@ -702,9 +714,9 @@ class Main
 							movie.getName()+" ");
 	}
 }
+```
 
 Output : 
-
 Sorted by rating
 8.3 Force Awakens 2015
 8.4 Return of the Jedi 1983
@@ -723,17 +735,6 @@ Sorted by year
 1983 8.4 Return of the Jedi 
 2015 8.3 Force Awakens
  
-
-
-
-
-
-
-
-
-
-
-
 # Collections Sorting
 
 ### We can sort the elements of:
