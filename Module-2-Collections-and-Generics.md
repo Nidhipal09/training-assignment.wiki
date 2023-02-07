@@ -60,8 +60,7 @@ a & b are equal variables, and their respective hash values are: 1965574029 & 19
 c & d are Un-equal variables, and their respective hash values are: 74113750 & 71933245
 
 # Collections- 
-Collection framework, Collections classes, Iterator, Comparable and comparator is explained here:  
-link- https://drive.google.com/file/d/1LdnX1OrFvImYuGM9GEa_q_jziQAS7Dd4/view?usp=share_link
+
 
 # Collections Sorting
 
