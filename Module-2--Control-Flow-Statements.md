@@ -180,6 +180,6 @@ public static void main(String[] args) {
 }  
 ``` 
 
-Output:
+Output:     
 Your Level is: 3
 
