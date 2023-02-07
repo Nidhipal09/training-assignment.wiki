@@ -198,7 +198,7 @@ public class FileWriterExample {
     public static void main(String args[]){    
          try{    
            FileWriter fw=new FileWriter("D:\\testout.txt");    
-           fw.write("Welcome to javaTpoint.");    
+           fw.write("Welcome");    
            fw.close();    
           }catch(Exception e){System.out.println(e);}    
           System.out.println("Success...");    
@@ -210,7 +210,7 @@ Output:
 Success...
 
 testout.txt:     
-Welcome to javaTpoint.
+Welcome 
 
 ## Java FileReader Class
 Java FileReader class is used to read data from the file. It returns data in byte format like [FileInputStream](https://www.javatpoint.com/java-fileinputstream-class) class.
@@ -229,10 +229,10 @@ public class FileReaderExample {
 ```
  
 Here, we are assuming that you have following data in "testout.txt" file:   
-Welcome to javaTpoint.
+Welcome
 
 Output:    
-Welcome to javaTpoint.
+Welcome
 
 ## Java BufferedWriter Class
 Java BufferedWriter class is used to provide buffering for Writer instances. It makes the performance fast.
@@ -243,7 +243,7 @@ public class BufferedWriterExample {
 public static void main(String[] args) throws Exception {     
     FileWriter writer = new FileWriter("D:\\testout.txt");  
     BufferedWriter buffer = new BufferedWriter(writer);  
-    buffer.write("Welcome to javaTpoint.");  
+    buffer.write("Welcome");  
     buffer.close();  
     System.out.println("Success");  
     }  
@@ -254,7 +254,7 @@ Output:
 success
 
 testout.txt:   
-Welcome to javaTpoint.
+Welcome 
 
 ## Java BufferedReader Class
 Java BufferedReader class is used to read the text from a character-based input stream. It can be used to read data line by line by readLine() method. 
@@ -277,7 +277,7 @@ public class BufferedReaderExample {
 ```
 
 testout.txt    
-Welcome to javaTpoint.
+Welcome
 
 Output:    
-Welcome to javaTpoint.
+Welcome 
