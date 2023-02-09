@@ -1,4 +1,4 @@
-Java I/O (Input and Output) is used to process the input and produce the output. Java uses the concept of a stream to make I/O operation fast. The java.io package contains all the classes required for input and output operations.
+Java I/O (Input and Output) is used to process the input and produce the output. Java uses the concept of a stream to make I/O operations fast. The java.io package contains all the classes required for input and output operations.
 
 **We can perform file handling in Java by Java I/O API.**
 
@@ -7,20 +7,20 @@ A stream is a sequence of data. In Java, a stream is composed of bytes. It's cal
 
 ## OutputStream vs InputStream
 ## OutputStream
-Java application uses an output stream to write data to a destination; it may be a file, an array, peripheral device or socket.
+Java application uses an output stream to write data to a destination; it may be a file, an array, a peripheral device or a socket.
 OutputStream class is an abstract class. It is the superclass of all classes representing an output stream of bytes.
 
 ### Useful methods of OutputStream
 
 1) public void write(int)throws IOException | is used to write a byte to the current output stream.
-2) public void write(byte[])throws IOException | is used to write an array of byte to the current output stream.
+2) public void write(byte[])throws IOException | is used to write an array of bytes to the current output stream.
 3) public void flush()throws IOException | flushes the current output stream.
 4) public void close()throws IOException | is used to close the current output stream
 
 ![](https://static.javatpoint.com/java/javaio/images/java-outputstream.png)
 
 ## InputStream
-Java application uses an input stream to read data from a source; it may be a file, an array, peripheral device or socket.
+Java application uses an input stream to read data from a source; it may be a file, an array, a peripheral device or a socket.
 InputStream class is an abstract class. It is the superclass of all classes representing an input stream of bytes.
 
 ### Useful methods of InputStream
@@ -86,7 +86,7 @@ Welcome.
 ## FileInputStream
 Java FileInputStream class obtains input bytes from a [file](https://www.javatpoint.com/java-file-class). It is used for reading byte-oriented data (streams of raw bytes) such as image data, audio, video etc. You can also read character-stream data. But, for reading streams of characters, it is recommended to use [FileReader](https://www.javatpoint.com/java-filereader-class) class.
 
-### Java FileInputStream example 1: read single character
+### Java FileInputStream example 1: read a single character
 
 ```java
 import java.io.FileInputStream;  
@@ -104,7 +104,7 @@ public class DataStreamExample {
 }
 ```
 
-Note: Before running the code, a text file named as "testout.txt" is required to be created. In this file, we are having following content:   
+Note: Before running the code, a text file named "testout.txt" is required to be created. In this file, we are having the following content:   
 Welcome
 
 Output:   
@@ -135,7 +135,7 @@ Welcome
 
                          
 ## BufferedOutputStream
-Java BufferedOutputStream class is used for buffering an output stream. It internally uses buffer to store data. It adds more efficiency than to write data directly into a stream. So, it makes the performance fast.
+Java BufferedOutputStream class is used for buffering an output stream. It internally uses a buffer to store data. It adds more efficiency than writing data directly into a stream. So, it makes the performance fast.
 
 ```java
 import java.io.*;  
@@ -162,7 +162,7 @@ Welcome
 
 
 ## BufferedInputStream
-Java BufferedInputStream class is used to read information from stream.
+Java BufferedInputStream class is used to read information from the stream.
 
 ```java
 import java.io.*;  
@@ -182,7 +182,7 @@ public class BufferedInputStreamExample{
 }  
 ```
 
-Here, we are assuming that you have following data in "testout.txt" file:    
+Here, we are assuming that you have the following data in the "testout.txt" file:    
 Welcome
 
 Output:    
@@ -190,7 +190,7 @@ Welcome
 
 
 ## Java FileWriter Class
-Java FileWriter class is used to write character-oriented data to a [file](https://www.javatpoint.com/java-file-class). It is character-oriented class which is used for file handling in [java](https://www.javatpoint.com/java-tutorial).
+Java FileWriter class is used to write character-oriented data to a [file](https://www.javatpoint.com/java-file-class). It is a character-oriented class that is used for file handling in [java](https://www.javatpoint.com/java-tutorial).
 
 ```java 
 import java.io.FileWriter;  
@@ -213,7 +213,7 @@ testout.txt:
 Welcome 
 
 ## Java FileReader Class
-Java FileReader class is used to read data from the file. It returns data in byte format like [FileInputStream](https://www.javatpoint.com/java-fileinputstream-class) class.
+Java FileReader class is used to read data from the file. It returns data in byte format like the [FileInputStream](https://www.javatpoint.com/java-fileinputstream-class) class.
 
 ```java
 import java.io.FileReader;  
@@ -228,7 +228,7 @@ public class FileReaderExample {
 }   
 ```
  
-Here, we are assuming that you have following data in "testout.txt" file:   
+Here, we are assuming that you have the following data in the "testout.txt" file:   
 Welcome
 
 Output:    
@@ -257,7 +257,7 @@ testout.txt:
 Welcome 
 
 ## Java BufferedReader Class
-Java BufferedReader class is used to read the text from a character-based input stream. It can be used to read data line by line by readLine() method. 
+Java BufferedReader class is used to read the text from a character-based input stream. It can be used to read data line by line by the readLine() method. 
 
 ```java  
 import java.io.*;  
