@@ -3,7 +3,7 @@
 **In Java, an exception is an event that disrupts the normal flow of the program.** It is an object which is thrown at runtime.
 
 Exception Handling is a mechanism to handle runtime errors such as ClassNotFoundException, IOException, SQLException, RemoteException, etc.
-The core advantage of exception handling is to maintain the normal flow of the application. An exception normally disrupts the normal flow of the application; that is why we need to handle exceptions. 
+The core advantage of exception handling is maintaining the normal flow of the application. An exception normally disrupts the normal flow of the application; that is why we need to handle exceptions. 
 
 Let's consider a scenario:
 statement 1;  
@@ -20,12 +20,12 @@ statement 10;
 Suppose there are 10 statements in a Java program and an exception occurs at statement 5; the rest of the code will not be executed, i.e., statements 6 to 10 will not be executed. However, when we perform exception handling, the rest of the statements will be executed. That is why we use exception handling in Java.
 
 # Hierarchy of Java Exception classes
-The **java.lang.Throwable** class is the root class of Java Exception hierarchy inherited by two subclasses: Exception and Error.
+The **java.lang.Throwable** class is the root class of the Java Exception hierarchy inherited by two subclasses: Exception and Error.
 
 ![](https://static.javatpoint.com/core/images/hierarchy-of-exception-handling.png)
 
 # Types of Java Exceptions
-There are mainly two types of exceptions: **checked and unchecked**. An error is considered as the unchecked exception. However, according to Oracle, there are three types of exceptions namely:
+There are mainly two types of exceptions: **checked and unchecked**. An error is considered an unchecked exception. However, according to Oracle, there are three types of exceptions namely:
 
 ### Checked Exception- 
 The classes that directly inherit the Throwable class except RuntimeException and Error are known as checked exceptions. For example, IOException, SQLException, etc. Checked exceptions are checked at compile-time.
@@ -34,14 +34,14 @@ The classes that directly inherit the Throwable class except RuntimeException an
 The classes that inherit the RuntimeException are known as unchecked exceptions. For example, ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException, etc. Unchecked exceptions are not checked at compile-time, but they are checked at runtime.
 
 ### Error- 
-Error is irrecoverable. Some example of errors are OutOfMemoryError, VirtualMachineError, AssertionError etc.
+Error is irrecoverable. Some examples of errors are OutOfMemoryError, VirtualMachineError, AssertionError etc.
 
 # Java Exception Keywords
 
 ### try - 
 The "try" keyword is used to specify a block where we should place an exception code. It means we can't use try block alone. The try block must be followed by either catch or finally.
 ### catch -
-The "catch" block is used to handle the exception. It must be preceded by try block which means we can't use catch block alone. It can be followed by finally block later.
+The "catch" block is used to handle the exception. It must be preceded by a try block which means we can't use a catch block alone. It can be followed by finally block later.
 ### finally - 
 The "finally" block is used to execute the necessary code of the program. It is executed whether an exception is handled or not.
 ### throw - 
@@ -86,7 +86,7 @@ try{
 
 ## Java catch block
 Java catch block is used to handle the Exception by declaring the type of exception within the parameter. The declared exception must be the parent class exception ( i.e., Exception) or the generated exception type. However, the good approach is to declare the generated type of exception.
-The catch block must be used after the try block only. You can use multiple catch block with a single try block.
+The catch block must be used after the try block only. You can use multiple catch blocks with a single try block.
 
 ![](https://static.javatpoint.com/core/images/java-try-catch-block.png)
 
@@ -143,7 +143,7 @@ public class TryCatchExample3 {
         try  
         {  
         int data=50/0; //may throw exception   
-                         // if exception occurs, the remaining statement will not exceute  
+                         // if an exception occurs, the remaining statement will not execute  
         System.out.println("rest of the code");  
         }  
              // handling the exception   
@@ -172,7 +172,7 @@ public class TryCatchExample5 {
         catch(Exception e)  
         {  
                   // displaying the custom message  
-            System.out.println("Can't divided by zero");  
+            System.out.println("Can't be divided by zero");  
         }  
     }  
       
@@ -180,7 +180,7 @@ public class TryCatchExample5 {
 ``` 
 
 Output:     
-Can't divided by zero
+Can't be divided by zero
 
 Example-
 In this example, we handle the generated exception (Arithmetic Exception) with a different type of exception class (ArrayIndexOutOfBoundsException).
@@ -210,7 +210,7 @@ Exception in thread "main" java.lang.ArithmeticException: / by zero
 
 ## Java Catch Multiple Exceptions
 ### Java Multi-catch block
-A try block can be followed by one or more catch blocks. Each catch block must contain a different exception handler. So, if you have to perform different tasks at the occurrence of different exceptions, use java multi-catch block.
+A try block can be followed by one or more catch blocks. Each catch block must contain a different exception handler. So, if you have to perform different tasks at the occurrence of different exceptions, use the java multi-catch block.
 
 All catch blocks must be ordered from most specific to most general, i.e. catch for ArithmeticException must come before catch for Exception.
 
@@ -282,7 +282,7 @@ Arithmetic Exception occurs
 rest of the code
 
 
-In this example, we generate NullPointerException, but didn't provide the corresponding exception type. In such case, the catch block containing the parent exception class Exception will invoked.
+In this example, we generate NullPointerException, but didn't provide the corresponding exception type. In such case, the catch block containing the parent exception class Exception will be invoked.
 
 ```java
 public class MultipleCatchBlock {  
@@ -351,7 +351,7 @@ public class NestedTryBlock{
      System.out.println("going to divide by 0");    
      int b =39/0;    
    }  
-    //catch block of inner try block 1  
+    //catch block of the inner try block 1  
     catch(ArithmeticException e)  
     {  
       System.out.println(e);  
@@ -366,7 +366,7 @@ public class NestedTryBlock{
      a[5]=4;    
      }  
   
-    //catch block of inner try block 2  
+    //catch block of the inner try block 2  
     catch(ArrayIndexOutOfBoundsException e)  
     {  
        System.out.println(e);  
@@ -375,7 +375,7 @@ public class NestedTryBlock{
       
     System.out.println("other statement");    
   }  
-  //catch block of outer try block  
+  //catch block of the outer try block  
   catch(Exception e)  
   {  
     System.out.println("handled the exception (outer catch)");  
@@ -396,7 +396,7 @@ normal flow..
 ##  Java finally block
 Java finally block is a block used to execute important code such as closing the connection, etc.
 
-Java finally block is always executed whether an exception is handled or not. Therefore, it contains all the necessary statements that need to be printed regardless of the exception occurs or not.
+Java finally block is always executed whether an exception is handled or not. Therefore, it contains all the necessary statements that need to be printed regardless of whether the exception occurs or not.
 
 ![](https://static.javatpoint.com/core/images/java-finally-block.png)
 
@@ -418,7 +418,7 @@ public class TestFinallyBlock1{
         System.out.println(e);  
       }   
   
-      //executes regardless of exception occured or not   
+      //executes regardless of exception occurred or not   
       finally {  
         System.out.println("finally block is always executed");  
       }    
@@ -431,14 +431,14 @@ public class TestFinallyBlock1{
 Output:     
 Inside the try block
 finally block is always executed
-Exxception in thread "main" java.lang.ArithmeticException: / by zero
+Exception in thread "main" java.lang.ArithmeticException: / by zero
   at TestFinallyBlock1.main(TestFinallyBlock1.java:9) 
 
 # Java throw keyword
 
 The Java throw keyword is used to **throw an exception explicitly**.
 
-We specify the exception object which is to be thrown. The Exception has some message with it that provides the error description. These exceptions may be related to user inputs, server, etc.
+We specify the exception object which is to be thrown. The Exception has some message with it that provides the error description. These exceptions may be related to user inputs, servers, etc.
 
 We can throw either checked or unchecked exceptions in Java by throw keyword. It is mainly used to throw a custom exception. 
 
@@ -452,7 +452,7 @@ import java.io.*;
   
 public class TestThrow2 {   
   
-    //function to check if person is eligible to vote or not   
+    //function to check if a person is eligible to vote or not   
     public static void method() throws FileNotFoundException {  
   
         FileReader file = new FileReader("C:\\Users\\Anurati\\Desktop\\abc.txt");  
@@ -512,7 +512,7 @@ exception handled
 ![](https://static.javatpoint.com/core/images/exception-propagation.png)
 
 # Java throws keyword
-The Java throws keyword is used to declare an exception. It gives an information to the programmer that there may occur an exception.
+The Java throws keyword is used to declare an exception. It gives information to the programmer that there may occur an exception.
 
 Syntax of Java throws     
 return_type method_name() throws exception_class_name{  
@@ -546,14 +546,14 @@ exception handled
 normal flow...
 
 # Java Custom Exception
-we can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as custom exception or user-defined exception. 
+we can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as a custom exception or user-defined exception. 
 
 ```java
 class InvalidAgeException  extends Exception  
 {  
     public InvalidAgeException (String str)  
     {  
-        // calling the constructor of parent Exception  
+        // calling the constructor of the parent Exception  
         super(str);  
     }  
 }  
@@ -568,7 +568,7 @@ public class TestCustomException1
     static void validate (int age) throws InvalidAgeException{    
        if(age < 18){  
   
-        // throw an object of user defined exception  
+        // throw an object of user-defined exception  
         throw new InvalidAgeException("age is not valid to vote");    
     }  
        else {   
@@ -589,7 +589,7 @@ public class TestCustomException1
             System.out.println("Caught the exception");  
     
             // printing the message from InvalidAgeException object  
-            System.out.println("Exception occured: " + ex);  
+            System.out.println("Exception occurred: " + ex);  
         }  
   
         System.out.println("rest of the code...");    
