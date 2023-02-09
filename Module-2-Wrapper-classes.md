@@ -27,7 +27,7 @@ output:
 5.99    
 A    
 
-**Autoboxing and unboxing features convert primitives into objects and objects into primitives automatically. The automatic conversion of primitive into an object is known as autoboxing and vice-versa unboxing.**
+**Autoboxing and unboxing features convert primitives into objects and objects into primitives automatically. The automatic conversion of a primitive into an object is known as autoboxing and vice-versa unboxing.**
 
 ### Autoboxing
 The **automatic conversion of primitive data type into its corresponding wrapper class** is known as autoboxing, for example, **byte to Byte, char to Character, int to Integer, long to Long, float to Float, boolean to Boolean, double to Double, and short to Short.**
