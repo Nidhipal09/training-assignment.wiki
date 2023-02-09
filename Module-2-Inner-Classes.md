@@ -12,7 +12,7 @@ class Java_Outer_class{
 }  
 
 ### Need of Java Inner class
-**Sometimes users need to program a class in such a way so that no other class can access it.** Therefore, it would be better if you include it within other classes.
+**Sometimes users need to program a class in such a way that no other class can access it.** Therefore, it would be better if you include it within other classes.
 
 # Types of Nested classes
 There are two types of nested classes non-static and static nested classes. The non-static nested classes are also known as inner classes.
@@ -23,7 +23,7 @@ There are two types of nested classes non-static and static nested classes. The 
 4. Static nested class
 
 ## Member Inner class
-**A non-static class that is created inside a class but outside a method** is called member inner class. It is also known as a **regular inner class**. It can be declared with access modifiers like public, default, private, and protected.
+**A non-static class that is created inside a class but outside a method** is called a member inner class. It is also known as a **regular inner class**. It can be declared with access modifiers like public, default, private, and protected.
 
 ### Syntax:
 
@@ -76,7 +76,7 @@ class TestAnonymousInner{
 output:     
 nice fruits
 
-### Java anonymous inner class example using interface
+### Java anonymous inner class example using the interface
 
 ```java
 interface Eatable{  
@@ -96,7 +96,7 @@ Output:
 nice fruits
 
 ## Java Local inner class
-**A class i.e., created inside a method**, is called local inner class in java. _Local Inner Classes are the inner classes that are defined inside a block. Generally, this block is a method body. Sometimes this block can be a for loop, or an if clause._ Local Inner classes are not a member of any enclosing classes. They belong to the block they are defined within, due to which local inner classes cannot have any access modifiers associated with them. However, they can be marked as final or abstract. These classes have access to the fields of the class enclosing it.
+**A class i.e., created inside a method**, is called a local inner class in java. _Local Inner Classes are the inner classes that are defined inside a block. Generally, this block is a method body. Sometimes this block can be a for loop, or an if clause._ Local Inner classes are not a member of any enclosing classes. They belong to the block they are defined within, due to which local inner classes cannot have any access modifiers associated with them. However, they can be marked as final or abstract. These classes have access to the fields of the class enclosing it.
 
 ```java
 public class localInner1{  
@@ -119,7 +119,7 @@ Output:
 30
 
 ## Java static nested class
-**A static class is a class that is created inside a class**, is called a static nested class in Java. _It cannot access non-static data members and methods. It can be accessed by outer class name. _
+**A static class is a class that is created inside a class**, and is called a static nested class in Java. _It cannot access non-static data members and methods. It can be accessed by outer class name. _
 _It can access static data members of the outer class, including private. The static nested class cannot access non-static (instance) data members_
 
 ### Java static nested class example with instance method 
