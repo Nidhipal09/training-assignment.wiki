@@ -90,14 +90,14 @@ It seems that the instance initializer block is firstly invoked but NO. The inst
 ### Why use instance initializer block?   
 Suppose I have to perform some operations while assigning value to an instance data member.
 
-# Constructures
+# Constructors
 In Java, a constructor is a block of codes similar to the method. It is called when an instance of the class is created. At the time of calling the constructor, memory for the object is allocated in the memory.
 
 It is a special type of method that is used to initialize the object.
 
 Every time an object is created using the new() keyword, at least one constructor is called.
 
-It calls a default constructor if there is no constructor available in the class. In such cases, Java compiler provides a default constructor by default.
+It calls a default constructor if there is no constructor available in the class. In such cases, the Java compiler provides a default constructor by default.
 
 ## Rules for creating Java constructor
 There are two rules defined for the constructor.     
@@ -111,7 +111,7 @@ There are two types of constructors in Java:
 **1. Default constructor (no-arg constructor)**- A constructor is called a "Default Constructor" when it doesn't have any parameter.
 **2. Parameterized constructor**- A constructor which has a specific number of parameters is called a parameterized constructor. The parameterized constructor is used to provide different values to distinct objects.
 
-# Destructures
+# Destructor
 In Java, when we create an object of the class it occupies some space in the memory (heap). If we do not delete these objects, it remains in the memory and occupies unnecessary space that is not upright from the aspect of programming. To resolve this problem, we use the destructor.
 
 ### The constructor is used to initialize objects while the destructor is used to delete or destroy the object that releases the resource occupied by the object.
