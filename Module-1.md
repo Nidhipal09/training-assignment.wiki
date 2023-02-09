@@ -1,6 +1,6 @@
 # Basics of git and github
 Git is a modern and widely used **distributed version control system** in the world. It is developed to manage projects with high speed and efficiency. The version control system allows us to monitor and work together with our team members at the same workspace. 
-GitHub is a Git repository hosting service. GitHub also facilitates with many of its features, such as access control and collaboration. It provides a Web-based graphical interface.
+GitHub is a Git repository hosting service. GitHub also facilitates many of its features, such as access control and collaboration. It provides a Web-based graphical interface.
 
 # Configuration - Git config
 It includes operating system settings, hardware configuration, software configuration, test terminals, and other support to perform the operations.
@@ -26,20 +26,20 @@ git config -list
 
 The git config command can accept arguments to specify the configuration level. The following configuration levels are available in the Git config.
 1. local- It is the default level in Git. Git config will write to a local level if no configuration option is given. 
-2. global- The global level configuration is user-specific configuration. User-specific means, it is applied to an individual operating system user. 
+2. global- The global level configuration is a user-specific configuration. User-specific means, it is applied to an individual operating system user. 
 3. system- The system-level configuration is applied across an entire system. The entire system means all users on an operating system and all repositories. 
 
 # Repository
-In Git, the repository is like a data structure used by VCS to store metadata for a set of files and directories. It contains the collection of the files as well as the history of changes made to those files. Repository in Git is considered as your project folder. A repository has all the project-related data. Distinct projects have distinct repositories.
+In Git, the repository is like a data structure used by VCS to store metadata for a set of files and directories. It contains the collection of the files as well as the history of changes made to those files. The repository in Git is considered your project folder. A repository has all the project-related data. Distinct projects have distinct repositories.
 
 There are two ways to obtain a repository. They are as follows:
-### 1. Create a local repository and make it as Git repository.
+### 1. Create a local repository and make it a Git repository.
 ### 2. Clone a remote repository (already exists on a server).
 
 # Commit
 It is used to record the changes in the repository. It is the next command after the git add. Every commit contains the index data and the commit message. When we add a file in Git, it will take place in the staging area. A commit command is used to fetch updates from the staging area to the repository.
 
-Commits are the snapshots of the project. Every commit is recorded in the master branch of the repository. We can recall the commits or revert it to the older version. Two different commits will never overwrite because each commit has its own commit-id. This commit-id is a cryptographic number created by SHA (Secure Hash Algorithm) algorithm.
+Commits are the snapshots of the project. Every commit is recorded in the master branch of the repository. We can recall the commits or revert it to the older version. Two different commits will never overwrite because each commit has its commit-id. This commit-id is a cryptographic number created by SHA (Secure Hash Algorithm) algorithm.
 
 ```java
 git commit
@@ -49,7 +49,7 @@ It will prompt a default editor and ask for a commit message.
 ```java
 git commit -a
 ```
-The commit command also provides -a option to specify some commits. It is used to commit the snapshots of all changes. This option only consider already added files in Git. It will not commit the newly created files. 
+The commit command also provides a -a option to specify some commits. It is used to commit the snapshots of all changes. This option only consider already added files in Git. It will not commit the newly created files. 
 
 ```java       
 git commit -m "commit message"
@@ -63,13 +63,13 @@ The -m option of the commit command lets you write the commit message on the com
 4. **Staged**: The file has been added to its version control but changes have not been committed. Git status is used to understand what stage the files in a repository are at.
 
 # .gitignore
-The term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git.
+The term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that are already tracked by Git.
 _How to Ignore Files Manually-_ Create a file named .gitignore if you do not have it already in your directory. 
 Now, add the files and directories to the .gitignore file that you want to ignore. To add the files and directory to the .git ignore the file, open the file and type the file name, directory name, and pattern to ignore files and directories.
 Now, to share it on Git, we have to commit it.
 
 # Diffing
-Git diff is a command-line utility. It's a multiuse Git command. When it is executed, it runs a diff function on Git data sources. These data sources can be files, branches, commits, and more. It is used to show changes between commits, commit, and working tree, etc.
+Git diff is a command-line utility. It's a multiuse Git command. When it is executed, it runs a diff function on Git data sources. These data sources can be files, branches, commits, and more. It is used to show changes between commits, commit, working tree, etc.
 
 * **Scenario 1**: Track the changes that have not been staged.
 * **Scenario 2**: Track the changes that have been staged but not committed.
@@ -89,7 +89,7 @@ To check the staged changes, run the git diff command along with the --staged op
 # Branching
 A branch is a version of the repository that diverges from the main working project. It is a feature available in most modern version control systems. A Git project can have more than one branch. These branches are a pointer to a snapshot of your changes. When you want to add a new feature or fix a bug, you spawn a new branch to summarize your changes. So, it is complex to merge the unstable code with the main code base and it also facilitates you to clean up your future history before merging with the main branch.
 
-**The master branch is a default branch in Git.** It is instantiated when the first commit is made on the project. When you make the first commit, you're given a master branch to the starting commit point. 
+**The master branch is a default branch in Git.** It is instantiated when the first commit is made to the project. When you make the first commit, you're given a master branch to the starting commit point. 
 
 The git branch command allows you to create, list, rename and delete branches.
 
@@ -126,7 +126,7 @@ git merge <branch name>
 ```
 
 # Log command
-Git log is a utility tool to review and read a history of everything that happens to a repository. Multiple options can be used with a git log to make history more specific.
+Git log is a utility tool to review and read the history of everything that happens to a repository. Multiple options can be used with a git log to make history more specific.
 
 Generally, the git log is a record of commits. A git log contains the following data:
 
@@ -140,7 +140,7 @@ _How to Exit the git log Command? Press the q (Q for quit). _
 ```java
 git log --oneline
 ``` 
-So, usually we can say that the --oneline flag causes git log to display:
+So, usually, we can say that the --oneline flag causes the git log to display:
 One commit per line
 The first seven characters of the SHA
 The commit message
@@ -154,25 +154,25 @@ The location of the lines that you added or removed
 Specific changes have been made.
 
 **Filtering the Commit History**- We can filter the output according to our needs. It's a unique feature of Git. We can apply many filters like amount, date, author, and more on output. 
-1. By Amount: We can limit the number of output commit by using git log command. It is the most specific command. This command will remove the complexity if you are interested in fewer commits. 
-2. By Date and Time: We can filter the output by date and time. We have to pass --after or -before argument to specify the date.
+1. By Amount: We can limit the number of output commits by using the git log command. It is the most specific command. This command will remove the complexity if you are interested in fewer commits. 
+2. By Date and Time: We can filter the output by date and time. We have to pass --after or -before the argument to specify the date.
 3. By Author: We can filter the commits by a particular user.
 4. By Commit message: To filter the commits by the commit message. We can use the grep option, and it will work as the author option.
 
 # Reset
 The term reset stands for undoing changes. The git reset command is used to reset the changes. The git reset command has three core forms of invocation. These forms are as follows.
 ## Soft- 
-The soft option does not touch the index file or working tree at all, but it resets the Head as all options do. When the soft mode runs, the refs pointers updated, and the resets stop there. It will act as git amend command.
+The soft option does not touch the index file or working tree at all, but it resets the Head as all options do. When the soft mode runs, the refs pointers are updated, and the resets stop there. It will act as a git amend command.
 ```java
 git reset --soft commit-id
 ```
 ## Mixed- 
-A mixed option is a default option of the git reset command. If we would not pass any argument, then the git reset command considered as --mixed as default option. A mixed option updates the ref pointers. The staging area also reset to the state of a specified commit. The undone changes transferred to the working directory. 
+A mixed option is a default option of the git reset command. If we would not pass any argument, then the git reset command is considered as --mixed as the default option. A mixed option updates the ref pointers. The staging area also reset to the state of a specified commit. The undone changes are transferred to the working directory. 
 ```java
 git reset --mixed  
 ```
 ## Hard- 
-It will first move the Head and update the index with the contents of the commits. It is the most direct, unsafe, and frequently used option. The --hard option changes the Commit History, and ref pointers are updated to the specified commit. Then, the Staging Index and Working Directory need to reset to match that of the specified commit. Any previously pending commits to the Staging Index and the Working Directory gets reset to match Commit Tree. It means any awaiting work will be lost.
+It will first move the Head and update the index with the contents of the commits. It is the most direct, unsafe, and frequently used option. The --hard option changes the Commit History, and ref pointers are updated to the specified commit. Then, the Staging Index and Working Directory need to reset to match that of the specified commit. Any previously pending commits to the Staging Index and the Working Directory get reset to match Commit Tree. It means any awaiting work will be lost.
 ```java
 git reset --hard  
 ```
@@ -181,7 +181,7 @@ git reset --hard
 If we say in terms of Git, then Git is a tool that resets the current state of HEAD to a specified state. It is a sophisticated and versatile tool for undoing changes. It acts as a time machine for Git. You can jump up and forth between the various commits. 
 
 # Revert
-In Git, the term revert is used to revert some changes. The git revert command is used to apply revert operation. It is an undo type command. However, it is not a traditional undo alternative. It does not delete any data in this process; instead, it will create a new change with the opposite effect and thereby undo the specified commit. Generally, git revert is a commit. If you want to remove something from history then git revert is a wrong choice.
+In Git, the term revert is used to revert some changes. The git revert command is used to apply the revert operation. It is an undo-type command. However, it is not a traditional undo alternative. It does not delete any data in this process; instead, it will create a new change with the opposite effect and thereby undo the specified commit. Generally, git revert is a commit. If you want to remove something from history then git revert is the wrong choice.
 
 ```java 
 git revert   
@@ -191,7 +191,7 @@ git revert
 ```java
 git revert <commit-id>  
 ```
-**<edit>**: It is used to edit the commit message before reverting the commit. It is a default option in git revert command.
+**<edit>**: It is used to edit the commit message before reverting the commit. It is a default option in the git revert command.
 ```java
 git revert -e <commit-id> 
 ```
@@ -200,7 +200,7 @@ git revert -e <commit-id> 
 Applying some commit from one branch into another branch. 
 In case you made a mistake and committed a change into the wrong branch, but do not want to merge the whole branch. You can revert the commit and apply it on another branch.
 
-Suppose you are working with a team of developers on a medium to large-sized project. Some changes proposed by another team member and you want to apply some of them to your main project, not all. Since managing the changes between several Git branches can become a complex task, and you don't want to merge a whole branch into another branch. You only need to pick one or two specific commits. To pick some changes into your main project branch from other branches is called cherry-picking.
+Suppose you are working with a team of developers on a medium to large-sized project. Some changes were proposed by another team member and you want to apply some of them to your main project, not all. Managing the changes between several Git branches can become a complex task, and you don't want to merge a whole branch into another branch. You only need to pick one or two specific commits. To pick some changes to your main project branch from other branches is called cherry-picking.
 ```java
 git cherry-pick <commit id>  
 ```
@@ -214,17 +214,17 @@ The "git merge" command- The git merge command is used to merge the branches. It
 * **Scenario 1**: To merge the specified commit to the currently active branch
 * **Scenario 2**: To merge commits into the master branch.
 
-**Git Merge Conflict**- When two branches are trying to merge, and both are edited at the same time and in the same file, Git won't be able to identify which version is to take for changes. Such a situation is called merge conflict. If such a situation occurs, it stops just before the merge commit so that you can resolve the conflicts manually.
+**Git Merge Conflict**- When two branches are trying to merge, and both are edited at the same time and in the same file, Git won't be able to identify which version to take for changes. Such a situation is called a merge conflict. If such a situation occurs, it stops just before the merge commit so that you can resolve the conflicts manually.
 
-**Resolve Conflict**: git mergetool- To resolve the conflict, it is necessary to know whether the conflict occurs and why it occurs. Git merge tool command is used to resolve the conflict.
+**Resolve Conflict**: git mergetool- To resolve the conflict, it is necessary to know whether the conflict occurs and why it occurs. The Git merge tool command is used to resolve the conflict.
 
 ```java
 git rebase --continue
 ``` 
-To resolve the conflict, enter in the insert mode by merely pressing I key and make changes as you want. Press the Esc key, to come out from insert mode. Type the: w! at the bottom of the editor to save and exit the changes. To accept the changes, use the rebase command.
+To resolve the conflict, enter the insert mode by merely pressing the I key and making changes as you want. Press the Esc key, to come out from insert mode. Type the: w! at the bottom of the editor to save and exit the changes. To accept the changes, use the rebase command.
 
 # Stashing
-Sometimes you want to switch the branches, but you are working on an incomplete part of your current project. You don't want to make a commit of half-done work. Git stashing allows you to do so. The git stash command enables you to switch branches without committing the current branch.
+Sometimes you want to switch branches, but you are working on an incomplete part of your current project. You don't want to make a commit to half-done work. Git stashing allows you to do so. The git stash command enables you to switch branches without committing to the current branch.
 
 Generally, the stash's meaning is "store something safely in a hidden place." The sense in Git is also the same for stash; Git temporarily saves your data safely without committing. 
 
@@ -233,7 +233,7 @@ git stash
 ```
 
 # Remote
-In Git, the term remote is concerned with the remote repository. It is a shared repository that all team members use to exchange their changes. A remote repository is stored on a code hosting service like an internal server, GitHub, Subversion, and more.
+In Git, the term remote is concerned with the remote repository. It is a shared repository that all team members use to exchange their changes. A remote repository is stored on a code hosting services like an internal server, GitHub, Subversion, and more.
 
 The developers can perform many operations with the remote server. These operations can be a clone, fetch, push, pull, and more.
 
@@ -255,7 +255,7 @@ git remote set-url <remote name><newURL>
 We can change the URL of a remote repository. The git remote set command is used to change the URL of the repository.
 
 # Git push
-The push term refers to upload local repository content to a remote repository. Pushing is an act of transfer commits from your local repository to a remote repository. Pushing is capable of overwriting changes.
+The push term refers to uploading local repository content to a remote repository. Pushing is an act of transferring commits from your local repository to a remote repository. Pushing is capable of overwriting changes.
 ```java
 git push <option> [<Remote URL><branch name>]
 ```
@@ -263,17 +263,17 @@ git push <option> [<Remote URL><branch name>]
 ```java 
 git push origin master  
 ``` 
-Generally, the term origin stands for the remote repository, and master is considered as the main branch. So, the entire statement "git push origin master" pushed the local content on the master branch of the remote location.
+Generally, the term origin stands for the remote repository, and master is considered the main branch. So, the entire statement "git push origin master" pushed the local content on the master branch of the remote location.
 
 # Git pull
 The term pull is used to receive data from GitHub. It fetches and merges changes from the remote server to your working directory. The git pull command is used to pull a repository.
 
-Pull request is a process for a developer to notify team members that they have completed a feature. Once their feature branch is ready, the developer files a pull request via their remote server account. Pull request announces all the team members that they need to review the code and merge it into the master branch.
+The pull request is a process for a developer to notify team members that they have completed a feature. Once their feature branch is ready, the developer files a pull request via their remote server account. Pull request announces to all the team members that they need to review the code and merge it into the master branch.
 
 ```java 
 git pull <option> [<repository URL>]  
 ``` 
-The pull command is used to access the changes (commits)from a remote repository to the local repository. It updates the local branches with the remote-tracking branches. Remote tracking branches are branches that have been set up to push and pull from the remote repository. Generally, it is a collection of the fetch and merges command. First, it fetches the changes from remote and combined them with the local repository.
+The pull command is used to access the changes (commits)from a remote repository to the local repository. It updates the local branches with remote-tracking branches. Remote tracking branches are branches that have been set up to push and pull from the remote repository. Generally, it is a collection of the fetch and merges commands. First, it fetches the changes from the remote and combined them with the local repository.
 
 # Merge Request
 The concept of git merging is basically to merge multiple sequences of commits, stored in multiple branches in a unified history or to be simple you can say in a single branch.
@@ -288,7 +288,7 @@ git merge <name of the branch to be merged>
 # GitLab and GitHub
 ## GitLab: 
 GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process.
-Following are some features of GitLab: 
+The following are some features of GitLab: 
 * Open-source community edition repository management platform.
 * Easy Maintaining of a repository on a server.
 * Offers tools like Group Milestones, Time Tracking and Issue Tracker, etc. for effective development.
@@ -296,16 +296,16 @@ Following are some features of GitLab:
 * User Permission and Branch protection are enhanced.
 
 ## GitHub: 
-It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for the developers and to help them track their changes into a project through the repository. A graphical web-based Git repository hosting service is called [GitHub]. It is the largest coding group on the planet. When you publish a piece of code or a project on GitHub, it gets a lot of attention. Programmers can find source codes in a variety of languages and make and monitor changes using Git, a command-line interface.
-Following are some features of GitHub: 
-* Specifies milestones and labels to the projects.
+It is a platform for programmers to fix bugs together and host open-source projects. GitHub is designed for developers to help them track their changes in a project through the repository. A graphical web-based Git repository hosting service is called [GitHub]. It is the largest coding group on the planet. When you publish a piece of code or a project on GitHub, it gets a lot of attention. Programmers can find source codes in a variety of languages and make and monitor changes using Git, a command-line interface.
+The following are some features of GitHub: 
+* Specifies milestones and labels for the projects.
 * Comparison view between branches is allowed.
 * GitHub Pages allows us to publish and host websites within GitHub.
 * Syntax highlight feature.
 * It allows third-party API integrations for bug tracking and cloud hosting.
 
 Both GitLab and GitHub are web-based repositories that help in code management and remote file sharing.
-Gitlab is more secure than Github. Github is less secure as security Dashboard, License Compliance is missing in GitHub.
+Gitlab is more secure than Github. GitHub is less secure as a security Dashboard, License Compliance is missing in GitHub.
 GitLab is open-source for community edition. GitHub is not open source.
 
 # Forking- 
@@ -314,9 +314,9 @@ Fork the repository.
 Make the fix.
 Forward a pull request to the project owner.
 
-There is no particular command for forking the repository; instead, it is a service provided by third-party Git service like GitHub.
+There is no particular command for forking the repository; instead, it is a service provided by a third-party Git service like GitHub.
 
-# AVL- Self balanced binery search tree.
+# AVL- Self-balanced binary search tree.
 
 ![WhatsApp Image 2023-01-20 at 11 42 32 AM](https://user-images.githubusercontent.com/89642500/214487223-479c5b91-eb93-4254-851e-972f9763ed45.jpeg)
 ![WhatsApp Image 2023-01-20 at 11 42 26 AM](https://user-images.githubusercontent.com/89642500/214487343-7d2bc179-8d59-45ca-9d9e-03d52cd62dd0.jpeg)
