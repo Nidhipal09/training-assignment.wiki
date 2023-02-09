@@ -8,19 +8,19 @@
 5. Abstraction
 6. Encapsulation
 
-Any entity that has state and behavior is known as an object. For example, a chair, pen, table, keyboard, bike, etc. It can be physical or logical.
+Any entity that has a state and behaviour is known as an object. For example, a chair, pen, table, keyboard, bike, etc. It can be physical or logical.
 
 An Object can be defined as an instance of a class. An object contains an address and takes up some space in memory.
 
-### Example: A dog is an object because it has states like color, name, breed, etc. as well as behaviors like wagging the tail, barking, eating, etc.
+### Example: A dog is an object because it has states like colour, name, breed, etc. as well as behaviours like wagging the tail, barking, eating, etc.
 
 # Class
-### Collection of objects is called class. It is a logical entity.
+### Collection of objects is called a class. It is a logical entity.
 
 A class can also be defined as a blueprint from which you can create an individual object. Class doesn't consume any space.
 
 # Inheritance
-### Inheritance in Java is a mechanism in which one object acquires all the properties and behaviors of a parent object.
+### Inheritance in Java is a mechanism in which one object acquires all the properties and behaviours of a parent object.
 The idea behind inheritance in Java is that you can create new classes that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
 
 **Inheritance represents the IS-A relationship which is also known as a parent-child relationship.**
@@ -110,7 +110,7 @@ barking...
 eating...    
 
 ### Hierarchical Inheritance
-When two or more classes inherits a single class, it is known as hierarchical inheritance. 
+When two or more classes inherit a single class, it is known as hierarchical inheritance. 
 
 ```java
 class Animal{  
@@ -136,9 +136,9 @@ meowing...
 eating...     
 
 ### Why multiple inheritance is not supported in java?
-Consider a scenario where A, B, and C are three classes. The C class inherits A and B classes. If A and B classes have the same method and you call it from child class object, there will be ambiguity to call the method of A or B class.
+Consider a scenario where A, B, and C are three classes. The C class inherits A and B classes. If A and B classes have the same method and you call it from the child class object, there will be ambiguity to call the method of the A or B class.
 
-Since compile-time errors are better than runtime errors, Java renders compile-time error if you inherit 2 classes. So whether you have same method or different, there will be compile time error.
+Since compile-time errors are better than runtime errors, Java renders compile-time errors if you inherit 2 classes. So whether you have the same method or a different one, there will be compiled time error.
 
 ```java
 class A{  
@@ -163,11 +163,11 @@ Compile Time Error
 The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be displayed in more than one form. 
 
 ## Method Overloading 
-### If a class has multiple methods having same name but different in parameters, it is known as Method Overloading.
+### If a class has multiple methods having the same name but different parameters, it is known as Method Overloading.
 
 There are two ways to overload the method in java
-1. By changing number of arguments
-In this example, we have created two methods, first add() method performs addition of two numbers and second add method performs addition of three numbers.
+1. By changing the number of arguments
+In this example, we have created two methods, first, add() method performs the addition of two numbers and second add method performs the addition of three numbers.
 
 ```java
 class Adder{  
@@ -186,7 +186,7 @@ Output:
 33  
 
 2. By changing the data type
-In this example, we have created two methods that differs in data type. The first add method receives two integer arguments and second add method receives two double arguments.
+In this example, we have created two methods that differ in data type. The first add method receives two integer arguments and the second add method receives two double arguments.
 
 ```java
 class Adder{  
@@ -204,9 +204,9 @@ Output:
 24.9   
 
 ## Method Overriding
-### If subclass (child class) has the same method as declared in the parent class, it is known as method overriding in Java.
+### If a subclass (child class) has the same method as declared in the parent class, it is known as method overriding in Java.
 
-Consider a scenario where Bank is a class that provides functionality to get the rate of interest. However, the rate of interest varies according to banks. For example, SBI, ICICI and AXIS banks could provide 8%, 7%, and 9% rate of interest.
+Consider a scenario where the Bank is a class that provides functionality to get the rate of interest. However, the rate of interest varies according to banks. For example, SBI, ICICI and AXIS banks could provide 8%, 7%, and 9% rates of interest.
 
 ```java
 //Java Program to demonstrate the real scenario of Java Method Overriding where three classes are overriding the method of a parent class.  
@@ -246,26 +246,26 @@ AXIS Rate of Interest: 9
 # Abstraction
 ### Abstraction is a process of hiding the implementation details and showing only functionality to the user.
 
-Another way, it shows only essential things to the user and hides the internal details, for example, sending SMS where you type the text and send the message. You don't know the internal processing about the message delivery.
+Another way is it shows only essential things to the user and hides the internal details, for example, sending SMS where you type the text and send the message. You don't know the internal processing of message delivery.
 
 ## Abstract class
-A class which is declared as abstract is known as an abstract class. It can have abstract and non-abstract methods. It needs to be extended and its method implemented. It cannot be instantiated.
+A class that is declared abstract is known as an abstract class. It can have abstract and non-abstract methods. It needs to be extended and its method implemented. It cannot be instantiated.
 
 ```java
 abstract class Shape{  
 abstract void draw();  
 }  
-//In real scenario, implementation is provided by others i.e. unknown by end user  
+//In a real scenario, implementation is provided by others i.e. unknown by end user  
 class Rectangle extends Shape{  
 void draw(){System.out.println("drawing rectangle");}  
 }  
 class Circle1 extends Shape{  
 void draw(){System.out.println("drawing circle");}  
 }  
-//In real scenario, method is called by programmer or user  
+//In a real scenario, the method is called by the programmer or user  
 class TestAbstraction1{  
 public static void main(String args[]){  
-Shape s=new Circle1();//In a real scenario, object is provided through method, e.g., getShape() method  
+Shape s=new Circle1();//In a real scenario, the object is provided through the method, e.g., getShape() method  
 s.draw();  
 }  
 } 
@@ -284,7 +284,7 @@ interface <interface_name>{
 ``` 
 
 ```java
-//Interface declaration: by first user  
+//Interface declaration: by the first user  
 interface Drawable{  
 void draw();  
 }  
@@ -295,7 +295,7 @@ public void draw(){System.out.println("drawing rectangle");}
 class Circle implements Drawable{  
 public void draw(){System.out.println("drawing circle");}  
 }  
-//Using interface: by third user  
+//Using interface: by the third user  
 class TestInterface1{  
 public static void main(String args[]){  
 Drawable d=new Circle();//In real scenario, object is provided by method e.g. getDrawable()  
@@ -307,13 +307,13 @@ Output:
 drawing circle   
 
 # Encapsulation
-### Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines.
+### Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule that is mixed with several medicines.
 
 We can create a fully encapsulated class in Java by making all the data members of the class private. Now we can use setter and getter methods to set and get the data in it.
 
-It provides you the control over the data. Suppose you want to set the value of id which should be greater than 100 only, you can write the logic inside the setter method. You can write the logic not to store the negative numbers in the setter methods.
+It provides you with control over the data. Suppose you want to set the value of id which should be greater than 100 only, you can write the logic inside the setter method. You can write the logic not to store the negative numbers in the setter methods.
 
-It is a way to achieve data hiding in Java because other class will not be able to access the data through the private data members.
+It is a way to achieve data hiding in Java because other classes will not be able to access the data through the private data members.
 
 ```java
 package com.javatpoint;  
@@ -335,11 +335,11 @@ this.name=name
 package com.javatpoint;  
 class Test{  
 public static void main(String[] args){  
-//creating instance of the encapsulated class  
+//creating an instance of the encapsulated class  
 Student s=new Student();  
 //setting value in the name member  
 s.setName("vijay");  
-//getting value of the name member  
+//getting the value of the name member  
 System.out.println(s.getName());  
 }  
 }  
@@ -349,13 +349,13 @@ System.out.println(s.getName());
 
 A java package is a group of similar types of classes, interfaces and sub-packages.
 
-Package in java can be categorized in two form, built-in package and user-defined package.
+Package in java can be categorized in two forms, built-in package and user-defined package.
 There are many built-in packages such as java, lang, awt, javax, swing, net, io, util, sql etc.
 
 ![](https://static.javatpoint.com/images/package.JPG)
 
 ### Subpackage in java
-Package inside the package is called the subpackage. It should be created to categorize the package further.
+The package inside the package is called the subpackage. It should be created to categorize the package further.
 
 
 
