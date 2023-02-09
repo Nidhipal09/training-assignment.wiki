@@ -1,5 +1,5 @@
 # instanceof
-instanceof is a keyword that is used for checking if a reference variable is containing a given type of object reference or not. Following is a Java program to show different behaviors of instanceof. Henceforth it is known as a comparison operator where the instance is getting compared to type returning boolean true or false as in java we do not have 0 and 1 boolean return types.
+instanceof is a keyword that is used for checking if a reference variable is containing a given type of object reference or not. Following is a Java program to show different behaviours of instanceof. Henceforth it is known as a comparison operator where the instance is getting compared to type returning boolean true or false as in java we do not have 0 and 1 boolean return types.
 
 ```java
 class Main {
@@ -19,7 +19,7 @@ Output
 true
 
 ```java
-// Java program to demonstrate working of instanceof Keyword
+// Java program to demonstrate the working of instanceof Keyword
 // Class 1
 // Parent class
 class Parent {}
@@ -56,7 +56,7 @@ class Main {
 
 		// instanceof returns true for all ancestors
 
-		// Note : Object is ancestor of all classes in Java
+		// Note: Object is ancestor of all classes in Java
 		if (cobj instanceof Object)
 			System.out.println(
 				"cobj is instance of Object");
@@ -79,7 +79,7 @@ There are three types of the conditional operator in Java
 The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
 
 ## Conditional OR
-The operator is applied between two Boolean expressions. It is denoted by the two OR operator (||). It returns true if any of the expression is true, else returns false.
+The operator is applied between two Boolean expressions. It is denoted by the two OR operators (||). It returns true if any of the expressions is true, else returns false.
 
 ```java
 public class ConditionalOperatorExample  
