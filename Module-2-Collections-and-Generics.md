@@ -2,13 +2,13 @@
 The equals() and hashcode() are the two important methods provided by the Object class **for comparing objects**. Since the Object class is the parent class for all Java objects, hence all objects inherit the default implementation of these two methods. 
 
 ## Java equals()
-In java equals() method is used **to compare equality of two Objects**. The equality can be compared in two ways:
+In java equals() method is used **to compare the equality of two Objects**. The equality can be compared in two ways:
 
-_**1. Shallow comparison:**_ The default implementation of equals method is defined in Java.lang.Object class which simply checks if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. Since Object class has no data members that define its state, it is also known as shallow comparison.    
-_**2. Deep Comparison:**_ Suppose a class provides its own implementation of equals() method in order to compare the Objects of that class w.r.t state of the Objects. That means data members (i.e. fields) of Objects are to be compared with one another. Such Comparison based on data members is known as deep comparison.
+_**1. Shallow comparison:**_ The default implementation of the equals method is defined in Java.lang.Object class which simply checks if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. Since the Object class has no data members that define its state, it is also known as a shallow comparison.    
+_**2. Deep Comparison:**_ Suppose a class provides its own implementation of the equals() method in order to compare the Objects of that class w.r.t state of the Objects. That means data members (i.e. fields) of Objects are to be compared with one another. Such Comparison based on data members is known as a deep comparison.
 
-The java equals() is a method of lang.Object class, and it is used to compare two objects.
-To compare two objects that whether they are the same, it compares the values of both the object's attributes. By default, two objects will be the same only if stored in the same memory location.
+The java equals() is a method of lang.Object class, and is used to compare two objects.
+To compare two objects whether are the same, it compares the values of both objects' attributes. By default, two objects will be the same only if stored in the same memory location.
 
 ### Syntax:
 public boolean equals(Object obj)  
@@ -65,16 +65,16 @@ c & d are Un-equal variables, and their respective hash values are: 74113750 & 7
 If we want to represent a group of individual objects as a single entity then we should go for Collection.
 
 ## What is Collection Framework?
-It defines several classes and interfaces which can be used a group of objects as single entity.
+It defines several classes and interfaces which can be used as a group of objects as a single entity.
 
 ## 9-Key Interfaces of Collection Framework
 ### i. Collection :
 * If we want to represent a group of individual objects as a single entity then we should go for Collection.
 * Collection interface defines the most common methods which are applicable for any Collection object.
-* In general collection interface is considered as root interface of Collection Framework.
+* In general collection interface is considered the root interface of the Collection Framework.
 
 ### ii. List:
-List is child interface of Collection.
+The list is the child interface of Collection.
 * If we want to represent a group of individual objects as a single entity where duplicates are allowed and insertion order preserved then we should go for List.
 
 ### iii. Set:
@@ -91,30 +91,30 @@ Set
 
 ### iv. SortedSet:
 It is the child interface of Set.
-If we want to represent a group of individual objects as a single entity where duplicates are not allowed but all objects should be inserted according to some sorting orde then we should go for SortedSet.
+If we want to represent a group of individual objects as a single entity where duplicates are not allowed but all objects should be inserted according to some sorting order then we should go for SortedSet.
 
 ### v. NavigableSet:
 * It is the child interface of SortedSet if defines several methods for navigation purposes.
 
 ### vi. Queue :
-It is child interface of Collection.
+It is the child interface of Collection.
 * If we want to represent a group of individual objects prior to processing then we should go for Queue.
-Ex: before sending a mail all mail id's we have to store somewhere and in which order we saved in the same order mail's should be delivered (First in First out) for this requirement Queue concept is the best choice.
+Ex: before sending a mail all mail IDs have to store somewhere and in which order we saved the same order mail should be delivered (First in First out) for this requirement Queue concept is the best choice.
 
-_All the above interfaces (Collection, List, Set, SortedSet, NavigableSet and Queue) meant for representing a group of individual objects._
-_If we want to represent a group of objects as key value pairs then we should go for Map Interface._
+_All the above interfaces (Collection, List, Set, SortedSet, NavigableSet and Queue) are meant for representing a group of individual objects._
+_If we want to represent a group of objects as key-value pairs then we should go for Map Interface._
 
 ### vii. Map:
 * Map is not the child interface of Collection.
-* If we want to represent a group of individual objects as key value pairs then should go for Map.
+* If we want to represent a group of individual objects as key-value pairs then should go for Map.
 Both key and value are objects, duplicated keys are not allowed but values can be duplicated
 
 ### viii. SortedMap:
-* It is the child interface of map.
-If we want to represent a group of key value pairs according to some sorting order of keys then we should go for SortedMap
+* It is the child interface of the map.
+If we want to represent a group of key-value pairs according to some sorting order of keys then we should go for SortedMap
 
 ### ix. NavigableMap:
-* It is the child interface of sorted map, it defines several utility methods for navigation purpose.
+* It is the child interface of the sorted map, it defines several utility methods for navigation purposes.
 
 ![Screenshot_2020-05-15-10-32-27-732_com google android youtube](https://user-images.githubusercontent.com/89642500/217222699-1c52862b-776f-48d8-96df-e1b5adfce360.png)
 ![Screenshot_2020-05-15-10-32-47-896_com google android youtube](https://user-images.githubusercontent.com/89642500/217222726-b804bc81-e274-426a-bcb8-e7d55e92108a.png)
@@ -177,7 +177,7 @@ This class is an implementation of the LinkedList data structure which is a line
 // class
 
 // Importing required classes
-import java.util.*;
+import java.util.LinkedList;
 
 // Main class
 public class GFG {
@@ -213,7 +213,7 @@ Output
 [A]   
 
 ## Stack- 
-The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions of empty, search, and peek.
+The class is based on the basic principle of last-in-first-out. In addition to the basic push and pop operations, the class provides three more functions empty, search, and peek.
 
 ```java
 // Java code for stack implementation
@@ -251,7 +251,7 @@ class Test
 		System.out.println("Element on stack top: " + element);
 	}
 	
-	// Searching element in the stack
+	// Searching elements in the stack
 	static void stack_search(Stack<Integer> stack, int element)
 	{
 		Integer pos = (Integer) stack.search(element);
@@ -295,7 +295,8 @@ It is also known as Array Double Ended Queue or Array Deck. This is a special ki
 // Java program to Implement ArrayDeque in Java
 
 // Importing utility classes
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 // ArrayDequeDemo
 public class GGFG {
@@ -368,18 +369,18 @@ public class GGFG {
 		}
 
 		// Operation 5
-		// element() method : to get Head element
+		// element() method: to get the Head element
 		System.out.println(
 			"\nHead Element using element(): "
 			+ de_que.element());
 
 		// Operation 6
-		// getFirst() method : to get Head element
+		// getFirst() method: to get the Head element
 		System.out.println("Head Element using getFirst(): "
 						+ de_que.getFirst());
 
 		// Operation 7
-		// getLast() method : to get last element
+		// getLast() method: to get the last element
 		System.out.println("Last Element using getLast(): "
 						+ de_que.getLast());
 
@@ -394,12 +395,12 @@ public class GGFG {
 			System.out.print(" " + arr[i]);
 
 		// Operation 9
-		// peek() method : to get head
+		// peek() method: to get head
 		System.out.println("\nHead element : "
 						+ de_que.peek());
 
 		// Operation 10
-		// poll() method : to get head
+		// poll() method: to get head
 		System.out.println("Head element poll : "
 						+ de_que.poll());
 
@@ -410,7 +411,7 @@ public class GGFG {
 		de_que.push(2365);
 
 		// Operation 12
-		// remove() method : to get head
+		// remove() method: to get head
 		System.out.println("Head element remove : "
 						+ de_que.remove());
 
@@ -454,7 +455,7 @@ The HashSet class implements the Set interface, backed by a hash table which is 
 
 ```java
 // Java program to illustrate the concept
-// of Collection objects storage in a HashSet
+// of Collection objects stored in a HashSet
 import java.io.*;
 import java.util.*;
 
@@ -493,7 +494,7 @@ Output:
 HashMap<K, V> is a part of Java’s collection since Java 1.2. This class is found in java.util package. It provides the basic implementation of the Map interface of Java. It stores the data in (Key, Value) pairs, and you can access them by an index of another type (e.g. an Integer). One object is used as a key (index) to another object (value). If you try to insert the duplicate key, it will replace the element of the corresponding key.
 
 ```java
-// Java program to illustrate HashMap class of java.util
+// Java program to illustrate the HashMap class of java.util
 // package
 
 // Importing HashMap class
@@ -548,10 +549,10 @@ value for key "vishal" is:- 10
 Java provides two interfaces to sort objects using data members of the class: 
 ###  Comparable
 
-A comparable object is capable of comparing itself with another object. The class itself must implements the java.lang.Comparable interface to compare its instances. 
+A comparable object is capable of comparing itself with another object. The class itself must implement the java.lang.Comparable interface to compare its instances. 
 
 ```java
-// A Java program to demonstrate use of Comparable
+// A Java program to demonstrate the use of Comparable
 import java.io.*;
 import java.util.*;
 
@@ -620,7 +621,7 @@ Force Awakens 8.3 2015
 Now, suppose we want to sort movies by their rating and names as well. When we make a collection element comparable(by having it implement Comparable), we get only one chance to implement the compareTo() method. The solution is using Comparator.
 
 ### Comparator
-Unlike Comparable, Comparator is external to the element type we are comparing. It’s a separate class. We create multiple separate classes (that implement Comparator) to compare by different members.
+Unlike Comparable, the Comparator is external to the element type we are comparing. It’s a separate class. We create multiple separate classes (that implement Comparator) to compare by different members.
 
 ```java
 //A Java program to demonstrate Comparator interface
@@ -858,7 +859,7 @@ The Object is the superclass of all other classes, and Object reference can refe
 1. Generic Method: Generic Java method takes a parameter and returns some value after performing a task. It is exactly like a normal function, however, a generic method has type parameters that are cited by actual type. This allows the generic method to be used in a more general way. 
 
 We can also write generic functions that can be called with different types of arguments based on the type of arguments passed to the generic method. The compiler handles each method.
-// Java program to show working of user defined
+// Java program to show the working of user-defined
 // Generic functions
 
 ```java
@@ -873,13 +874,13 @@ class Test {
 	// Driver method
 	public static void main(String[] args)
 	{
-		// Calling generic method with Integer argument
+		// Calling generic method with an Integer argument
 		genericDisplay(11);
 
-		// Calling generic method with String argument
+		// Calling generic method with a String argument
 		genericDisplay("GeeksForGeeks");
 
-		// Calling generic method with double argument
+		// Calling generic method with a double argument
 		genericDisplay(1.0);
 	}
 }
