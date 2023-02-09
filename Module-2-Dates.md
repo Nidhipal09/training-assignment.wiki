@@ -1,4 +1,4 @@
-We can import the java.time package to work with the date and time API. The package includes many date and time classes. For example:
+We can import java.time package to work with the date and time API. The package includes many date and time classes. For example:
 
 _**Class**_	            _**Description**_
 LocalDate	    Represents a date (year, month, day (yyyy-MM-dd))
@@ -39,7 +39,7 @@ public class Main {
 The output will be:
 06:33:22.645415
 
-## Display Current Date and Time
+## Display the Current Date and Time
 
 ```java
 import java.time.LocalDateTime; // import the LocalDateTime class
@@ -101,7 +101,7 @@ class GFG {
 		// format to date object
 		DateFormat df = new SimpleDateFormat(date);
 
-		// Get the date using calendar object
+		// Get the date using the calendar object
 		Date today = Calendar.getInstance()
 						.getTime();
 
