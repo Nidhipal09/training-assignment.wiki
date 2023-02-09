@@ -1,6 +1,6 @@
 # Lamda expressions
 
-A lambda expression is a short block of code which takes in parameters and returns a value. Lambda expressions are similar to methods, but they do not need a name and they can be implemented right in the body of a method.
+A lambda expression is a short block of code that takes in parameters and returns a value. Lambda expressions are similar to methods, but they do not need a name and they can be implemented right in the body of a method.
 
 ### Syntax
 The simplest lambda expression contains a single parameter and an expression:
@@ -41,11 +41,11 @@ Functional interfaces are included in Java SE 8 with Lambda expressions and Meth
 Before Java 8, we had to create anonymous inner class objects or implement these interfaces.
 
 ```java
-// Java program to demonstrate functional interface
+// Java program to demonstrate the functional interface
 class Test {
 	public static void main(String args[])
 	{
-		// create anonymous inner class object
+		// create an anonymous inner-class object
 		new Thread(new Runnable() {
 			@Override public void run()
 			{
@@ -103,7 +103,7 @@ Consumer<Integer> consumer = (value) -> System.out.println(value);
 This implementation of the Java Consumer functional interface prints the value passed as a parameter to the print statement.
 
 # 2. Predicate 
-In scientific logic, a function that accepts an argument and, in return, generates a boolean value as an answer is known as a predicate. Similarly, in the java programming language, a predicate functional interface of java is a type of function which accepts a single value or argument and does some sort of processing on it, and returns a boolean (True/ False) answer. The implementation of the Predicate functional interface also encapsulates the logic of filtering (a process that is used to filter stream components on the base of a provided predicate) in Java.
+In scientific logic, a function that accepts an argument and, in return, generates a boolean value as an answer is known as a predicate. Similarly, in the java programming language, a predicate functional interface of java is a type of function that accepts a single value or argument and does some sort of processing on it and returns a boolean (True/ False) answer. The implementation of the Predicate functional interface also encapsulates the logic of filtering (a process that is used to filter stream components on the base of a provided predicate) in Java.
 
 ## Bi-Predicate – 
 Bi-Predicate is also an extension of the Predicate functional interface, which, instead of one, takes two arguments, does some processing, and returns the boolean value.
@@ -113,7 +113,7 @@ public interface Predicate<T> {
    boolean test(T t);
 }
 
-The Java predicate functional interface can also be implemented using Lambda expressions. The example of implementation of Predicate functional interface is given below – 
+The Java predicate functional interface can also be implemented using Lambda expressions. An example of the implementation of the Predicate functional interface is given below – 
 Predicate predicate = (value) -> value != null;
 
 # 3. Function  
@@ -122,7 +122,7 @@ A function is a type of functional interface in Java that receives only a single
 ## Bi-Function – 
 The Bi-Function is substantially related to a Function. Besides, it takes two arguments, whereas Function accepts one argument. 
 
-### The prototype and syntax of Bi-Function is given below –
+### The prototype and syntax of Bi-Function are given below –
 @FunctionalInterface
 public interface BiFunction<T, U, R> 
 {
@@ -130,10 +130,10 @@ public interface BiFunction<T, U, R>
   .......
 }
 
-In the above code of interface, T, U are the inputs, and there is only one output that is R
+In the above code of interface, T, and U are the inputs, and there is only one output that is R
 
 ## Unary Operator and Binary Operator – 
-There are also two other functional interfaces which are named as Unary Operator and Binary Operator. They both extend the Function and Bi-Function, respectively.
+There are also two other functional interfaces which are named Unary Operator and Binary Operator. They both extend the Function and Bi-Function, respectively.
 
 The prototype of the Unary Operator and Binary Operator is given below –
 
@@ -182,12 +182,12 @@ class Test {
 		List<String> names = Arrays.asList(
 			"Geek", "GeeksQuiz", "g1", "QA", "Geek2");
 
-		// declare the predicate type as string and use
-		// lambda expression to create object
+		// declare the predicate type as a string and use
+		// lambda expression to create an object
 		Predicate<String> p = (s) -> s.startsWith("G");
 
 		// Iterate through the list
-		for (String st : names) {
+		for (String st: names) {
 			// call the test method
 			if (p.test(st))
 				System.out.println(st);
