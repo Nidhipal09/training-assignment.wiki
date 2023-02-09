@@ -1,32 +1,32 @@
 # Definition
-In Java, string is basically an object that represents sequence of char values. **An array of characters works same as Java string**. For example:
+In Java, the string is basically an object that represents a sequence of char values. **An array of characters works the same as Java string**. For example:
 
 char[] ch={'j','a','v','a','t','p','o','i','n','t'};  
 
 String s=new String(ch);  
-is same as:    
+is the same as:    
 String s="javatpoint";  
 
 ## How to create a string object?
-There are two ways to create String object:
+There are two ways to create a String object:
 
 ### 1) String Literal
 Java String literal is created **by using double quotes**. For Example:
 String s="welcome";  
 
-Each time you create a string literal, the JVM checks the **"string constant pool"** first. If the string already exists in the pool, a reference to the pooled instance is returned. If the string doesn't exist in the pool, a new string instance is created and placed in the pool. For example:
+Each time you create a string literal, the JVM checks the **" string constant pool"** first. If the string already exists in the pool, a reference to the pooled instance is returned. If the string doesn't exist in the pool, a new string instance is created and placed in the pool. For example:
 
 String s1="Welcome";  
 String s2="Welcome";//It doesn't create a new instance  
 
 ![](https://static.javatpoint.com/core/images/java-string.png)
 
-In the above example, only one object will be created. Firstly, JVM will not find any string object with the value "Welcome" in string constant pool that is why it will create a new object. After that it will find the string with the value "Welcome" in the pool, it will not create a new object but will return the reference to the same instance.
+In the above example, only one object will be created. Firstly, JVM will not find any string object with the value "Welcome" in the string constant pool which is why it will create a new object. After that it will find the string with the value "Welcome" in the pool, it will not create a new object but will return the reference to the same instance.
 
 ### 2) By new keyword
 String s=new String("Welcome");//creates two objects and one reference variable  
 
-In such case, JVM will create a new string object in normal (non-pool) heap memory, and the literal "Welcome" will be placed in the string constant pool. The variable s will refer to the object in a heap (non-pool).
+In such a case, JVM will create a new string object in normal (non-pool) heap memory, and the literal "Welcome" will be placed in the string constant pool. The variable s will refer to the object in a heap (non-pool).
 
 Java String Example
 
@@ -51,7 +51,7 @@ example
 ## Immutable String in Java
 **String objects are immutable. **Immutable simply means unmodifiable or unchangeable.
 
-**Once String object is created its data or state can't be changed but a new String object is created.**
+**Once a String object is created its data or state can't be changed but a new String object is created.**
 
 ```java
 class Testimmutablestring{  
@@ -158,12 +158,12 @@ olleH
 
 
 ## Java StringBuilder Class
-**The Java StringBuilder class is same as StringBuffer class except that it is non-synchronized.**
+**The Java StringBuilder class is the same as the StringBuffer class except that it is non-synchronized.**
 
 ## Java String Class Methods
 
 ### Java String toUpperCase() and toLowerCase() method
-The Java String toUpperCase() method converts this String into uppercase letter and String toLowerCase() method into lowercase letter.
+The Java String toUpperCase() method converts this String into an uppercase letter and String toLowerCase() method into a lowercase letter.
 
 ```java
 public class Stringoperation1  
@@ -222,7 +222,7 @@ true
 true
 
 ### Java String charAt() Method
-The String class charAt() method returns a character at specified index.
+The String class charAt() method returns a character at the specified index.
 
 ```java
 public class Stringoperation4  
@@ -241,7 +241,7 @@ S
 h
 
 ### Java String length() Method
-The String class length() method returns length of the specified String.
+The String class length() method returns the length of the specified String.
 
 ```java
 public class Stringoperation5  
@@ -278,7 +278,7 @@ Output:
 Sachin
 
 ### Java String valueOf() Method
-The String class valueOf() method coverts given type such as int, long, float, double, boolean, char and char array into String.
+The String class valueOf() method converts given types such as int, long, float, double, boolean, char and char array into String.
 
 ```java
 public class Stringoperation7  
@@ -296,7 +296,7 @@ Output:
 1010
 
 ### Java String replace() Method
-The String class replace() method replaces all occurrence of first sequence of character with second sequence of character.
+The String class replace() method replaces all occurrences of the first sequence of characters with the second sequence of characters.
 
 ```java
 public class Stringoperation8  
@@ -304,7 +304,7 @@ public class Stringoperation8
 public static void main(String ar[])  
 {  
 String s1="Java is a programming language. Java is a platform. Java is an Island.";      
-String replaceString=s1.replace("Java","Kava");//replaces all occurrences of "Java" to "Kava"      
+String replaceString=s1.replace("Java", "Kava");//replaces all occurrences of "Java" to "Kava"      
 System.out.println(replaceString);    
 }  
 }  
