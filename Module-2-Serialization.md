@@ -5,7 +5,7 @@ Serializable objects can be written to streams, and hence files, object database
 
 ### "Serialization"- 
 A process that **converts an instance into a stream of bytes**. **Those bytes can be stored in files, sent over a network connection, etc.**, and have enough information to allow a JVM (at least, one that knows about the object's type) to reconstruct the object later possibly in a different instance of the application, or even on a whole other machine!
-Serialization is a mechanism of converting the state of an object into a byte stream. Deserialization is the reverse process where the byte stream is used to recreate the actual Java object in memory. This mechanism is used to persist the object.
+Serialization is a mechanism for converting the state of an object into a byte stream. Deserialization is the reverse process where the byte stream is used to recreate the actual Java object in memory. This mechanism is used to persist the object.
 **The byte stream created is platform-independent. ** So, the object serialized on one platform can be deserialized on a different platform. To make a Java object serializable we implement the java.io.Serializable interface.
 ![](https://media.geeksforgeeks.org/wp-content/cdn-uploads/gq/2016/01/serialize-deserialize-java.png)
 
@@ -31,10 +31,10 @@ The ObjectOutputStream class provides implementations for different methods pres
 
 * write() Method
 * write() - writes a byte of data to the output stream
-* writeBoolean() - writes data in boolean form
+* writeBoolean() - writes data in the boolean form
 * writeChar() - writes data in character form
 * writeInt() - writes data in integer form
-* writeObject() - writes object to the output stream
+* writeObject() - writes the object to the output stream
 
 ```java
 import java.io.FileInputStream;
@@ -106,7 +106,7 @@ The ObjectInputStream class provides implementations of different methods presen
 
 * read() Method
 * read() - reads a byte of data from the input stream
-* readBoolean() - reads data in boolean form
+* readBoolean() - reads data in the boolean form
 * readChar() - reads data in character form
 * readInt() - reads data in integer form
 * readObject() - reads the object from the input stream
@@ -178,7 +178,7 @@ class Dog implements Serializable {
 class Main {
     public static void main(String[] args) {
 
-        // Creates an object of Dog class
+        // Creates an object of the Dog class
         Dog dog = new Dog("Tyson", "Labrador");
 
         try {
