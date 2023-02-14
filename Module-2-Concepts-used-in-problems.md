@@ -1,4 +1,4 @@
-## Concepts used in solving problems of module-2.
+**Concepts used in solving problems of module-2.**
 
 # JavaBean class
 A JavaBean is just a standard. It is a regular Java class, except it follows certain conventions:
