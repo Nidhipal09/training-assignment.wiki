@@ -97,7 +97,7 @@ The consumer interface of the functional interface is the one that accepts only 
 ## Bi-Consumer – 
 Bi-Consumer is the most exciting variant of the Consumer interface. The consumer interface takes only one argument, but on the other side, the Bi-Consumer interface takes two arguments. Both, Consumer and Bi-Consumer have no return value. It also returns nothing just like the Consumer interface. It is used in iterating through the entries of the map. 
 
-### Syntax / Prototype of Consumer Functional Interface – 
+### Syntax of Consumer Functional Interface – 
 Consumer<Integer> consumer = (value) -> System.out.println(value);
 
 This implementation of the Java Consumer functional interface prints the value passed as a parameter to the print statement.
@@ -122,7 +122,7 @@ A function is a type of functional interface in Java that receives only a single
 ## Bi-Function – 
 The Bi-Function is substantially related to a Function. Besides, it takes two arguments, whereas Function accepts one argument. 
 
-### The prototype and syntax of Bi-Function are given below –
+### Syntax of Bi-Function functional interface –
 @FunctionalInterface
 public interface BiFunction<T, U, R> 
 {
@@ -154,7 +154,7 @@ public interface BinaryOperator<T> extends BiFunction<T, U, R>
 # 4. Supplier 
 The Supplier functional interface is also a type of functional interface that does not take any input or argument and yet returns a single output.
 
-### Syntax / Prototype of Supplier Functional Interface is –
+### Syntax of Supplier Functional Interface is –
 @FunctionalInterface
 public interface Supplier<T>{
  
