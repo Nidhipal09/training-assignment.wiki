@@ -38,7 +38,7 @@ Each JVM thread that carries out the task of a specific method has a program cou
 JVM triggers this process and as per the JVM garbage collection, the process is done or else withheld. _**It reduces the burden of the programmer by automatically performing the allocation or deallocation of memory.**_
 The garbage collection process causes the rest of the processes or threads to be paused and thus is costly. This problem is unacceptable for the client but can be eliminated by applying several garbage collector-based algorithms. This process of applying an algorithm is often termed Garbage Collector tuning and is important for improving the performance of a program.
 
-### System.gc() and Runtime.gc() are the methods that request Garbage collection to JVM explicitly but it doesn’t ensures garbage collection as the final decision of garbage collection is of JVM only.
+** System.gc() and Runtime.gc() are the methods that request Garbage collection to JVM explicitly but it doesn’t ensures garbage collection as the final decision of garbage collection is of JVM only.**
 
 
 
