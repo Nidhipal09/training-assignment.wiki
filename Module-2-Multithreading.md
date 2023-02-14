@@ -179,10 +179,10 @@ Output:
 # Java Thread notify() method
 The notify() method of the thread class is used to wake up a single thread. This method gives the notification for only one thread which is waiting for a particular object.
 
-### Syntax
+**Syntax**
 public final void notify()  
 
-### Return
+**Return**
 This method does not return any value.
 
 ```java
@@ -273,10 +273,10 @@ Thread-1...notified
 # Java Thread notifyAll() method
 The notifyAll() method of the thread class is used to wake up all threads. This method gives the notification to all waiting threads of a particular object.
 
-### Syntax
+**Syntax**
 public final void notifyAll() 
  
-### Return
+**Return**
 This method does not return any value.
 
 ```java
@@ -378,7 +378,7 @@ Thread Synchronization
 ### Concept of Lock in Java
 Synchronization is built around an internal entity known as the lock or monitor. Every object has a lock associated with it. By convention, a thread that needs consistent access to an object's fields has to acquire the object's lock before accessing them, and then release the lock when it's done with them.
 
-### Understanding the problem without Synchronization
+**Understanding the problem without Synchronization**
 
 ```java
 class Table{  
@@ -499,7 +499,7 @@ Output:
 ## Synchronized Block in Java
 Synchronized block can be used to perform synchronization on any specific resource of the method. Suppose we have 50 lines of code in our method, but we want to synchronize only 5 lines, in such cases, we can use a synchronized block.
 
-### Syntax
+**Syntax**
 synchronized (object reference expression) {     
   //code block     
 }    
