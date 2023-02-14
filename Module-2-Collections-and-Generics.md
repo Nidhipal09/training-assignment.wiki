@@ -10,13 +10,13 @@ _**2. Deep Comparison:**_ Suppose a class provides its own implementation of the
 The java equals() is a method of lang.Object class, and is used to compare two objects.
 To compare two objects whether are the same, it compares the values of both objects' attributes. By default, two objects will be the same only if stored in the same memory location.
 
-### Syntax:
+**Syntax:**
 public boolean equals(Object obj)  
 
-### Parameter:
+**Parameter:**
 obj- It takes the reference object as the parameter, with which we need to make the comparison.
 
-### Returns:
+**Returns:**
 It returns the true if both the objects are the same, else returns false.
 
 ## Java hashcode()
@@ -25,10 +25,10 @@ To get this hashcode value for an object, we can use the hashcode() method in Ja
 Since this method is defined in the Object class, hence it is inherited by user-defined classes also.
 The hashcode() method returns the same hash value when called on two objects, which are equal according to the equals() method. And if the objects are unequal, it usually returns different hash values.
 
-### Syntax:
+**Syntax:**
 public int hashCode()  
 
-### Returns:
+**Returns:**
 It returns the hash code value for the given objects.
 
 ![](https://static.javatpoint.com/core/images/equals-and-hashcode-in-java.png)
@@ -740,14 +740,14 @@ Sorted by year
  
 # Collections Sorting
 
-### We can sort the elements of:
+**We can sort the elements of:**
 1. String objects
 2. Wrapper class objects
 3. User-defined class objects
 
 Collections class provides static methods for sorting the elements of a collection.
 
-### Method of Collections class for sorting List elements
+**Method of Collections class for sorting List elements**
 
 public void sort(List list): is used to sort the elements of List. List elements must be of the Comparable type.
 
