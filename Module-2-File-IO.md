@@ -86,7 +86,7 @@ Welcome.
 ## FileInputStream
 Java FileInputStream class obtains input bytes from a [file](https://www.javatpoint.com/java-file-class). It is used for reading byte-oriented data (streams of raw bytes) such as image data, audio, video etc. You can also read character-stream data. But, for reading streams of characters, it is recommended to use [FileReader](https://www.javatpoint.com/java-filereader-class) class.
 
-### Java FileInputStream example 1: read a single character
+**Java FileInputStream example 1: read a single character**
 
 ```java
 import java.io.FileInputStream;  
@@ -110,7 +110,7 @@ Welcome
 Output:   
 W
 
-### Java FileInputStream example 2: read all characters
+**Java FileInputStream example 2: read all characters**
 
 ```java
 import java.io.FileInputStream;  
