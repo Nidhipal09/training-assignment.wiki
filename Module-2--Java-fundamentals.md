@@ -1,6 +1,6 @@
 # Naming Conventions
-### Java naming convention is a rule to follow as you decide what to name your identifiers such as class, package, variable, constant, method, etc.
-But, it is not forced to follow. So, it is known as convention not the rule.
+**Java naming convention is a rule to follow as you decide what to name your identifiers such as class, package, variable, constant, method, etc.**
+**But, it is not forced to follow. So, it is known as convention not the rule.**
 
 The readability of Java programs increases.
 
@@ -35,7 +35,7 @@ If the name is combined with two words, the second word will start with an upper
 
 
 # Access Modifiers 
-### The access modifiers in Java specify the accessibility or scope of a field, method, constructor, or class. 
+** The access modifiers in Java specify the accessibility or scope of a field, method, constructor, or class. **
 
 There are four types of Java access modifiers:
 
@@ -51,7 +51,7 @@ The access level of a public modifier is everywhere. It can be accessed from wit
 ![](https://www.tutorialcup.com/wp-content/uploads/2020/08/AccessModifiers.png)
 
 # Arrays
-### Arrays are used to store multiple values in a single variable, instead of declaring separate variables for each value.
+** Arrays are used to store multiple values in a single variable, instead of declaring separate variables for each value.**
 To declare an array, define the variable type with square brackets: `String[] cars;`
 
 We have now declared a variable that holds an array of strings. To insert values to it, you can place the values in a comma-separated list, inside curly braces: `String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};`
@@ -60,14 +60,14 @@ We have now declared a variable that holds an array of strings. To insert values
 **Change an Array Element** - `cars[i] = "Opel";`
 
 ## Multidimensional Arrays
-### A multidimensional array is an array of arrays. Multidimensional arrays are useful when you want to store data as a tabular form, like a table with rows and columns.
+**A multidimensional array is an array of arrays. Multidimensional arrays are useful when you want to store data as a tabular form, like a table with rows and columns.**
 `int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };`
 
 **Access Elements** - `myNumbers[1][2]`  
 **Change Element Values** - `myNumbers[1][2] = 9;`
 
 # Enums
-### An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).
+**An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).**
 
 To create an enum, use the enum keyword (instead of class or interface), and separate the constants with a comma. Note that they should be in uppercase letters:
 `enum Level {`
@@ -83,11 +83,11 @@ You can access enum constants with the dot syntax:
 The only difference is that enum constants are public, static and final (unchangeable - cannot be overridden).
 
 # Initialization Blocks
-### Instance Initializer block is used to initialize the instance data member. It runs each time when the object of the class is created.
+**Instance Initializer block is used to initialize the instance data member. It runs each time when the object of the class is created.**
 
 It seems that the instance initializer block is firstly invoked but NO. The instance initializer block is invoked at the time of object creation. The java compiler copies the instance initializer block in the constructor after the first statement super(). So firstly, the constructor is invoked.
 
-### Why use instance initializer block?   
+**Why use instance initializer block?   **
 Suppose I have to perform some operations while assigning value to an instance data member.
 
 # Constructors
@@ -114,7 +114,7 @@ There are two types of constructors in Java:
 # Destructor
 In Java, when we create an object of the class it occupies some space in the memory (heap). If we do not delete these objects, it remains in the memory and occupies unnecessary space that is not upright from the aspect of programming. To resolve this problem, we use the destructor.
 
-### The constructor is used to initialize objects while the destructor is used to delete or destroy the object that releases the resource occupied by the object.
+**The constructor is used to initialize objects while the destructor is used to delete or destroy the object that releases the resource occupied by the object.**
 
 **There is no concept of destructor in Java.** In place of the destructor, Java provides a garbage collector that works the same as the destructor. The garbage collector is a program (thread) that runs on the JVM. It automatically deletes the unused objects (objects that are no longer used) and frees up the memory. The programmer has no need to manage memory, manually. It can be error-prone, and vulnerable, and may lead to a memory leak.
 It is a special method that automatically gets called when an object is no longer used. When an object completes its life cycle the garbage collector deletes that object and deallocates or releases the memory occupied by the object.
@@ -123,7 +123,7 @@ The Java Object class provides the finalize() method that works the same as the 
 # Class
 Everything in Java is associated with classes and objects, along with their attributes and methods. For example: in real life, a car is an object. The car has attributes, such as weight and colour, and methods, such as drive and brake.
 
-### A Class is like an object constructor or a "blueprint" for creating objects.
+**A Class is like an object constructor or a "blueprint" for creating objects.**
 
 ## Create a Class
 To create a class, use the keyword class:
@@ -158,7 +158,7 @@ public class Main {
 # Interface
 An interface is a completely "abstract class" that is used to group related methods with empty bodies:
 
-### Java Interface also represents the IS-A relationship.
+** Java Interface also represents the IS-A relationship.**
 
 ## How to declare an interface?
 
