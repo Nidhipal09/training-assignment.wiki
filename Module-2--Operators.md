@@ -100,7 +100,7 @@ false
 ## Ternary Operator
 The ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. It can be used instead of the if-else statement.
 
-### variable = (condition) ? expression1 : expression2  
+**variable = (condition) ? expression1 : expression2  **
 
 ![](https://static.javatpoint.com/core/images/conditional-operator-in-java.png)
 
@@ -124,7 +124,8 @@ The largest number is: 89
 
 ![](https://static.javatpoint.com/core/images/conditional-operator-in-java3.png)
 
-## ! Logical not- Reverse the result, returns false if the result is true
+## ! Logical not- 
+Reverse the result, returns false if the result is true
 
 # Arithmetic
 
