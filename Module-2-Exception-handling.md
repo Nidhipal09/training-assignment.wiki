@@ -52,13 +52,13 @@ The "throws" keyword is used to declare exceptions. It specifies that there may 
 # Common Scenarios of Java Exceptions
 There are given some scenarios where unchecked exceptions may occur. They are as follows:
 
-## 1) A scenario where ArithmeticException occurs
+**1) A scenario where ArithmeticException occurs**
 If we divide any number by zero, there occurs an ArithmeticException.
 ```java 
 int a=50/0;//ArithmeticException  
 ```
 
-## 2) A scenario where NullPointerException occurs
+**2) A scenario where NullPointerException occurs**
 If we have a null value in any variable, performing any operation on the variable throws a NullPointerException.
 
 # Java try-catch block
