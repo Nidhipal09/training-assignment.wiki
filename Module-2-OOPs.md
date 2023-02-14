@@ -12,15 +12,15 @@ Any entity that has a state and behaviour is known as an object. For example, a 
 
 An Object can be defined as an instance of a class. An object contains an address and takes up some space in memory.
 
-### Example: A dog is an object because it has states like colour, name, breed, etc. as well as behaviours like wagging the tail, barking, eating, etc.
+**Example: A dog is an object because it has states like colour, name, breed, etc. as well as behaviours like wagging the tail, barking, eating, etc.**
 
 # Class
-### Collection of objects is called a class. It is a logical entity.
+**Collection of objects is called a class. It is a logical entity.**
 
 A class can also be defined as a blueprint from which you can create an individual object. Class doesn't consume any space.
 
 # Inheritance
-### Inheritance in Java is a mechanism in which one object acquires all the properties and behaviours of a parent object.
+**Inheritance in Java is a mechanism in which one object acquires all the properties and behaviours of a parent object.**
 The idea behind inheritance in Java is that you can create new classes that are built upon existing classes. When you inherit from an existing class, you can reuse methods and fields of the parent class. Moreover, you can add new methods and fields in your current class also.
 
 **Inheritance represents the IS-A relationship which is also known as a parent-child relationship.**
@@ -163,7 +163,7 @@ Compile Time Error
 The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be displayed in more than one form. 
 
 ## Method Overloading 
-### If a class has multiple methods having the same name but different parameters, it is known as Method Overloading.
+**If a class has multiple methods having the same name but different parameters, it is known as Method Overloading.**
 
 There are two ways to overload the method in java
 1. By changing the number of arguments
@@ -204,7 +204,7 @@ Output:
 24.9   
 
 ## Method Overriding
-### If a subclass (child class) has the same method as declared in the parent class, it is known as method overriding in Java.
+**If a subclass (child class) has the same method as declared in the parent class, it is known as method overriding in Java.**
 
 Consider a scenario where the Bank is a class that provides functionality to get the rate of interest. However, the rate of interest varies according to banks. For example, SBI, ICICI and AXIS banks could provide 8%, 7%, and 9% rates of interest.
 
@@ -244,7 +244,7 @@ ICICI Rate of Interest: 7
 AXIS Rate of Interest: 9   
 
 # Abstraction
-### Abstraction is a process of hiding the implementation details and showing only functionality to the user.
+**Abstraction is a process of hiding the implementation details and showing only functionality to the user.**
 
 Another way is it shows only essential things to the user and hides the internal details, for example, sending SMS where you type the text and send the message. You don't know the internal processing of message delivery.
 
@@ -307,7 +307,7 @@ Output:
 drawing circle   
 
 # Encapsulation
-### Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule that is mixed with several medicines.
+**Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule that is mixed with several medicines.**
 
 We can create a fully encapsulated class in Java by making all the data members of the class private. Now we can use setter and getter methods to set and get the data in it.
 
