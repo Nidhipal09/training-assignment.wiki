@@ -25,7 +25,7 @@ There are two types of nested classes non-static and static nested classes. The 
 ## Member Inner class
 **A non-static class that is created inside a class but outside a method** is called a member inner class. It is also known as a **regular inner class**. It can be declared with access modifiers like public, default, private, and protected.
 
-### Syntax:
+**Syntax:**
 
 class Outer{  
  //code  
@@ -57,7 +57,7 @@ data is 30
 * Class (may be abstract or concrete).
 * Interface
 
-### Java anonymous inner class example using class
+**Java anonymous inner class example using class**
 
 ```java
 abstract class Person{  
@@ -76,7 +76,7 @@ class TestAnonymousInner{
 output:     
 nice fruits
 
-### Java anonymous inner class example using the interface
+**Java anonymous inner class example using the interface**
 
 ```java
 interface Eatable{  
@@ -122,7 +122,7 @@ Output:
 **A static class is a class that is created inside a class**, and is called a static nested class in Java. _It cannot access non-static data members and methods. It can be accessed by outer class name. _
 _It can access static data members of the outer class, including private. The static nested class cannot access non-static (instance) data members_
 
-### Java static nested class example with instance method 
+**Java static nested class example with instance method **
 
 ```java
 class TestOuter1{  
@@ -140,7 +140,7 @@ class TestOuter1{
 Output:     
 data is 30
 
-### Java static nested class example with a static method
+**Java static nested class example with a static method**
 If you have the static member inside the static nested class, you don't need to create an instance of the static nested class.
 
 ```java
