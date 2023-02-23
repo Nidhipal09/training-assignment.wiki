@@ -75,7 +75,7 @@ function canRide(height) {
 }
 ```
 
-#### The JavaScript language provides the Object.freeze method to prevent an object from being mutated.
+**The JavaScript language provides the Object.freeze method to prevent an object from being mutated.**
 
 ```java
 // CASE 1: The object is mutable and the variable can be reassigned.
@@ -157,7 +157,7 @@ const map3 = new Map([...map].filter(([key]) => key !== 1));
 const map4 = new Map();
 ```
 
-#### If you need a performance boost, then consider using Immutable.js.
+**If you need a performance boost, then consider using Immutable.js.**
 
 
 # Function composition-
