@@ -31,7 +31,7 @@ Usage of the following functionalities is not encouraged.
 
 **Code is written once and changed many times.**
 
-Imperative programming, due to familiarity is easier to write but difficult to read.
+Imperative programming, due to familiarity is easier to write but difficult to read.    
 Functional programming, due to unfamiliarity is difficult to write but easier to read.
 
 # Pure functions
