@@ -1,6 +1,7 @@
 **Code is written once and changed many times.**
 
-Imperative programming- how to do something.
+## Imperative programming- 
+**how to do something.**
 eg- 
 ```java
 for (let i = 0; i < arr.length; i++) {
@@ -9,26 +10,27 @@ for (let i = 0; i < arr.length; i++) {
 ```
 
 or
-For making a cup of tea- 
+**For making a cup of tea- **
 1. Go to the kitchen.
 2. If there is a kettle in the room, and it has enough water for a cup of tea, turn on the kettle.
 3. If there is a kettle in the room, and it doesn't have enough water for a cup of tea, fill the kettle with enough water for a cup of tea, then turn on the kettle.
 4. And so on
 
-Declarative programming- what you want to do, without saying how.
+## Declarative programming- 
+**what you want to do, without saying how.**
 eg- 
 ```java
 SELECT * FROM customers
 ```
 
 or 
-Ask the cook to make you a cup of tea (I don't care how you do it, just bring me some tea).
+**Ask the cook to make you a cup of tea (I don't care how you do it, just bring me some tea).**
 
-Functional programming- A sub-paradigm from the Declarative programming, this affects the way we write functional code. It generally leads to less code, because JavaScript already has a lot of the in-built functions we commonly need. 
+## Functional programming- 
+A sub-paradigm from Declarative programming, affects the way we write functional code. It generally leads to less code, because JavaScript already has a lot of the in-built functions we commonly need. 
 
 _Imperative programming, due to familiarity is easier to write but difficult to read._             
 _Functional programming, due to unfamiliarity is difficult to write but easier to read._
-
 
 # What functional programming isn't?
 Usage of the following functionalities is not encouraged.
