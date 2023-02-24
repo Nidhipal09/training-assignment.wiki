@@ -96,19 +96,17 @@ function multiply(a, b) {
 ```
 
 ### benefits to pure functions:
-
-1. They're easier to reason about and debug because they don't depend on mutable state.
+1. They're easier to debug because they don't depend on mutable states.
 2. The return value can be cached or "memoized" to avoid recomputing it in the future.
-3. They're easier to test because no dependencies (such as logging, Ajax, database, etc.) need to be mocked.
 
 
 # Immutability
 
 ```java
-const heightRequirement = 46;
+const b=1;
 
-function canRide(height) {
-  return height >= heightRequirement;
+function add(a) {
+  return a+b;
 }
 ```
 
@@ -124,6 +122,7 @@ o1.foo = 'something different';
 // Reassign the variable
 o1 = { message: "I'm a completely new object" };
 
+//-------------------------------------------------------------------------------------
 
 // CASE 2: The object is still mutable but the variable cannot be reassigned.
 const o2 = { foo: 'baz' };
@@ -134,6 +133,7 @@ o2.foo = 'Something different, yet again';
 // Cannot reassign the variable
 // o2 = { message: 'I will cause an error if you uncomment me' }; // Error!
 
+//-------------------------------------------------------------------------------------
 
 // CASE 3: The object is immutable but the variable can be reassigned.
 let o3 = Object.freeze({ foo: "Can't mutate me" });
@@ -144,6 +144,7 @@ let o3 = Object.freeze({ foo: "Can't mutate me" });
 // Can still reassign the variable
 o3 = { message: "I'm some other object, and I'm even mutable -- so take that!" };
 
+//-------------------------------------------------------------------------------------
 
 // CASE 4: The object is immutable and the variable cannot be reassigned. This is what we want!!!!!!!!
 const o4 = Object.freeze({ foo: 'never going to change me' });
@@ -154,6 +155,8 @@ const o4 = Object.freeze({ foo: 'never going to change me' });
 // Cannot reassign the variable
 // o4 = { message: "ain't gonna happen, sorry" }; // Error
 ```
+
+**Immutability on an array-**
 
 ```java
 const a = Object.freeze([4, 5, 6]);
@@ -177,6 +180,7 @@ const f = R.sort(myCompareFunction, a); // R = Ramda
 const g = R.reverse(a); // R = Ramda
 ```
 
+**Immutability on a map-**
 ```java
 const map = new Map([
   [1, 'one'],
@@ -196,24 +200,17 @@ const map4 = new Map();
 
 **If you need a performance boost, then consider using Immutable.js.**
 
-
 # Function composition-
 
 ```java
-// h(x) = x + 1
-// number -> number
 function h(x) {
   return x + 1;
 }
 
-// g(x) = x^2
-// number -> number
 function g(x) {
   return x * x;
 }
 
-// f(x) = convert x to string
-// number -> string
 function f(x) {
   return x.toString();
 }
