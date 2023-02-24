@@ -8,7 +8,7 @@ for (let i = 0; i < arr.length; i++) {
 ```
 
 or   
-**For making a cup of tea- **     
+**For making a cup of tea-**     
 1. Go to the kitchen.
 2. If there is a kettle in the room, and it has enough water for a cup of tea, turn on the kettle.
 3. If there is a kettle in the room, and it doesn't have enough water for a cup of tea, fill the kettle with enough water for a cup of tea, then turn on the kettle.
