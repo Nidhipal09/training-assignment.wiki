@@ -24,6 +24,8 @@ SELECT * FROM customers
 or 
 Ask the cook to make you a cup of tea (I don't care how you do it, just bring me some tea).
 
+Functional programming- A sub-paradigm from the Declarative programming, this affects the way we write functional code. It generally leads to less code, because JavaScript already has a lot of the in-built functions we commonly need. 
+
 _Imperative programming, due to familiarity is easier to write but difficult to read._             
 _Functional programming, due to unfamiliarity is difficult to write but easier to read._
 
