@@ -255,6 +255,22 @@ console.log(averageSUVPrice); // 33399
 # Currying-
 currying is the process of taking a function that accepts n arguments and turning it into n functions that each accept a single argument. The arity of a function is the number of arguments that it accepts. A function that accepts a single argument is unary, two arguments binary, three arguments ternary, and n arguments is n-ary. Therefore, we can define currying as the process of taking an n-ary function and turning it into n unary function. 
 
+```java
+function add(firstNum, secondNum){
+	return firstNum + secondNum;
+}
+
+// Lets curry this function
+
+function curryAdd(firstNum){
+	return function(secondNum){
+            return firstNum + secondNum;
+    }
+}
+
+let add10 = curryAdd(10);
+add10(2); // Returns 12
+```
 
 
 
