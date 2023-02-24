@@ -15,8 +15,8 @@ or
 4. And so on
 
 ## Declarative programming- 
-**what you want to do, without saying how.**
-eg-   
+**what you want to do, without saying how.**      
+eg-        
 ```java
 SELECT * FROM customers
 ```
@@ -78,15 +78,17 @@ The function cannot cause any side effects. Side effects may include I/O (e.g., 
 function multiply(a, b) {
   return a * b;
 }
+```
 
-let heightRequirement = 46;
+```java
+let a=10;
 
 // Impure because it relies on a mutable (reassignable) variable.
-function canRide(height) {
-  return height >= heightRequirement;
+function add(b) {
+  return a+b;
 }
 
-// Impure because it causes a side-effect by logging to the console.
+// Impure because it causes a side-effect by logging into the console.
 function multiply(a, b) {
   console.log('Arguments: ', a, b);
   return a * b;
