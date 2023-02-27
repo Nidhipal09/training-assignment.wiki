@@ -63,6 +63,8 @@ Usage of the following functionalities is not encouraged.
         clear
         delete
 
+_**Immutability & pure functions- easier to debug the program**_
+_**Replacing procedural loops with functions- Increase the readability of the program**_
 
 
 # Pure functions
