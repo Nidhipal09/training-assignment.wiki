@@ -63,8 +63,8 @@ Usage of the following functionalities is not encouraged.
         clear
         delete
 
-_**Immutability & pure functions- easier to debug the program**_            
-_**Replacing procedural loops with functions- Increase the readability of the program**_
+* _**Immutability & pure functions- easier to debug the program**_            
+* _**Replacing procedural loops with functions- Increase the readability of the program**_
 
 
 # Pure functions
@@ -97,7 +97,7 @@ function multiply(a, b) {
 }
 ```
 
-### benefits to pure functions:
+### benefits of pure functions:
 1. They're easier to debug because they don't depend on mutable states.
 2. The return value can be cached or "memoized" to avoid recomputing it in the future.
 
