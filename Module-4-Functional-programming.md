@@ -274,7 +274,7 @@ let add10 = curryAdd(10);
 add10(2); // Returns 12
 ```
 
-# Partial application- 
+# Partial application- fixing a number of arguments to a function
 
 ```java
 function buildUri (scheme, domain, path) {
