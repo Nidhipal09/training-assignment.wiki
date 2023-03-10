@@ -274,5 +274,32 @@ let add10 = curryAdd(10);
 add10(2); // Returns 12
 ```
 
+# Partial application- 
 
+```java
+function buildUri (scheme, domain, path) {
+  return `${scheme}://${domain}/${path}`
+}
+```
+
+We call like this:
+
+```
+buildUri('https', 'twitter.com', 'favicon.ico')
+```
+
+This produces the string https://twitter.com/favicon.ico.
+
+This is a handy function if you’re building lots of URLs. If you work mainly on the web, though, you’ll rarely use a scheme other than http or https:
+
+```java
+const twitterFavicon = buildUri('https', 'twitter.com', 'favicon.ico')
+const googleHome = buildUri('https', 'google.com', '')
+```
+
+Note the commonality between these two lines: Both pass https as an initial argument. We’d prefer to cut out the repetition and write something more like:
+
+```
+const twitterFavicon = buildHttpsUri('twitter.com', 'favicon.ico')
+```
 
