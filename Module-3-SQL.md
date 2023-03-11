@@ -62,7 +62,7 @@ A database is used to store the collection of records in an organized form. It a
 
  mysql> USE emplyeedb;   
 
-MySQL Select Database
+## MySQL Select Database
 
 SELECT Database is used in MySQL to select a particular database to work with. This query is used when multiple databases are available with MySQL Server.
 
@@ -70,7 +70,7 @@ SELECT Database is used in MySQL to select a particular database to work with. T
 
  USE customers;
 
-MySQL Show Databases
+## MySQL Show Databases
 
 When we work with the MySQL server, it is a common task to show or list the databases, displaying the table from a particular database, and information of user accounts and their privileges that reside on the server. In this article, we are going to focus on how to list databases in the MySQL server.
 
@@ -78,7 +78,7 @@ We can list all the databases available on the MySQL server host using the follo
 
  mysql> SHOW DATABASES;  
 
-MySQL Drop Database
+## MySQL Drop Database
 
 We can drop an existing database in MySQL by using the DROP DATABASE statement with the below syntax:
 
@@ -89,8 +89,8 @@ In MySQL, we can also use the below syntax for deleting the database. It is beca
     DROP SCHEMA [IF EXISTS] database_name;    
 
 
-Table & Views
-MySQL CREATE Table
+# Tables
+## MySQL CREATE Table
 
 A table is used to organize data in the form of rows and columns and used for both storing and displaying records in the structure format. It is similar to worksheets in the spreadsheet application. A table creation command requires three things:
 
@@ -108,7 +108,7 @@ A table is used to organize data in the form of rows and columns and used for bo
     );  
 
 
-MySQL ALTER Table
+## MySQL ALTER Table
 
 MySQL ALTER statement is used when you want to change the name of your table or any table field. It is also used to add or delete an existing column in a table.
 
@@ -126,31 +126,31 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 
     FIRST | AFTER column_name: It is optional. It tells MySQL where in the table to create the column. If this parameter is not specified, the new column will be added to the end of the table.
 
-MySQL Show Tables
+## MySQL Show Tables
 
 The show or list table is very important when we have many databases that contain various tables. Sometimes the table names are the same in many databases; in that case, this query is very useful. We can get the number of table information of a database using the following statement:
 
   mysql> SHOW TABLES; 
 
-MySQL Rename Table
+## MySQL Rename Table
 
 Sometimes our table name is non-meaningful, so it is required to rename or change the name of the table. MySQL provides a useful syntax that can rename one or more tables in the current database.
 
   mysql> RENAME old_table TO new_table; 
 
-MySQL TRUNCATE Table
+## MySQL TRUNCATE Table
 
 The TRUNCATE statement in MySQL removes the complete data without removing its structure. It is a part of DDL or data definition language command. Generally, we use this command when we want to delete an entire data from a table without removing the table structure.
 
  TRUNCATE [TABLE] table_name;
 
-MySQL Describe Table
+## MySQL Describe Table
 
 DESCRIBE means to show the information in detail. Since we have tables in MySQL, so we will use the DESCRIBE command to show the structure of our table, such as column names, constraints on column names, etc. The DESC command is a short form of the DESCRIBE command. Both DESCRIBE and DESC command are equivalent and case sensitive.
 
   {DESCRIBE | DESC} table_name;  
 
-MySQL DROP Table
+## MySQL DROP Table
 
 MYSQL uses a Drop Table statement to delete the existing table. This statement removes the complete data of a table along with the whole structure or definition permanently from the database. So, you must be very careful while removing the table because we cannot recover the lost data after deleting it.
 
@@ -159,7 +159,7 @@ MYSQL uses a Drop Table statement to delete the existing table. This statement r
  mysql> DROP TABLE  schema_name.table_name;  
 
 
-MySQL Temporary Table
+## MySQL Temporary Table
 
 MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. It is available in MySQL for the user from version 3.23, and above so if we use an older version, this table cannot be used. This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. We can also use the [DROP TABLE](https://www.javatpoint.com/mysql-drop-table) command for removing this table explicitly when the user is not going to use it.
 
@@ -167,7 +167,7 @@ MySQL has a feature to create a special table called a Temporary Table that allo
      column_1, column_2, ..., table_constraints  
   );  
 
-MySQL Add/Delete Column
+## MySQL Add/Delete Column
 
 A column is a series of cells in a table that may contain text, numbers, and images. Every column stores one value for each row in a table. In this section, we are going to discuss how to add or delete columns in an existing table.
 
@@ -178,7 +178,7 @@ Sometimes, we want to remove single or multiple columns from the table. MySQL al
 
   ALTER TABLE table_name  DROP COLUMN column_name; 
 
-MySQL Show Columns
+## MySQL Show Columns
 
 The following is a syntax to display the column information in a specified table:
 
@@ -214,7 +214,7 @@ MySQL can rename the column name in two ways:
     ALTER TABLE table_name   
     RENAME COLUMN old_column_name TO new_column_name;  
 
-MySQL Views
+# MySQL Views
 
 A view is a database object that has no values. Its contents are based on the base table. It contains rows and columns similar to the real table. In MySQL, the View is a virtual table created by a query by joining one or more tables. It is operated similarly to the base table but does not contain any data of its own. The View and table have one main difference that the views are definitions built on top of other tables (or views). If any changes occur in the underlying table, the same changes reflected in the View also.
 
@@ -231,7 +231,7 @@ view_name: It specifies the name of the VIEW that you want to create in MySQL.
 
 WHERE conditions: It is also optional. It specifies the conditions that must be met for the records to be included in the VIEW.
 
-MySQL Table Locking
+# MySQL Table Locking
 
 A lock is a mechanism associated with a table used to restrict the unauthorized access of the data in a table. MySQL allows a client session to acquire a table lock explicitly to cooperate with other sessions to access the table's data. MySQL also allows table locking to prevent it from unauthorized modification into the same table during a specific period.
 
@@ -249,7 +249,7 @@ MySQL provides two types of locks onto the table, which are:
 
     mysql> UNLOCK TABLES;  
 
-MySQL Account Lock
+## MySQL Account Lock
 
 A lock is a mechanism used to prevent unauthorized modifications into our database. It is essential to the security of our database. In this article, we are going to learn how to use the CREATE USER… ACCOUNT LOCK and ALTER TABLE… ACCOUNT LOCK statements for locking the user accounts in the MySQL server.
 
@@ -257,30 +257,30 @@ A lock is a mechanism used to prevent unauthorized modifications into our databa
 
   ALTER USER account_name IDENTIFIED BY 'password' ACCOUNT LOCK;  
 
-MySQL Account Unlock
+## MySQL Account Unlock
 
 If we want to release a lock from the existing user account, we need to use the ALTER USER… ACCOUNT UNLOCK statement as follows:
 
   ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
 
 
-MySQL Constraints
+# MySQL Constraints
 
 The constraint in MySQL is used to specify the rule that allows or restricts what values/data will be stored in the table. They provide a suitable method to ensure data accuracy and integrity inside the table. It also helps to limit the type of data that will be inserted inside the table. If any interruption occurs between the constraint and data action, the action is failed.
 
 The following are the most common constraints used in the MySQL:
 
-    NOT NULL
-    CHECK
-    DEFAULT
-    PRIMARY KEY
-    AUTO_INCREMENT
-    UNIQUE
-    INDEX
-    ENUM
-    FOREIGN KEY
+*     NOT NULL
+*     CHECK
+*     DEFAULT
+*     PRIMARY KEY
+*     AUTO_INCREMENT
+*     UNIQUE
+*     INDEX
+*     ENUM
+*     FOREIGN KEY
 
-MySQL INSERT Record
+## MySQL INSERT Record
 
 MySQL INSERT statement is used to store or add data in MySQL table within the database. We can perform insertion of records in two ways using a single query in MySQL:
 
@@ -288,7 +288,7 @@ MySQL INSERT statement is used to store or add data in MySQL table within the da
   VALUES    
   ( value1, value2,...valueN );    
 
-MySQL UPDATE Record
+## MySQL UPDATE Record
 
 MySQL UPDATE query is a DML statement used to modify the data of the MySQL table within the database. In a real-life scenario, records are changed over a period of time. So, we need to make changes in the values of the tables also. To do so, it is required to use the UPDATE query.
 
@@ -299,7 +299,7 @@ The UPDATE statement is used with the SET and [WHERE clauses](https://www.javatp
           column_name2=new-value2, ...    
   [WHERE Clause]
 
-MySQL DELETE Record
+## MySQL DELETE Record
 
 MySQL DELETE statement is used to remove records from the MySQL table that is no longer required in the database. This query in MySQL deletes a full row from the table and produces the count of deleted rows. It also allows us to delete more than one record from the table within a single query, which is beneficial while removing large numbers of records from a table. By using the delete statement, we can also remove data based on conditions.
 
@@ -307,7 +307,7 @@ Once we delete the records using this query, we cannot recover it. Therefore bef
 
   DELETE FROM table_name WHERE condition;  
 
-MySQL SELECT Record
+## MySQL SELECT Record
 
 The SELECT statement in MySQL is used to fetch data from one or more tables. We can retrieve records of all fields or specified fields that match specified criteria using this statement.
 
@@ -317,7 +317,7 @@ The SELECT statement in MySQL is used to fetch data from one or more tables. We 
   [ORDER BY fieldName(s)]  
   [OFFSET M ][LIMIT N];  
 
-Insert Into Select
+## Insert Into Select
 
 Sometimes we want to insert data of one table into the other table in the same or different database. It is not very easy to enter these data using the INSERT query manually. We can optimize this process with the use of MySQL INSERT INTO SELECT query. It allows us to populate the MySQL tables quickly. This section will cover the INSERT INTO SELECT command, syntax, and its use cases.
 
@@ -334,8 +334,8 @@ The following is the basic syntax that illustrates the use of the INSERT INTO SE
   VALUES (value_list);  
 
 
-MySQL Clauses
-MySQL WHERE
+# MySQL Clauses
+## MySQL WHERE
 
 MySQL WHERE Clause is used with SELECT, INSERT, UPDATE and DELETE clause to filter the results. It specifies a specific position where you have to do the operation.
 
@@ -345,7 +345,7 @@ MySQL WHERE Clause is used with SELECT, INSERT, UPDATE and DELETE clause to filt
   FROM officers  
   WHERE address = 'Mau';  
 
-MySQL DISTINCT
+## MySQL DISTINCT
 
 MySQL DISTINCT clause is used to remove duplicate records from the table and fetch only the unique records. The DISTINCT clause is only used with the SELECT statement.
 
@@ -353,7 +353,7 @@ MySQL DISTINCT clause is used to remove duplicate records from the table and fet
   FROM tables  
   [WHERE conditions];  
 
-MySQL FROM
+## MySQL FROM
 
 The MySQL FROM Clause is used to select some records from a table. It can also be used to retrieve records from multiple tables using JOIN condition.
 
@@ -361,7 +361,7 @@ The MySQL FROM Clause is used to select some records from a table. It can also b
   [ { INNER JOIN | LEFT [OUTER] JOIN| RIGHT [OUTER] JOIN } table2  
   ON table1.column1 = table2.column1 ]  
 
-MySQL ORDER BY
+## MySQL ORDER BY
 
 The MYSQL ORDER BY Clause is used to sort the records in ascending or descending order.
 
@@ -370,7 +370,7 @@ The MYSQL ORDER BY Clause is used to sort the records in ascending or descending
   [WHERE conditions]  
   ORDER BY expression [ ASC | DESC ];  
 
-MySQL GROUP BY
+## MySQL GROUP BY
 
 The MYSQL GROUP BY Clause is used to collect data from multiple records and group the result by one or more column. It is generally used in a SELECT statement.
 
@@ -382,7 +382,7 @@ You can also use some aggregate functions like COUNT, SUM, MIN, MAX, AVG etc. on
   [WHERE conditions]  
   GROUP BY expression1, expression2, ... expression_n;  
 
-MySQL HAVING
+## MySQL HAVING
 
 MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows where condition is TRUE.
 
@@ -394,13 +394,16 @@ MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows whe
   HAVING condition;  
 
 
-Control Flow Function
+# Control Flow Function
+
 MySQL IF()
 MySQL IFNULL()
 MySQL NULLIF()
 MySQL CASE
 MySQL IF Statement
-MySQL Conditions
+
+# MySQL Conditions
+
 MySQL AND
 MySQL OR
 MySQL AND OR
@@ -414,7 +417,9 @@ MySQL Not Equal
 MySQL IS NULL
 MySQL IS NOT NULL
 MySQL BETWEEN
-MySQL Join
+
+# MySQL Join
+
 MySQL JOIN
 MySQL Inner Join
 MySQL Left Join
@@ -427,14 +432,14 @@ MySQL EquiJoin
 MySQL Natural Join
 Left Join vs Right Join
 MySQL Union vs Join
-MySQL Key
+
+# MySQL Key
 MySQL Unique Key
 MySQL Primary Key
 MySQL Foreign Key
 MySQL Composite Key
 
-
-Aggregate Functions
+# Aggregate Functions
 MySQL Aggregate Functions
 MySQL count()
 MySQL sum()
@@ -442,11 +447,7 @@ MySQL avg()
 MySQL min()
 MySQL max()
 
-
-
-
-
-Difference between = and IN operators
+### Difference between = and IN operators
 
 1. = - gives an error if the subquery returns more than one value.
    IN - doesn't give any error. 
