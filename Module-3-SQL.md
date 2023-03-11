@@ -1,56 +1,56 @@
-MYSQL
+# MYSQL
 
-    MySQL is currently the most popular database management system software used for managing the relational database.
-    It is open-source database software, which is supported by Oracle Company. It is fast, scalable, and easy to use database management system in comparison with Microsoft SQL Server and Oracle Database.
-    It is written in C and C++ programming language.
-    MySql implements a database as a directory that stores all files in the form of a table. It allows us to create a database mainly in two ways:
+* MySQL is currently the most popular database management system software used for managing the relational database.   
+* It is open-source database software, which is supported by Oracle Company. It is fast, scalable, and easy to use database management system in comparison with Microsoft SQL Server and Oracle Database.      
+* It is written in C and C++ programming language.     
+* MySql implements a database as a directory that stores all files in the form of a table. It allows us to create a database mainly in two ways:
 
-    MySQL Command Line Client
-    MySQL Workbench
+    1. MySQL Command Line Client
+    2. MySQL Workbench
 
 
-Data Types in Mysql
+# Data Types in Mysql
 
-MySQL supports a wide range of data types to store various types of data. Here are the most commonly used data types in MySQL:
-Numeric Data Types:
+MySQL supports a wide range of data types to store various types of data. Here are the most commonly used data types in MySQL:      
+### Numeric Data Types:
 
     INT: a whole number from -2147483648 to 2147483647.
     BIGINT: a large whole number from -9223372036854775808 to 9223372036854775807.
     DECIMAL: a fixed-point decimal number, with a maximum of 65 total digits, and up to 30 digits after the decimal point.
 
-Date and Time Data Types:
+### Date and Time Data Types:
 
     DATE: a date in the format YYYY-MM-DD.
     TIME: a time in the format HH:MM:SS.
     DATETIME: a date and time in the format YYYY-MM-DD HH:MM:SS.
 
-String Data Types:
+### String Data Types:
 
     CHAR: a fixed-length string up to 255 characters.
     VARCHAR: a variable-length string up to 65,535 characters.
     TEXT: a long text string up to 4GB.
 
-Boolean Data Type:
+### Boolean Data Type:
 
     BOOLEAN or BOOL: a true/false value.
 
-Binary Data Types:
+### Binary Data Types:
 
     BLOB: a binary large object up to 4GB.
     BINARY: a fixed-length binary string up to 255 bytes.
     VARBINARY: a variable-length binary string up to 65,535 bytes.
 
-Enumerated Data Types:
+### Enumerated Data Types:
 
     ENUM: a list of possible values.
 
-Set Data Types:
+### Set Data Types:
 
     SET: a list of possible values, where multiple values can be selected.
 
 
-MySQL Database
-MySQL Create Database
+# MySQL Database
+## MySQL Create Database
 
 A database is used to store the collection of records in an organized form. It allows us to hold the data into tables, rows, columns, and indexes to find the relevant information frequently. We can access and manage the records through the database very easily.
 
