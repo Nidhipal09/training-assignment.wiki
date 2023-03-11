@@ -394,65 +394,12 @@ MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows whe
   HAVING condition;  
 
 
-# Control Flow Function
-
-MySQL IF()
-MySQL IFNULL()
-MySQL NULLIF()
-MySQL CASE
-MySQL IF Statement
-
-# MySQL Conditions
-
-MySQL AND
-MySQL OR
-MySQL AND OR
-MySQL Boolean
-MySQL LIKE
-MySQL IN
-MySQL ANY
-MySQL Exists
-MySQL NOT
-MySQL Not Equal
-MySQL IS NULL
-MySQL IS NOT NULL
-MySQL BETWEEN
-
-# MySQL Join
-
-MySQL JOIN
-MySQL Inner Join
-MySQL Left Join
-MySQL Right Join
-MySQL CROSS JOIN
-MySQL SELF JOIN
-MySQL DELETE JOIN
-MySQL Update Join
-MySQL EquiJoin
-MySQL Natural Join
-Left Join vs Right Join
-MySQL Union vs Join
-
-# MySQL Key
-MySQL Unique Key
-MySQL Primary Key
-MySQL Foreign Key
-MySQL Composite Key
-
-# Aggregate Functions
-MySQL Aggregate Functions
-MySQL count()
-MySQL sum()
-MySQL avg()
-MySQL min()
-MySQL max()
-
 ### Difference between = and IN operators
 
-1. = - gives an error if the subquery returns more than one value.
-   IN - doesn't give any error. 
+1. = - gives an error if the subquery returns more than one value.   
+   IN - doesn't give any error.     
 
-2. There is no difference between the following: both are functionally equivalent and equally efficient.
+2. There is no difference between the following: both are functionally equivalent and equally efficient.    
 
 SELECT COUNT (*)
    FROM products
@@ -462,6 +409,6 @@ SELECT COUNT (*)
    FROM products
       WHERE (t2 = '?' OR t2 = 'P?' OR t2 = 'P??')
 
-The former gets rewritten as the latter during processing by the optimiser.
+The former gets rewritten as the latter during processing by the optimiser.   
 
-3.  INs of this form limits to 1000 items, ORs don't have such a limitation.
+3.  INs of this form limits to 1000 items, ORs don't have such a limitation.   
