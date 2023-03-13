@@ -444,6 +444,36 @@ GROUP BY column_name(s)
 HAVING condition
 ```
 
+# Aggregate functions-
+1. MIN() function returns the smallest value of the selected column.
+2. MAX() function returns the largest value of the selected column.
+3. COUNT() function returns the number of rows that matches a specified criterion.
+4. AVG() function returns the average value of a numeric column. 
+5. SUM() function returns the total sum of a numeric column. 
+
+
+# SQL JOIN-
+
+JOIN clause is used to combine rows from two or more tables, based on a related column between them.
+Different Types of SQL JOINs
+
+Here are the different types of the JOINs in SQL:
+
+1. (INNER) JOIN: Returns records that have matching values in both tables
+2. LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table
+3. RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
+4. FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
+
+![](https://www.google.com/imgres?imgurl=https%3A%2F%2Fdq-blog-files.s3.amazonaws.com%2Fjoins-tutorial%2Fjoin_venn_diagram.svg&imgrefurl=https%3A%2F%2Fwww.dataquest.io%2Fblog%2Fsql-joins-tutorial%2F&tbnid=C0XEPakhkZP2yM&vet=12ahUKEwjF87Cjitj9AhWzAbcAHSm_DXwQMygDegUIARDGAQ..i&docid=VRIrR4XKaIaSGM&w=2010&h=464&q=sql%20joins%20diagram&ved=2ahUKEwjF87Cjitj9AhWzAbcAHSm_DXwQMygDegUIARDGAQ)
+
+To understand joins- we will take references of following tables-
+
+## INNER JOIN- 
+selects records that have matching values in both tables.
+
+LEFT JOIN
+
+
 ### Difference between = and IN operators
 
 1. = - gives an error if the subquery returns more than one value.   
@@ -464,3 +494,6 @@ SELECT COUNT (*)
 The former gets rewritten as the latter during processing by the optimiser.   
 
 3.  INs of this form limits to 1000 items, ORs don't have such a limitation.   
+
+
+
