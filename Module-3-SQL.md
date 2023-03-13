@@ -1,6 +1,6 @@
 # MYSQL
 
-* MySQL is currently the most popular database management system software used for managing the relational database.   
+* most popular database management system software used for managing the relational database.   
 * It is open-source database software, which is supported by Oracle Company. It is fast, scalable, and easy to use database management system in comparison with Microsoft SQL Server and Oracle Database.      
 * It is written in C and C++ programming language.     
 * MySql implements a database as a directory that stores all files in the form of a table. It allows us to create a database mainly in two ways:
@@ -9,9 +9,7 @@
     2. MySQL Workbench
 
 
-# Data Types in Mysql
-
-MySQL supports a wide range of data types to store various types of data. Here are the most commonly used data types in MySQL:      
+# Data Types in Mysql   
 ### Numeric Data Types:
 
     INT: a whole number from -2147483648 to 2147483647.
@@ -52,60 +50,55 @@ MySQL supports a wide range of data types to store various types of data. Here a
 # MySQL Database
 ## MySQL Create Database
 
-A database is used to store the collection of records in an organized form. It allows us to hold the data into tables, rows, columns, and indexes to find the relevant information frequently. We can access and manage the records through the database very easily.
-
+ ```sql
  mysql> CREATE DATABASE employeesdb;
 
- mysql> SHOW CREATE DATABASE employeedb;    
-
- mysql> SHOW DATABASES;   
-
- mysql> USE emplyeedb;   
+ mysql> SHOW CREATE DATABASE employeesdb;  (with charset and collation name) 
+ ```
 
 ## MySQL Select Database
 
-SELECT Database is used in MySQL to select a particular database to work with. This query is used when multiple databases are available with MySQL Server.
-
- USE database_name;  
-
- USE customers;
+ ```sql
+ USE employeesdb;
+ ``` 
 
 ## MySQL Show Databases
 
-When we work with the MySQL server, it is a common task to show or list the databases, displaying the table from a particular database, and information of user accounts and their privileges that reside on the server. In this article, we are going to focus on how to list databases in the MySQL server.
-
-We can list all the databases available on the MySQL server host using the following command, as shown below:
-
+ ```sql
  mysql> SHOW DATABASES;  
+ ```
 
-## MySQL Drop Database
+## MySQL Drop Database- [IF EXISTS] prevents an error if the database doesn't exists.
 
-We can drop an existing database in MySQL by using the DROP DATABASE statement with the below syntax:
-
-    DROP DATABASE [IF EXISTS] database_name;    
+ ```sql
+ DROP DATABASE [IF EXISTS] database_name;   
+ ```
 
 In MySQL, we can also use the below syntax for deleting the database. It is because the schema is the synonym for the database, so we can use them interchangeably.
 
-    DROP SCHEMA [IF EXISTS] database_name;    
-
+ ```sql
+ DROP SCHEMA [IF EXISTS] database_name;    
+ ```
 
 # Tables
 ## MySQL CREATE Table
 
-A table is used to organize data in the form of rows and columns and used for both storing and displaying records in the structure format. It is similar to worksheets in the spreadsheet application. A table creation command requires three things:
+A table creation command requires three things:
 
-    Name of the table
+1. Name of the table
 
-    Names of fields
+2. Names of fields
 
-    Definitions for each field
+3. Definitions for each field
 
-    CREATE TABLE [IF NOT EXISTS] table_name(  
+  ```sql
+  CREATE TABLE [IF NOT EXISTS] table_name(  
         column_definition1,  
         column_definition2,  
         ........,  
         table_constraints  
     );  
+  ```
 
 
 ## MySQL ALTER Table
@@ -114,45 +107,52 @@ MySQL ALTER statement is used when you want to change the name of your table or 
 
 The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands according to the situation.
 
+  1. add a column
+  ```sql
   ALTER TABLE table_name  
   ADD new_column_name column_definition  
   [ FIRST | AFTER column_name ]; 
+  ```
 
-    table_name: It specifies the name of the table that you want to modify.
+ 2. drop a column
+ ```sql
+ ALTER TABLE table_name
+ DROP COLUMN column_name; 
+ ```
+ 
+ 3. rename a column
+ ```sql
+ ALTER TABLE table_name
+ RENAME COLUMN old_name to new_name; 
+ ```
+ 
+ 4. modify a column's data type
+ ```sql
+ ALTER TABLE table_name
+ MODIFY COLUMN column_name datatype; 
+ ```
 
-    new_column_name: It specifies the name of the new column that you want to add to the table.
+## MySQL Show Tables 
 
-    column_definition: It specifies the data type and definition of the column (NULL or NOT NULL, etc).
-
-    FIRST | AFTER column_name: It is optional. It tells MySQL where in the table to create the column. If this parameter is not specified, the new column will be added to the end of the table.
-
-## MySQL Show Tables
-
-The show or list table is very important when we have many databases that contain various tables. Sometimes the table names are the same in many databases; in that case, this query is very useful. We can get the number of table information of a database using the following statement:
-
-  mysql> SHOW TABLES; 
+  ```sqlq
+  mysql> SHOW TABLES; (list of tables of a database)  
+  ```
 
 ## MySQL Rename Table
 
-Sometimes our table name is non-meaningful, so it is required to rename or change the name of the table. MySQL provides a useful syntax that can rename one or more tables in the current database.
-
+  ```sql
   mysql> RENAME old_table TO new_table; 
+  ```
 
 ## MySQL TRUNCATE Table
 
-The TRUNCATE statement in MySQL removes the complete data without removing its structure. It is a part of DDL or data definition language command. Generally, we use this command when we want to delete an entire data from a table without removing the table structure.
-
- TRUNCATE [TABLE] table_name;
+ TRUNCATE TABLE table_name; (deletes records of a table not its columns and their definitions)
 
 ## MySQL Describe Table
 
-DESCRIBE means to show the information in detail. Since we have tables in MySQL, so we will use the DESCRIBE command to show the structure of our table, such as column names, constraints on column names, etc. The DESC command is a short form of the DESCRIBE command. Both DESCRIBE and DESC command are equivalent and case sensitive.
-
-  {DESCRIBE | DESC} table_name;  
+  {DESCRIBE | DESC} table_name;  (columns and their definitions(constraints like not null, primary key etc.))
 
 ## MySQL DROP Table
-
-MYSQL uses a Drop Table statement to delete the existing table. This statement removes the complete data of a table along with the whole structure or definition permanently from the database. So, you must be very careful while removing the table because we cannot recover the lost data after deleting it.
 
  mysql> DROP TABLE  table_name;  
  OR,  
@@ -161,58 +161,12 @@ MYSQL uses a Drop Table statement to delete the existing table. This statement r
 
 ## MySQL Temporary Table
 
-MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. It is available in MySQL for the user from version 3.23, and above so if we use an older version, this table cannot be used. This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. We can also use the [DROP TABLE](https://www.javatpoint.com/mysql-drop-table) command for removing this table explicitly when the user is not going to use it.
+MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. 
+This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. 
 
   mysql> CREATE TEMPORARY TABLE table_name (  
      column_1, column_2, ..., table_constraints  
   );  
-
-## MySQL Add/Delete Column
-
-A column is a series of cells in a table that may contain text, numbers, and images. Every column stores one value for each row in a table. In this section, we are going to discuss how to add or delete columns in an existing table.
-
-  ALTER TABLE table_name   
-      ADD COLUMN column_name column_definition [FIRST|AFTER existing_column]; 
-
-Sometimes, we want to remove single or multiple columns from the table. MySQL allows the ALTER TABLE DROP COLUMN statement to delete the column from the table. The following is the syntax to do this:
-
-  ALTER TABLE table_name  DROP COLUMN column_name; 
-
-## MySQL Show Columns
-
-The following is a syntax to display the column information in a specified table:
-
-  SHOW [EXTENDED] [FULL] {COLUMNS | FIELDS}  
-      {FROM | IN} table_name  
-      [{FROM | IN} db_name]  
-      [LIKE 'pattern' | WHERE expr] 
-
-Let's discuss the syntax parameters in detail.
-
-The EXTENDED is an optional keyword to display the information, including hidden columns. MySQL uses hidden columns internally that are not accessible by users.
-
-The FULL is also an optional keyword to display the column information, including collation, comments, and the privileges we have for each column.
-
-The table_name is the name of a table from which we are going to show column information.
-
-The db_name is the name of a database containing a table from which we will show column information.
-
-The LIKE or WHERE clause is used to display only the matched column information in a given table.
-MySQL Rename Column
-
-Sometimes our column name is non-meaningful, so it is required to rename or change the column's name. MySQL provides a useful syntax that can rename one or more columns in the table. Few privileges are essential before renaming the column, such as ALTER and DROP statement privileges.
-
-MySQL can rename the column name in two ways:
-
-    Using the CHANGE statement
-
-    ALTER TABLE table_name   
-    CHANGE COLUMN old_column_name new_column_name Data Type;  
-
-    Using the RENAME statement
-
-    ALTER TABLE table_name   
-    RENAME COLUMN old_column_name TO new_column_name;  
 
 # MySQL Views
 
@@ -223,13 +177,7 @@ A view is a database object that has no values. Its contents are based on the ba
   FROM tables    
   [WHERE conditions]; 
 
-Parameters: The view syntax contains the following parameters:
-
 OR REPLACE: It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
-
-view_name: It specifies the name of the VIEW that you want to create in MySQL.
-
-WHERE conditions: It is also optional. It specifies the conditions that must be met for the records to be included in the VIEW.
 
 # MySQL Table Locking
 
@@ -250,8 +198,6 @@ MySQL provides two types of locks onto the table, which are:
     mysql> UNLOCK TABLES;  
 
 ## MySQL Account Lock
-
-A lock is a mechanism used to prevent unauthorized modifications into our database. It is essential to the security of our database. In this article, we are going to learn how to use the CREATE USER… ACCOUNT LOCK and ALTER TABLE… ACCOUNT LOCK statements for locking the user accounts in the MySQL server.
 
   CREATE USER account_name IDENTIFIED BY 'password' ACCOUNT LOCK;
 
@@ -280,6 +226,7 @@ The following are the most common constraints used in the MySQL:
 *     ENUM
 *     FOREIGN KEY
 
+# MySQL records commands-
 ## MySQL INSERT Record
 
 MySQL INSERT statement is used to store or add data in MySQL table within the database. We can perform insertion of records in two ways using a single query in MySQL:
