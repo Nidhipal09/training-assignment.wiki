@@ -653,5 +653,60 @@ The former gets rewritten as the latter during processing by the optimiser.
 
 3.  INs of this form limits to 1000 items, ORs don't have such a limitation.   
 
+# NULL Value-
+a NULL value is a field with no value.
 
+****How to Test for NULL Values?
+IS NULL and IS NOT NULL operators
+
+### IFNULL()- to replace null values
+
+```sql
+SELECT sname, IFNULL(amt,0) amt 
+FROM orders o 
+RIGHT JOIN salespeople s 
+ON s.snum=o.snum;
+```
+
+`+---------+---------+`  
+`| sname   | amt     |`   
+`+---------+---------+`   
+`| Peel    | 9891.88 |`   
+`| Peel    | 4723.00 |`   
+`| Peel    |  767.19 |`   
+`| Serres  | 1309.95 |`  
+`| Serres  |   75.75 |`  
+`| Serres  | 5160.45 |`  
+`| AxelRod | 1713.23 |`  
+`| Motika  | 1900.10 |`  
+`| Rifkin  | 1098.16 |`  
+`| Rifkin  |   18.69 |`  
+`| Fran    |    0.00 |`  
+`+---------+---------+`  
+
+
+# ANY Operator- 
+The ANY operator:
+
+1. returns a boolean value as a result
+2. returns TRUE if ANY of the subquery values meet the condition
+
+# ALL Operator-
+The ALL operator:
+
+1. returns a boolean value as a result
+2. returns TRUE if ALL of the subquery values meet the condition
+3. is used with SELECT, WHERE and HAVING statements
+
+# EXISTS Operator-
+used to test for the existence of any record in a subquery.
+The EXISTS operator returns TRUE if the subquery returns one or more records.
+
+# LIKE Operator-
+used in a WHERE clause to search for a specified pattern in a column.
+
+There are two wildcards often used in conjunction with the LIKE operator:
+
+1. The percent sign (%) represents zero, one, or multiple characters
+2. The underscore sign (_) represents one, single character
 
