@@ -51,22 +51,24 @@
 ## MySQL Create Database
 
  ```sql
- CREATE DATABASE employeesdb;   
-             
- SHOW CREATE DATABASE employeesdb;   (with charset and collation name) 
+ CREATE DATABASE database_name; 
+ ```  
+   
+ ```sql           
+ SHOW CREATE DATABASE database_name; (with charset and collation name) 
  ```
 
 ## MySQL Select Database
 
  ```sql
- USE employeesdb;       
+ USE database_name;    
  ``` 
 
 ## MySQL Show Databases
 
- ```sql
- SHOW DATABASES;      (list of all databases)
- ```
+```sql
+SHOW DATABASES;
+```
 
 ## MySQL Drop Database- 
 
@@ -145,13 +147,13 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 ## MySQL TRUNCATE Table
 
 ```sql
- TRUNCATE TABLE table_name; (deletes records of a table not its columns and their definitions)
+TRUNCATE TABLE table_name; (deletes records of a table not its columns and their definitions)
 ```
 
 ## MySQL Describe Table
 
 ```sql
-  {DESCRIBE | DESC} table_name;  (columns and their definitions(constraints like not null, primary key etc.))
+{DESCRIBE | DESC} table_name;  (columns and their definitions(constraints like not null, primary key etc.))
 ```
 
 ## MySQL DROP Table
@@ -475,6 +477,8 @@ To understand Inner join, Left join, Right join- we will take references of the 
 ## INNER JOIN- 
 selects records that have matching values in both tables.
 
+**find customers with salespeople who serve them.**
+
 ```sql
 SELECT cname, same 
 FROM customers c 
@@ -497,6 +501,8 @@ ON s.snum=c.snum;
 
 ## LEFT JOIN-
 returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the right side, if there is no match.
+
+**find all salespeople with customers served by them.**
 
 ```sql
 SELECT cname, same 
@@ -521,6 +527,8 @@ ON s.snum=c.snum;
 
 ## RIGHT JOIN-
 returns all records from the right table (table2), and the matching records from the left table (table1). The result is null records from the left side, if there is no match.
+
+**find all salespeople with customers served by them.**
 
 ```sql
 SELECT onum, same 
@@ -551,6 +559,8 @@ returns all records when there is a match in left (table1) or right (table2) tab
 
 ![image](https://user-images.githubusercontent.com/89642500/224626431-fa5b1574-339a-48e3-9a9b-1707a83b26c0.png)
 
+**find all customers with the order they have placed.**
+
 ```sql
 SELECT Customers.CustomerName, Orders.OrderID
 FROM Customers
@@ -568,6 +578,8 @@ ORDER BY Customers.CustomerName;
 
 ## Self Join-
 a regular join, but the table is joined with itself.
+
+**Select all the possible combinations of customers you can assign.**
 
 ```sql
 SELECT 
@@ -597,6 +609,8 @@ The UNION operator is used to combine the result-set of two or more SELECT state
 1. Every SELECT statement within UNION must have the same number of columns
 2. The columns must also have similar data types
 3. The columns in every SELECT statement must also be in the same order
+
+**find all orders taken on October 3 or October 4.**
 
 ```sql
 SELECT 
@@ -691,7 +705,7 @@ The ANY operator:
 1. returns a boolean value as a result
 2. returns TRUE if ANY of the subquery values meet the condition
 
-Find all orders with amounts smaller than any amount for a customer in SanJose. 
+**Find all orders with amounts smaller than any amount for a customer in SanJose. **
 
 ```sql
 SELECT 
@@ -730,7 +744,7 @@ The ALL operator:
 2. returns TRUE if ALL of the subquery values meet the condition
 3. is used with SELECT, WHERE and HAVING statements
 
-Write a query using ANY or ALL that will find all salespeople who have no customers located in their city. 
+**Write a query using ANY or ALL that will find all salespeople who have no customers located in their city. **
 
 ```sql
 SELECT 
@@ -762,7 +776,7 @@ WHERE
 used to test for the existence of any record in a subquery.
 The EXISTS operator returns TRUE if the subquery returns one or more records.
 
-Write a query using the EXISTS operator that selects all salespeople with customers located in their cities who are not assigned to them. 
+**Write a query using the EXISTS operator that selects all salespeople with customers located in their cities who are not assigned to them. **
 
 ```sql
 SELECT 
@@ -798,17 +812,17 @@ There are two wildcards often used in conjunction with the LIKE operator:
 1. The percent sign (%) represents zero, one, or multiple characters
 2. The underscore sign (_) represents one, single character
 
-LIKE Operator                   | Description   
+LIKE Operator examples and their description-
+       
+* **WHERE CustomerName LIKE 'a%'-**   Finds any values that start with "a"      
+* **WHERE CustomerName LIKE '%a'-**   Finds any values that end with "a"         
+* **WHERE CustomerName LIKE '%or%'-** Finds any values that have "or" in any position        
+* **WHERE CustomerName LIKE '_r%'-**  Finds any values that have "r" in the second position         
+* **WHERE CustomerName LIKE 'a_%'-**  Finds any values that start with "a" and are at least 2 characters in length       
+* **WHERE CustomerName LIKE 'a__%'-** Finds any values that start with "a" and are at least 3 characters in length       
+* **WHERE ContactName LIKE 'a%o'-**   Finds any values that start with "a" and ends with "o"         
     
-WHERE CustomerName LIKE 'a%'    | Finds any values that start with "a"   
-WHERE CustomerName LIKE '%a'    | Finds any values that end with "a"   
-WHERE CustomerName LIKE '%or%'  | Finds any values that have "or" in any position    
-WHERE CustomerName LIKE '_r%'   | Finds any values that have "r" in the second position    
-WHERE CustomerName LIKE 'a_%'   | Finds any values that start with "a" and are at least 2 characters in length    
-WHERE CustomerName LIKE 'a__%'  | Finds any values that start with "a" and are at least 3 characters in length    
-WHERE ContactName LIKE 'a%o'    | Finds any values that start with "a" and ends with "o"    
-    
-Write a query that selects the first customer in alphabetical order whose name begins with ‘G’. 
+**Write a query that selects the first customer in alphabetical order whose name begins with ‘G’. **
 
 ```sql
 SELECT 
@@ -832,7 +846,7 @@ LIMIT
 # IN Operator- 
 a shorthand for multiple OR conditions.
 
-Find all customers located in cities where Serres has customers. 
+**Find all customers located in cities where Serres has customers. **
 
 ```sql
 SELECT 
@@ -865,7 +879,7 @@ WHERE
 selects values within a given range. The values can be numbers, text, or dates.
 The BETWEEN operator is inclusive: begin and end values are included. 
 
-Find all orders whose amount lies in between 500 and 1000.
+**Find all orders whose amount lies in between 500 and 1000.**
 
 ```sql
 SELECT onum, amt 
@@ -883,7 +897,7 @@ WHERE amt BETWEEN 500 and 1000;
 used to give a table, or a column in a table, a temporary name.
 An alias is created with the AS keyword.
 
-Find max amount from the orders table.
+**Find max amount from the orders table.**
 SELECT MAX(amt) AS "max amount" 
 FROM orders;
 
@@ -898,18 +912,64 @@ FROM orders;
 The AND and OR operators are used to filter records based on more than one condition:
 
 * The AND operator displays a record if all the conditions separated by AND are TRUE.
+
+**Find all customers served by salespeople having snum 1001 and rating 100.**
+SELECT cname 
+FROM customers 
+WHERE snum=1001 AND rating=100;
+
+```sql
+`+---------+`   
+`| cname   |`   
+`+---------+`   
+`| Hoffman |`   
+`| Clemens |`   
+`+---------+`    
+```
+
 * The OR operator displays a record if any of the conditions separated by OR is TRUE.
+
+**Find all customers served by salespeople having snum 1001 or 1002.**
+```sql
+SELECT cname 
+FROM customers 
+WHERE snum=1001 OR snum=1002;
+```
+
+`+---------+`    
+`| cname   |`    
+`+---------+`    
+`| Hoffman |`    
+`| Liu     |`   
+`| Grass   |`   
+`| Clemens |`   
+`+---------+`   
 
 The NOT operator displays a record if the condition(s) is NOT TRUE.
 
+**Find all customers not served by salesperson with snum=1001.**
+```sql
+SELECT cname 
+FROM customers 
+WHERE NOT snum=1001;
+```
+
+`+----------+`    
+`| cname    |`    
+`+----------+`   
+`| Giovanni |`   
+`| Liu      |`   
+`| Grass    |`   
+`| Cisneros |`   
+`| Pereira  |`   
+`+----------+`   
+
 # IF()-
-IF ( expression 1, expression 2, expression 3)  
-
-Parameter    | Requirement | Descriptions
-
-Expression 1 | Required    | It is a value, which is used for validation.
-Expression 2 | Optional    | It returns a value when the condition evaluates to true.
-Expression 3 | Optional    | It returns a value when the condition evaluates to false.
+IF ( expression 1, expression 2, expression 3    
+   
+Expression 1- It is a value, which is used for validation.   
+Expression 2- It returns a value when the condition evaluates to true.   
+Expression 3- It returns a value when the condition evaluates to false.   
 
 ```sql
 SELECT IF(200>350,'YES','NO');  
