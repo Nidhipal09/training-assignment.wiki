@@ -464,7 +464,10 @@ Here are the different types of the JOINs in SQL:
 3. RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
 4. FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
 
-![](https://www.google.com/imgres?imgurl=https%3A%2F%2Fdq-blog-files.s3.amazonaws.com%2Fjoins-tutorial%2Fjoin_venn_diagram.svg&imgrefurl=https%3A%2F%2Fwww.dataquest.io%2Fblog%2Fsql-joins-tutorial%2F&tbnid=C0XEPakhkZP2yM&vet=12ahUKEwjF87Cjitj9AhWzAbcAHSm_DXwQMygDegUIARDGAQ..i&docid=VRIrR4XKaIaSGM&w=2010&h=464&q=sql%20joins%20diagram&ved=2ahUKEwjF87Cjitj9AhWzAbcAHSm_DXwQMygDegUIARDGAQ)
+![image](https://user-images.githubusercontent.com/89642500/224609536-35eaf275-7fa5-46f2-a04b-f364f10f38f3.png)
+![image](https://user-images.githubusercontent.com/89642500/224609550-de62f367-06e8-4309-a77c-7bba82949f58.png)
+![image](https://user-images.githubusercontent.com/89642500/224609559-faa52f93-7903-40ff-b3c6-27596a2a3c8a.png)
+![image](https://user-images.githubusercontent.com/89642500/224609574-9ea631b7-5bd6-4d1d-a67e-04c13223e6ce.png)
 
 To understand joins- we will take references of following tables-
 
