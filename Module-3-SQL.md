@@ -1,13 +1,11 @@
 # MYSQL
-
-* most popular database management system software used for managing the relational database.   
+* Most popular database management system software used for managing the relational database.   
 * It is open-source database software, which is supported by Oracle Company. It is fast, scalable, and easy to use database management system in comparison with Microsoft SQL Server and Oracle Database.      
-* It is written in C and C++ programming language.     
+* It is written in C and C++ programming languages.     
 * MySql implements a database as a directory that stores all files in the form of a table. It allows us to create a database mainly in two ways:
 
     1. MySQL Command Line Client
     2. MySQL Workbench
-
 
 # Data Types in Mysql   
 ### Numeric Data Types:
@@ -46,7 +44,6 @@
 
 * SET: a list of possible values, where multiple values can be selected.      
 
-
 # MySQL Database
 ## MySQL Create Database
 
@@ -54,8 +51,9 @@
  CREATE DATABASE database_name; 
  ```  
    
+ with charset and collation name
  ```sql           
- SHOW CREATE DATABASE database_name; (with charset and collation name) 
+ SHOW CREATE DATABASE database_name; 
  ```
 
 ## MySQL Select Database
@@ -72,8 +70,9 @@ SHOW DATABASES;
 
 ## MySQL Drop Database- 
 
+ [IF EXISTS] prevents an error if the database doesn't exist.
  ```sql
- DROP DATABASE [IF EXISTS] database_name;   ([IF EXISTS] prevents an error if the database doesn't exist.)
+ DROP DATABASE [IF EXISTS] database_name;  
  ```
 
 In MySQL, we can also use the below syntax for deleting the database. It is because the schema is the synonym for the database, so we can use them interchangeably.
@@ -100,18 +99,17 @@ A table creation command requires three things:
     );  
   ```
 
-
 ## MySQL ALTER Table
-
 MySQL ALTER statement is used when you want to change the name of your table or any table field. It is also used to add or delete an existing column in a table.
 
 The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands according to the situation.
 
   1. add a column
+  FIRST- add a column at the start of a table, AFTER- add a column after a column
   ```sql
   ALTER TABLE table_name  
   ADD new_column_name column_definition  
-  [ FIRST | AFTER column_name ];     (FIRST- add a column at the start of a table, AFTER- add a column after a column)
+  [ FIRST | AFTER column_name ];     
   ```
 
  2. drop a column
@@ -133,9 +131,10 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
  ```
 
 ## MySQL Show Tables 
-
+list of tables of a database
+  
   ```sql
-  SHOW TABLES; (list of tables of a database)  
+  SHOW TABLES; 
   ```
 
 ## MySQL Rename Table
@@ -145,32 +144,33 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
   ```
 
 ## MySQL TRUNCATE Table
+Deletes records of a table not its columns and their definitions
 
-```sql
-TRUNCATE TABLE table_name; (deletes records of a table not its columns and their definitions)
-```
+  ```sql
+  TRUNCATE TABLE table_name; 
+  ```
 
 ## MySQL Describe Table
+Columns and their definitions(constraints like not null, primary key etc.)
 
-```sql
-{DESCRIBE | DESC} table_name;  (columns and their definitions(constraints like not null, primary key etc.))
-```
+  ```sql
+  {DESCRIBE | DESC} table_name;  
+  ```
 
 ## MySQL DROP Table
 
-```sql
- DROP TABLE  table_name;  
- OR,  
- DROP TABLE  schema_name.table_name;  
-```
-
+  ```sql
+  DROP TABLE  table_name;  
+  OR,  
+  DROP TABLE  schema_name.table_name;  
+  ```
 
 ## MySQL Temporary Table
 
 MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. 
 This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. 
 
-```sql
+  ```sql
   CREATE TEMPORARY TABLE table_name (  
      column_1, column_2, ..., table_constraints  
   );  
@@ -179,11 +179,9 @@ This table is visible and accessible only for the current session. MySQL deletes
   SELECT * FROM original_table_name;
 
   DROP TEMPORARY TABLE table_name; 
-```
-
+ ```
 
 # MySQL Views
-
 A view is a database object that has no values. Its contents are based on the base table. It contains rows and columns similar to the real table. In MySQL, the View is a virtual table created by a query by joining one or more tables. It is operated similarly to the base table but does not contain any data of its own. The View and table have one main difference that the views are definitions built on top of other tables (or views). If any changes occur in the underlying table, the same changes reflected in the View also.
 
 ```sql
@@ -193,7 +191,7 @@ A view is a database object that has no values. Its contents are based on the ba
   [WHERE conditions]; 
 ```
 
-OR REPLACE: It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
+**OR REPLACE:** It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
 
 # MySQL Table Locking
 
@@ -205,11 +203,11 @@ Table Locking in MySQL is mainly used to solve concurrency problems. It will be 
 
 MySQL provides two types of locks onto the table, which are:
 
-READ LOCK: This lock allows a user to only read the data from a table. If e try to write in a table having READ LOCK then its going to throw       
+**READ LOCK:** This lock allows a user to only read the data from a table. If e try to write in a table having READ LOCK then its going to throw       
 this error - "Table 'table_name' was locked with a READ lock and can't be updated".   
 Thus, we can see that once the READ lock is acquired on to the table, we cannot write data to the table in the same session.  
 
-WRITE LOCK: This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
+**WRITE LOCK:** This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
 WRITE lock is released.    
 
 ```sql
@@ -241,7 +239,6 @@ SHOW CREATE USER statement to validate whether the account is unlocked or locked
 ```sql
     ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
 ```
-
 
 # MySQL Constraints
 
@@ -321,7 +318,7 @@ ALTER City DROP DEFAULT;
 ```
 
 ## AUTO INCREMENT- 
-a unique number to be generated automatically when a new record is inserted into a table.
+A unique number to be generated automatically when a new record is inserted into a table.
 
 ```sql
 ALTER TABLE Persons AUTO_INCREMENT=100; 
@@ -329,7 +326,6 @@ ALTER TABLE Persons AUTO_INCREMENT=100;
 
 # MySQL records commands-
 ## MySQL INSERT Record
-
 1. Specify both the column names and the values to be inserted:
 
 ```sql
@@ -369,8 +365,7 @@ DELETE FROM table_name WHERE condition;
 ```
 
 ## Insert Into Select- 
-
-copies data from one table and inserts it into another table.
+Copies data from one table and inserts it into another table.
 
 ```sql
 INSERT INTO table2 (column1, column2, column3, ...)
@@ -381,7 +376,6 @@ WHERE condition;
 
 # MySQL Clauses
 ## MySQL WHERE
-
 to filter records.
 It is used to extract only those records that fulfill a specified condition.
 
@@ -394,7 +388,6 @@ WHERE condition;
 Note: The WHERE clause is not only used in SELECT statements, it is also used in UPDATE, DELETE, etc.!
 
 ## MySQL DISTINCT
-
 Inside a table, a column often contains many duplicate values; and sometimes you only want to list the different (distinct) values.
 
 ```sql
@@ -409,9 +402,8 @@ SELECT COUNT(DISTINCT Country) FROM Customers;
 ```
 
 ## MySQL ORDER BY
-
-sort the result-set in ascending or descending order.
-sorts the records in ascending order by default. To sort the records in descending order, use the DESC keyword.
+Sort the result-set in ascending or descending order.
+Sorts the records in ascending order by default. To sort the records in descending order, use the DESC keyword.
 
 ```sql
 SELECT column1, column2, ...
@@ -420,8 +412,7 @@ ORDER BY column1, column2, ... ASC|DESC;
 ```
 
 ## MySQL GROUP BY
-
-groups rows that have the same values into summary rows, like "find the number of customers in each country".
+Groups rows that have the same values into summary rows, like "find the number of customers in each country".
 The GROUP BY statement is often used with aggregate functions (COUNT(), MAX(), MIN(), SUM(), AVG()) to group the result-set by one or more columns.
 
 ```sql
@@ -432,10 +423,9 @@ GROUP BY column_name(s)
 ORDER BY column_name(s); 
 ```
  
-if multiple columns are specified then It groups records having same values in both the columns
+If multiple columns are specified then It groups records having same values in both the columns
 
 ## MySQL HAVING
-
 The HAVING clause was added to SQL because the WHERE keyword cannot be used with aggregate functions.
 
 ```sql
@@ -453,18 +443,15 @@ HAVING condition
 4. AVG() function returns the average value of a numeric column. 
 5. SUM() function returns the total sum of a numeric column. 
 
-
 # SQL JOIN-
-
 JOIN clause is used to combine rows from two or more tables, based on a related column between them.
-Different Types of SQL JOINs
 
-Here are the different types of the JOINs in SQL:
+Different Types of SQL JOINs:
 
-1. (INNER) JOIN: Returns records that have matching values in both tables
-2. LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table
-3. RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
-4. FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
+1. **(INNER) JOIN:** Returns records that have matching values in both tables
+2. **LEFT (OUTER) JOIN:** Returns all records from the left table, and the matched records from the right table
+3. **RIGHT (OUTER) JOIN:** Returns all records from the right table, and the matched records from the left table
+4. **FULL (OUTER) JOIN:** Returns all records when there is a match in either left or right table
 
 ![image](https://user-images.githubusercontent.com/89642500/224609536-35eaf275-7fa5-46f2-a04b-f364f10f38f3.png)
 ![image](https://user-images.githubusercontent.com/89642500/224609550-de62f367-06e8-4309-a77c-7bba82949f58.png)
@@ -475,7 +462,7 @@ To understand Inner join, Left join, Right join- we will take references of the 
 ![image](https://user-images.githubusercontent.com/89642500/224613553-480f83cf-6069-4191-a24f-363fb71d9945.png)    
 
 ## INNER JOIN- 
-selects records that have matching values in both tables.
+Selects records that have matching values in both tables.
 
 **find customers with salespeople who serve them.**
 
@@ -500,7 +487,7 @@ ON s.snum=c.snum;
 `+----------+---------+`   
 
 ## LEFT JOIN-
-returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the right side, if there is no match.
+Returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the right side, if there is no match.
 
 **find all salespeople with customers served by them.**
 
@@ -526,7 +513,7 @@ ON s.snum=c.snum;
 `+----------+---------+`  
 
 ## RIGHT JOIN-
-returns all records from the right table (table2), and the matching records from the left table (table1). The result is null records from the left side, if there is no match.
+Returns all records from the right table (table2), and the matching records from the left table (table1). The result is null records from the left side, if there is no match.
 
 **find all salespeople with customers served by them.**
 
@@ -555,7 +542,7 @@ ON s.snum=o.snum;
 `+------+---------+`  
 
 ## FULL OUTER JOIN- 
-returns all records when there is a match in left (table1) or right (table2) table records.
+Returns all records when there is a match in left (table1) or right (table2) table records.
 
 ![image](https://user-images.githubusercontent.com/89642500/224626431-fa5b1574-339a-48e3-9a9b-1707a83b26c0.png)
 
@@ -577,7 +564,7 @@ ORDER BY Customers.CustomerName;
 `Antonio Moreno Taquería            | Null`  
 
 ## Self Join-
-a regular join, but the table is joined with itself.
+A regular join, but the table is joined with itself.
 
 **Select all the possible combinations of customers you can assign.**
 
@@ -651,7 +638,7 @@ _The UNION operator selects only distinct values by default. To allow duplicate 
 1. = - gives an error if the subquery returns more than one value.   
    IN - doesn't give any error.     
 
-2. There is no difference between the following: both are functionally equivalent and equally efficient.    
+2. There is no difference between the following: **both are functionally equivalent and equally efficient.   ** 
 
 ```sql
 SELECT COUNT (*)
@@ -698,10 +685,8 @@ ON s.snum=o.snum;
 `| Fran    |    0.00 |`  
 `+---------+---------+`  
 
-
 # ANY Operator- 
 The ANY operator:
-
 1. returns a boolean value as a result
 2. returns TRUE if ANY of the subquery values meet the condition
 
@@ -724,6 +709,7 @@ WHERE
       c.city = 'SanJose'
   );
 ```
+
 `+------+---------+`      
 `| onum | amt     |`   
 `+------+---------+`   
@@ -739,7 +725,6 @@ WHERE
 
 # ALL Operator-
 The ALL operator:
-
 1. returns a boolean value as a result
 2. returns TRUE if ALL of the subquery values meet the condition
 3. is used with SELECT, WHERE and HAVING statements
@@ -773,7 +758,7 @@ WHERE
 `+------+---------+`     
 
 # EXISTS Operator-
-used to test for the existence of any record in a subquery.
+Used to test for the existence of any record in a subquery.
 The EXISTS operator returns TRUE if the subquery returns one or more records.
 
 **Write a query using the EXISTS operator that selects all salespeople with customers located in their cities who are not assigned to them. **
@@ -805,10 +790,9 @@ WHERE
 `+------+--------+`  
 
 # LIKE Operator-
-used in a WHERE clause to search for a specified pattern in a column.
+Used in a WHERE clause to search for a specified pattern in a column.
 
 There are two wildcards often used in conjunction with the LIKE operator:
-
 1. The percent sign (%) represents zero, one, or multiple characters
 2. The underscore sign (_) represents one, single character
 
@@ -844,7 +828,7 @@ LIMIT
 `+----------+`     
 
 # IN Operator- 
-a shorthand for multiple OR conditions.
+A shorthand for multiple OR conditions.
 
 **Find all customers located in cities where Serres has customers. **
 
@@ -867,6 +851,7 @@ WHERE
       AND s.sname = 'Serres'
   );
 ```
+
 `+------+----------+---------+`    
 `| cnum | cname    | city    |`    
 `+------+----------+---------+`    
@@ -876,7 +861,7 @@ WHERE
 `+------+----------+---------+`    
 
 # BETWEEN Operator-
-selects values within a given range. The values can be numbers, text, or dates.
+Selects values within a given range. The values can be numbers, text, or dates.
 The BETWEEN operator is inclusive: begin and end values are included. 
 
 **Find all orders whose amount lies in between 500 and 1000.**
@@ -894,7 +879,7 @@ WHERE amt BETWEEN 500 and 1000;
 `+------+--------+`      
 
 # Aliases-
-used to give a table, or a column in a table, a temporary name.
+Used to give a table, or a column in a table, a temporary name.
 An alias is created with the AS keyword.
 
 **Find max amount from the orders table.**
@@ -908,7 +893,6 @@ FROM orders;
 `+------------+`  
 
 # AND, OR and NOT Operators-
-
 The AND and OR operators are used to filter records based on more than one condition:
 
 * The AND operator displays a record if all the conditions separated by AND are TRUE.
@@ -930,6 +914,7 @@ WHERE snum=1001 AND rating=100;
 * The OR operator displays a record if any of the conditions separated by OR is TRUE.
 
 **Find all customers served by salespeople having snum 1001 or 1002.**
+
 ```sql
 SELECT cname 
 FROM customers 
