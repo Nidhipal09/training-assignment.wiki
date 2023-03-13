@@ -470,6 +470,8 @@ Here are the different types of the JOINs in SQL:
 ![image](https://user-images.githubusercontent.com/89642500/224609574-9ea631b7-5bd6-4d1d-a67e-04c13223e6ce.png)
 
 To understand joins- we will take references of following tables-
+![image](https://user-images.githubusercontent.com/89642500/224613367-c2f814bc-023a-4d2b-bb32-75cbbf4efbc8.png)
+
 
 ## INNER JOIN- 
 selects records that have matching values in both tables.
