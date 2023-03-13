@@ -469,15 +469,168 @@ Here are the different types of the JOINs in SQL:
 ![image](https://user-images.githubusercontent.com/89642500/224609559-faa52f93-7903-40ff-b3c6-27596a2a3c8a.png)
 ![image](https://user-images.githubusercontent.com/89642500/224609574-9ea631b7-5bd6-4d1d-a67e-04c13223e6ce.png)
 
-To understand joins- we will take references of following tables-
-![image](https://user-images.githubusercontent.com/89642500/224613367-c2f814bc-023a-4d2b-bb32-75cbbf4efbc8.png)
-
+To understand Inner join, Left join, Right join- we will take references of the following tables-          
+![image](https://user-images.githubusercontent.com/89642500/224613553-480f83cf-6069-4191-a24f-363fb71d9945.png)    
 
 ## INNER JOIN- 
 selects records that have matching values in both tables.
 
-LEFT JOIN
+```sql
+SELECT cname, same 
+FROM customers c 
+INNER JOIN 
+salespeople s 
+ON s.snum=c.snum;
+```
 
+`+----------+---------+`   
+`| cname    | sname   |`  
+`+----------+---------+`  
+`| Hoffman  | Peel    |`   
+`| Giovanni | AxelRod |`  
+`| Liu      | Serres  |`  
+`| Grass    | Serres  |`   
+`| Clemens  | Peel    |`   
+`| Cisneros | Rifkin  |`  
+`| Pereira  | Motika  |`  
+`+----------+---------+`   
+
+## LEFT JOIN-
+returns all records from the left table (table1), and the matching records from the right table (table2). The result is null records from the right side, if there is no match.
+
+```sql
+SELECT cname, same 
+FROM salespeople s 
+LEFT JOIN 
+customers c 
+ON s.snum=c.snum;
+```
+
+`+----------+---------+`  
+`| cname    | sname   |`  
+`+----------+---------+`  
+`| Clemens  | Peel    |`    
+`| Hoffman  | Peel    |`
+`| Grass    | Serres  |`  
+`| Liu      | Serres  |` 
+`| Giovanni | AxelRod |`  
+`| Pereira  | Motika  |`  
+`| Cisneros | Rifkin  |`   
+`| NULL     | Fran    |`  
+`+----------+---------+`  
+
+## RIGHT JOIN-
+returns all records from the right table (table2), and the matching records from the left table (table1). The result is null records from the left side, if there is no match.
+
+```sql
+SELECT onum, same 
+FROM orders o 
+RIGHT JOIN 
+salespeople s 
+ON s.snum=o.snum;
+```
+
+`+------+---------+`  
+`| onum | sname   |`  
+`+------+---------+`  
+`| 3011 | Peel    |` 
+`| 3008 | Peel    |` 
+`| 3003 | Peel    |`   
+`| 3010 | Serres  |`  
+`| 3007 | Serres  |`  
+`| 3005 | Serres  |`  
+`| 3009 | AxelRod |`  
+`| 3002 | Motika  |`  
+`| 3006 | Rifkin  |`  
+`| 3001 | Rifkin  |`  
+`| NULL | Fran    |`  
+`+------+---------+`  
+
+## FULL OUTER JOIN- 
+returns all records when there is a match in left (table1) or right (table2) table records.
+
+![image](https://user-images.githubusercontent.com/89642500/224615586-22db1af4-561e-423f-b928-d2c1b3009a11.png)
+
+```sql
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+FULL OUTER JOIN Orders ON Customers.CustomerID=Orders.CustomerID
+ORDER BY Customers.CustomerName;
+```
+
+`CustomerName                       | OrderID`  
+   
+`Null                               | 10309`  
+`Null                               | 10310`  
+`Alfreds Futterkiste                | Null`  
+`Ana Trujillo Emparedados y helados | 10308`  
+`Antonio Moreno Taquería            | Null`  
+
+## Self Join-
+a regular join, but the table is joined with itself.
+
+```sql
+SELECT 
+  c1.cname 'customer_1', 
+  c2.cname 'customer_2' 
+FROM 
+  customers c1, 
+  customers c2 
+WHERE 
+  NOT c1.cnum = c2.cnum 
+  AND c1.snum = c2.snum;
+```
+
+`+------------+------------+`  
+`| customer_1 | customer_2 |`  
+`+------------+------------+`  
+`| Clemens    | Hoffman    |` 
+`| Grass      | Liu        |` 
+`| Liu        | Grass      |`  
+`| Hoffman    | Clemens    |`  
+`+------------+------------+`   
+
+## SQL UNION- 
+
+The UNION operator is used to combine the result-set of two or more SELECT statements.
+
+1. Every SELECT statement within UNION must have the same number of columns
+2. The columns must also have similar data types
+3. The columns in every SELECT statement must also be in the same order
+
+```sql
+SELECT 
+  onum, 
+  amt, 
+  odate 
+FROM 
+  Orders 
+WHERE 
+  odate = '1990-10-03' 
+UNION 
+SELECT 
+  onum, 
+  amt, 
+  odate 
+FROM 
+  Orders 
+WHERE 
+  odate = '1990-10-04';
+```
+
+`+------+---------+------------+`  
+`| onum | amt     | odate      |`  
+`+------+---------+------------+`  
+`| 3001 |   18.69 | 1990-10-03 |`  
+`| 3003 |  767.19 | 1990-10-03 |`  
+`| 3002 | 1900.10 | 1990-10-03 |`  
+`| 3005 | 5160.45 | 1990-10-03 |`  
+`| 3006 | 1098.16 | 1990-10-03 |`  
+`| 3009 | 1713.23 | 1990-10-04 |`  
+`| 3007 |   75.75 | 1990-10-04 |`  
+`+------+---------+------------+`  
+
+_The UNION operator selects only distinct values by default. To allow duplicate values, use UNION ALL_
 
 ### Difference between = and IN operators
 
