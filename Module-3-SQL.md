@@ -65,13 +65,13 @@
 ## MySQL Show Databases
 
  ```sql
- mysql> SHOW DATABASES;  
+ mysql> SHOW DATABASES;  (list of all databases)
  ```
 
-## MySQL Drop Database- [IF EXISTS] prevents an error if the database doesn't exists.
+## MySQL Drop Database- 
 
  ```sql
- DROP DATABASE [IF EXISTS] database_name;   
+ DROP DATABASE [IF EXISTS] database_name;  ([IF EXISTS] prevents an error if the database doesn't exist.)
  ```
 
 In MySQL, we can also use the below syntax for deleting the database. It is because the schema is the synonym for the database, so we can use them interchangeably.
@@ -86,9 +86,7 @@ In MySQL, we can also use the below syntax for deleting the database. It is beca
 A table creation command requires three things:
 
 1. Name of the table
-
 2. Names of fields
-
 3. Definitions for each field
 
   ```sql
