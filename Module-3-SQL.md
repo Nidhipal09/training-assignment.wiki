@@ -144,17 +144,23 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 
 ## MySQL TRUNCATE Table
 
+```sql
  TRUNCATE TABLE table_name; (deletes records of a table not its columns and their definitions)
+```
 
 ## MySQL Describe Table
 
+```sql
   {DESCRIBE | DESC} table_name;  (columns and their definitions(constraints like not null, primary key etc.))
+```
 
 ## MySQL DROP Table
 
+```sql
  mysql> DROP TABLE  table_name;  
  OR,  
  mysql> DROP TABLE  schema_name.table_name;  
+```
 
 
 ## MySQL Temporary Table
@@ -162,6 +168,7 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 MySQL has a feature to create a special table called a Temporary Table that allows us to keep temporary data. We can reuse this table several times in a particular session. 
 This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. 
 
+```sql
   mysql> CREATE TEMPORARY TABLE table_name (  
      column_1, column_2, ..., table_constraints  
   );  
@@ -170,16 +177,19 @@ This table is visible and accessible only for the current session. MySQL deletes
   SELECT * FROM original_table_name;
 
   DROP TEMPORARY TABLE table_name; 
+```
 
 
 # MySQL Views
 
 A view is a database object that has no values. Its contents are based on the base table. It contains rows and columns similar to the real table. In MySQL, the View is a virtual table created by a query by joining one or more tables. It is operated similarly to the base table but does not contain any data of its own. The View and table have one main difference that the views are definitions built on top of other tables (or views). If any changes occur in the underlying table, the same changes reflected in the View also.
 
+```sql
   CREATE [OR REPLACE] VIEW view_name AS    
   SELECT columns    
   FROM tables    
   [WHERE conditions]; 
+```
 
 OR REPLACE: It is optional. It is used when a VIEW already exists. If you do not specify this clause and the VIEW already exists, the CREATE VIEW statement will return an error.
 
@@ -200,27 +210,35 @@ MySQL provides two types of locks onto the table, which are:
     WRITE LOCK: This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
     WRITE lock is released.
 
+```sql
     mysql> LOCK TABLES table_name [READ | WRITE]; 
 
     mysql> UNLOCK TABLES;  
+```
 
 ## MySQL Account Lock
 
+```sql
   CREATE USER account_name IDENTIFIED BY 'password' ACCOUNT LOCK;
 
   ALTER USER account_name IDENTIFIED BY 'password' ACCOUNT LOCK;  
+```
 
 The ACCOUNT LOCK clause specifies the initial locking state for a new user account. If we do not specify this clause with the statement, then a newly created user is stored in an unlocked state by default. If we have enabled the validate_password plugin during user creation, we cannot create an account without a password, even if it is locked.
 
 If we want to release a lock from the existing user account, we need to use the ALTER USER… ACCOUNT UNLOCK statement as follows:
 
+```sql
   ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
+```
 
 SHOW CREATE USER statement to validate whether the account is unlocked or locked. If this column value is Y, it means the account is locked. If it contains N, it means the account is unlocked.
 
 ## MySQL Unlock Account
 
+```sql
     ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
+```
 
 
 # MySQL Constraints
@@ -229,153 +247,202 @@ The constraint in MySQL is used to specify the rule that allows or restricts wha
 
 The following are the most common constraints used in the MySQL:
 
-## NOT NULL- Ensures that a column cannot have a NULL value 
+## NOT NULL- 
+Ensures that a column cannot have a NULL value 
+
+```sql
 ALTER TABLE Persons
 MODIFY COLUMN Age int NOT NULL; 
+```
    
-## UNIQUE- Ensures that all values in a column are different    
+## UNIQUE- 
+Ensures that all values in a column are different    
+
+```sql
 ALTER TABLE Persons
 ADD UNIQUE (ID); 
+```
 
 to name a constraint-
+
+```sql
 ALTER TABLE Persons
 ADD CONSTRAINT UC_Person UNIQUE (ID,LastName); 
 
 drop a constraint-
 ALTER TABLE Persons
 DROP INDEX UC_Person; 
+```
 
-## PRIMARY KEY- A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table    
+## PRIMARY KEY- 
+A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table    
+
+```sql
 ALTER TABLE Persons
 ADD PRIMARY KEY (ID);
 
 ALTER TABLE Persons
 DROP PRIMARY KEY; 
+```
 
-## FOREIGN KEY- Prevents actions that would destroy links between tables   
+## FOREIGN KEY- 
+Prevents actions that would destroy links between tables   
+
+```sql
 ALTER TABLE Orders
 ADD FOREIGN KEY (PersonID) REFERENCES Persons(PersonID); 
 
 ALTER TABLE Orders
 DROP FOREIGN KEY FK_PersonOrder; 
+```
 
-## CHECK- Ensures that the values in a column satisfies a specific condition    
+## CHECK- 
+Ensures that the values in a column satisfies a specific condition    
+
+```sql
 ALTER TABLE Persons
 ADD CHECK (Age>=18); 
 
 ALTER TABLE Persons
 DROP CHECK CHK_PersonAge; 
+```
 
-## DEFAULT- Sets a default value for a column if no value is specified   
+## DEFAULT- 
+Sets a default value for a column if no value is specified   
+
+```sql
 ALTER TABLE Persons
 ALTER City SET DEFAULT 'Sandnes'; 
 
 ALTER TABLE Persons
 ALTER City DROP DEFAULT; 
+```
 
-## AUTO INCREMENT- a unique number to be generated automatically when a new record is inserted into a table.
+## AUTO INCREMENT- 
+a unique number to be generated automatically when a new record is inserted into a table.
+
+```sql
 ALTER TABLE Persons AUTO_INCREMENT=100; 
+```
 
 # MySQL records commands-
 ## MySQL INSERT Record
 
 1. Specify both the column names and the values to be inserted:
+
+```sql
 INSERT INTO table_name (column1, column2, column3, ...)
 VALUES (value1, value2, value, ...); 
+```
 
 2. If you are adding values for all the columns of the table, you do not need to specify the column names.
+
+```sql
 INSERT INTO table_name
-VALUES (value1, value2, value, ...); 
+VALUES (value1, value2, value, ...);
+``` 
 
 ## MySQL UPDATE Record
 
+```sql
 UPDATE table_name
 SET column1 = value1, column2 = value2, ...
 WHERE condition; 
+```
 
 ## MySQL DELETE Record
 
+```sql
 DELETE FROM table_name WHERE condition;  
+```
 
 ## MySQL SELECT Record
 
+```sql
   SELECT * FROM tables [WHERE conditions]  
   [GROUP BY fieldName(s)]  
   [HAVING condition]   
   [ORDER BY fieldName(s)]  
   [LIMIT N];  
+```
 
 ## Insert Into Select- 
 
 copies data from one table and inserts it into another table.
 
+```sql
 INSERT INTO table2 (column1, column2, column3, ...)
 SELECT column1, column2, column3, ...
 FROM table1
 WHERE condition; 
+```
 
 # MySQL Clauses
 ## MySQL WHERE
 
-MySQL WHERE Clause is used with SELECT, INSERT, UPDATE and DELETE clause to filter the results. It specifies a specific position where you have to do the operation.
+to filter records.
+It is used to extract only those records that fulfill a specified condition.
 
-  WHERE conditions;  
+```sql
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+```
 
-  SELECT *  
-  FROM officers  
-  WHERE address = 'Mau';  
+Note: The WHERE clause is not only used in SELECT statements, it is also used in UPDATE, DELETE, etc.!
 
 ## MySQL DISTINCT
 
-MySQL DISTINCT clause is used to remove duplicate records from the table and fetch only the unique records. The DISTINCT clause is only used with the SELECT statement.
+Inside a table, a column often contains many duplicate values; and sometimes you only want to list the different (distinct) values.
 
-  SELECT DISTINCT expressions  
-  FROM tables  
-  [WHERE conditions];  
+```sql
+SELECT DISTINCT column1, column2, ...
+FROM table_name; 
+```
 
-## MySQL FROM
+The following SQL statement lists the number of different (distinct) customer countries:
 
-The MySQL FROM Clause is used to select some records from a table. It can also be used to retrieve records from multiple tables using JOIN condition.
-
-  FROM table1  
-  [ { INNER JOIN | LEFT [OUTER] JOIN| RIGHT [OUTER] JOIN } table2  
-  ON table1.column1 = table2.column1 ]  
+```sql
+SELECT COUNT(DISTINCT Country) FROM Customers;
+```
 
 ## MySQL ORDER BY
 
-The MYSQL ORDER BY Clause is used to sort the records in ascending or descending order.
+sort the result-set in ascending or descending order.
+sorts the records in ascending order by default. To sort the records in descending order, use the DESC keyword.
 
-  SELECT expressions  
-  FROM tables  
-  [WHERE conditions]  
-  ORDER BY expression [ ASC | DESC ];  
-
-  SELECT * FROM Customers
-  ORDER BY Country, CustomerName;  (it orders by Country, but if some rows have the same Country, it orders them by CustomerName)
+```sql
+SELECT column1, column2, ...
+FROM table_name
+ORDER BY column1, column2, ... ASC|DESC; 
+```
 
 ## MySQL GROUP BY
 
-The MYSQL GROUP BY Clause is used to collect data from multiple records and group the result by one or more column. It is generally used in a SELECT statement.
+groups rows that have the same values into summary rows, like "find the number of customers in each country".
+The GROUP BY statement is often used with aggregate functions (COUNT(), MAX(), MIN(), SUM(), AVG()) to group the result-set by one or more columns.
 
-You can also use some aggregate functions like COUNT, SUM, MIN, MAX, AVG etc. on the grouped column.
-
-  SELECT expression1, expression2, ... expression_n,   
-  aggregate_function (expression)  
-  FROM tables  
-  [WHERE conditions]  
-  GROUP BY expression1, expression2, ... expression_n;  
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+ORDER BY column_name(s); 
+```
+ 
+if multiple columns are specified then It groups records having same values in both the columns
 
 ## MySQL HAVING
 
-MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows where condition is TRUE.
+The HAVING clause was added to SQL because the WHERE keyword cannot be used with aggregate functions.
 
-  SELECT expression1, expression2, ... expression_n,   
-  aggregate_function (expression)  
-  FROM tables  
-  [WHERE conditions]  
-  GROUP BY expression1, expression2, ... expression_n  
-  HAVING condition;  
-
+```sql
+SELECT column_name(s)
+FROM table_name
+WHERE condition
+GROUP BY column_name(s)
+HAVING condition
+```
 
 ### Difference between = and IN operators
 
@@ -384,6 +451,7 @@ MySQL HAVING Clause is used with GROUP BY clause. It always returns the rows whe
 
 2. There is no difference between the following: both are functionally equivalent and equally efficient.    
 
+```sql
 SELECT COUNT (*)
    FROM products
       WHERE t2 IN ('?', 'P?', 'P??')
@@ -391,6 +459,7 @@ SELECT COUNT (*)
 SELECT COUNT (*)
    FROM products
       WHERE (t2 = '?' OR t2 = 'P?' OR t2 = 'P??')
+```
 
 The former gets rewritten as the latter during processing by the optimiser.   
 
