@@ -510,10 +510,10 @@ ON s.snum=c.snum;
 `| cname    | sname   |`  
 `+----------+---------+`  
 `| Clemens  | Peel    |`    
-`| Hoffman  | Peel    |`
-`| Grass    | Serres  |`  
-`| Liu      | Serres  |` 
-`| Giovanni | AxelRod |`  
+`| Hoffman  | Peel    |`  
+`| Grass    | Serres  |`     
+`| Liu      | Serres  |`   
+`| Giovanni | AxelRod |`      
 `| Pereira  | Motika  |`  
 `| Cisneros | Rifkin  |`   
 `| NULL     | Fran    |`  
@@ -533,12 +533,12 @@ ON s.snum=o.snum;
 `+------+---------+`  
 `| onum | sname   |`  
 `+------+---------+`  
-`| 3011 | Peel    |` 
-`| 3008 | Peel    |` 
-`| 3003 | Peel    |`   
-`| 3010 | Serres  |`  
-`| 3007 | Serres  |`  
-`| 3005 | Serres  |`  
+`| 3011 | Peel    |`       
+`| 3008 | Peel    |`     
+`| 3003 | Peel    |`        
+`| 3010 | Serres  |`      
+`| 3007 | Serres  |`      
+`| 3005 | Serres  |`    
 `| 3009 | AxelRod |`  
 `| 3002 | Motika  |`  
 `| 3006 | Rifkin  |`  
@@ -584,10 +584,10 @@ WHERE
 `+------------+------------+`  
 `| customer_1 | customer_2 |`  
 `+------------+------------+`  
-`| Clemens    | Hoffman    |` 
-`| Grass      | Liu        |` 
-`| Liu        | Grass      |`  
-`| Hoffman    | Clemens    |`  
+`| Clemens    | Hoffman    |`     
+`| Grass      | Liu        |`     
+`| Liu        | Grass      |`     
+`| Hoffman    | Clemens    |`     
 `+------------+------------+`   
 
 ## SQL UNION- 
