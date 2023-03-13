@@ -203,12 +203,12 @@ Table Locking in MySQL is mainly used to solve concurrency problems. It will be 
 
 MySQL provides two types of locks onto the table, which are:
 
-    READ LOCK: This lock allows a user to only read the data from a table. If e try to write in a table having READ LOCK then its going to throw       
-    this error - "Table 'table_name' was locked with a READ lock and can't be updated".
-    Thus, we can see that once the READ lock is acquired on to the table, we cannot write data to the table in the same session.
+READ LOCK: This lock allows a user to only read the data from a table. If e try to write in a table having READ LOCK then its going to throw       
+this error - "Table 'table_name' was locked with a READ lock and can't be updated".   
+Thus, we can see that once the READ lock is acquired on to the table, we cannot write data to the table in the same session.  
 
-    WRITE LOCK: This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
-    WRITE lock is released.
+WRITE LOCK: This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
+WRITE lock is released.    
 
 ```sql
     LOCK TABLES table_name [READ | WRITE]; 
@@ -549,7 +549,7 @@ ON s.snum=o.snum;
 ## FULL OUTER JOIN- 
 returns all records when there is a match in left (table1) or right (table2) table records.
 
-![image](https://user-images.githubusercontent.com/89642500/224615586-22db1af4-561e-423f-b928-d2c1b3009a11.png)
+![image](https://user-images.githubusercontent.com/89642500/224626431-fa5b1574-339a-48e3-9a9b-1707a83b26c0.png)
 
 ```sql
 SELECT Customers.CustomerName, Orders.OrderID
@@ -710,18 +710,18 @@ WHERE
       c.city = 'SanJose'
   );
 ```
-+------+---------+
-| onum | amt     |
-+------+---------+
-| 3001 |   18.69 |
-| 3003 |  767.19 |
-| 3002 | 1900.10 |
-| 3006 | 1098.16 |
-| 3009 | 1713.23 |
-| 3007 |   75.75 |
-| 3008 | 4723.00 |
-| 3010 | 1309.95 |
-+------+---------+
+`+------+---------+`      
+`| onum | amt     |`   
+`+------+---------+`   
+`| 3001 |   18.69 |`    
+`| 3003 |  767.19 |`   
+`| 3002 | 1900.10 |`   
+`| 3006 | 1098.16 |`   
+`| 3009 | 1713.23 |`   
+`| 3007 |   75.75 |`   
+`| 3008 | 4723.00 |`   
+`| 3010 | 1309.95 |`   
+`+------+---------+`      
 
 # ALL Operator-
 The ALL operator:
@@ -749,14 +749,14 @@ WHERE
   );
 ```
 
-+------+---------+
-| snum | sname   |
-+------+---------+
-| 1003 | AxelRod |
-| 1004 | Motika  |
-| 1007 | Rifkin  |
-| 1008 | Fran    |
-+------+---------+
+`+------+---------+`  
+`| snum | sname   |`  
+`+------+---------+`  
+`| 1003 | AxelRod |`  
+`| 1004 | Motika  |`  
+`| 1007 | Rifkin  |`  
+`| 1008 | Fran    |`  
+`+------+---------+`     
 
 # EXISTS Operator-
 used to test for the existence of any record in a subquery.
@@ -782,13 +782,13 @@ WHERE
   );
 ```
 
-+------+--------+
-| snum | sname  |
-+------+--------+
-| 1002 | Serres |
-| 1004 | Motika |
-| 1008 | Fran   |
-+------+--------+
+`+------+--------+`  
+`| snum | sname  |`  
+`+------+--------+`  
+`| 1002 | Serres |`  
+`| 1004 | Motika |`  
+`| 1008 | Fran   |`  
+`+------+--------+`  
 
 # LIKE Operator-
 used in a WHERE clause to search for a specified pattern in a column.
@@ -798,16 +798,16 @@ There are two wildcards often used in conjunction with the LIKE operator:
 1. The percent sign (%) represents zero, one, or multiple characters
 2. The underscore sign (_) represents one, single character
 
-LIKE Operator                   | Description
-
-WHERE CustomerName LIKE 'a%'    | Finds any values that start with "a"
-WHERE CustomerName LIKE '%a'    | Finds any values that end with "a"
-WHERE CustomerName LIKE '%or%'  | Finds any values that have "or" in any position
-WHERE CustomerName LIKE '_r%'   | Finds any values that have "r" in the second position
-WHERE CustomerName LIKE 'a_%'   | Finds any values that start with "a" and are at least 2 characters in length
-WHERE CustomerName LIKE 'a__%'  | Finds any values that start with "a" and are at least 3 characters in length
-WHERE ContactName LIKE 'a%o'    | Finds any values that start with "a" and ends with "o"
-
+LIKE Operator                   | Description   
+    
+WHERE CustomerName LIKE 'a%'    | Finds any values that start with "a"   
+WHERE CustomerName LIKE '%a'    | Finds any values that end with "a"   
+WHERE CustomerName LIKE '%or%'  | Finds any values that have "or" in any position    
+WHERE CustomerName LIKE '_r%'   | Finds any values that have "r" in the second position    
+WHERE CustomerName LIKE 'a_%'   | Finds any values that start with "a" and are at least 2 characters in length    
+WHERE CustomerName LIKE 'a__%'  | Finds any values that start with "a" and are at least 3 characters in length    
+WHERE ContactName LIKE 'a%o'    | Finds any values that start with "a" and ends with "o"    
+    
 Write a query that selects the first customer in alphabetical order whose name begins with ‘G’. 
 
 ```sql
@@ -823,11 +823,11 @@ LIMIT
   1;
 ```
 	
-+----------+
-| cname    |
-+----------+
-| Giovanni |
-+----------+
+`+----------+`   
+`| cname    |`    
+`+----------+`    
+`| Giovanni |`    
+`+----------+`     
 
 # IN Operator- 
 a shorthand for multiple OR conditions.
@@ -853,13 +853,13 @@ WHERE
       AND s.sname = 'Serres'
   );
 ```
-+------+----------+---------+
-| cnum | cname    | city    |
-+------+----------+---------+
-| 2003 | Liu      | SanJose |
-| 2004 | Grass    | Berlin  |
-| 2008 | Cisneros | SanJose |
-+------+----------+---------+
+`+------+----------+---------+`    
+`| cnum | cname    | city    |`    
+`+------+----------+---------+`    
+`| 2003 | Liu      | SanJose |`    
+`| 2004 | Grass    | Berlin  |`    
+`| 2008 | Cisneros | SanJose |`    
+`+------+----------+---------+`    
 
 # BETWEEN Operator-
 selects values within a given range. The values can be numbers, text, or dates.
@@ -873,11 +873,11 @@ FROM orders
 WHERE amt BETWEEN 500 and 1000; 
 ```
 
-+------+--------+
-| onum | amt    |
-+------+--------+
-| 3003 | 767.19 |
-+------+--------+
+`+------+--------+`   
+`| onum | amt    |`  
+`+------+--------+`   
+`| 3003 | 767.19 |`   
+`+------+--------+`      
 
 # Aliases-
 used to give a table, or a column in a table, a temporary name.
@@ -887,11 +887,11 @@ Find max amount from the orders table.
 SELECT MAX(amt) AS "max amount" 
 FROM orders;
 
-+------------+
-| max amount |
-+------------+
-|    9891.88 |
-+------------+
+`+------------+`  
+`| max amount |`  
+`+------------+`  
+`| 9891.88    |`  
+`+------------+`  
 
 # AND, OR and NOT Operators-
 
