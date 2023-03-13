@@ -691,6 +691,38 @@ The ANY operator:
 1. returns a boolean value as a result
 2. returns TRUE if ANY of the subquery values meet the condition
 
+Find all orders with amounts smaller than any amount for a customer in SanJose. 
+
+```sql
+SELECT 
+  onum, 
+  amt 
+FROM 
+  orders 
+WHERE 
+  amt < ANY(
+    SELECT 
+      o.amt 
+    FROM 
+      orders o 
+      INNER JOIN customers c ON c.cnum = o.cnum 
+    WHERE 
+      c.city = 'SanJose'
+  );
+```
++------+---------+
+| onum | amt     |
++------+---------+
+| 3001 |   18.69 |
+| 3003 |  767.19 |
+| 3002 | 1900.10 |
+| 3006 | 1098.16 |
+| 3009 | 1713.23 |
+| 3007 |   75.75 |
+| 3008 | 4723.00 |
+| 3010 | 1309.95 |
++------+---------+
+
 # ALL Operator-
 The ALL operator:
 
@@ -698,9 +730,65 @@ The ALL operator:
 2. returns TRUE if ALL of the subquery values meet the condition
 3. is used with SELECT, WHERE and HAVING statements
 
+Write a query using ANY or ALL that will find all salespeople who have no customers located in their city. 
+
+```sql
+SELECT 
+  snum, 
+  sname 
+FROM 
+  salespeople s 
+WHERE 
+  s.city <> ALL (
+    SELECT 
+      c.city 
+    FROM 
+      customers c 
+    WHERE 
+      c.snum = s.snum
+  );
+```
+
++------+---------+
+| snum | sname   |
++------+---------+
+| 1003 | AxelRod |
+| 1004 | Motika  |
+| 1007 | Rifkin  |
+| 1008 | Fran    |
++------+---------+
+
 # EXISTS Operator-
 used to test for the existence of any record in a subquery.
 The EXISTS operator returns TRUE if the subquery returns one or more records.
+
+Write a query using the EXISTS operator that selects all salespeople with customers located in their cities who are not assigned to them. 
+
+```sql
+SELECT 
+  snum, 
+  sname 
+FROM 
+  salespeople s 
+WHERE 
+  EXISTS (
+    SELECT 
+      snum 
+    FROM 
+      customers c 
+    WHERE 
+      c.city = s.city 
+      AND s.snum != c.snum
+  );
+```
+
++------+--------+
+| snum | sname  |
++------+--------+
+| 1002 | Serres |
+| 1004 | Motika |
+| 1008 | Fran   |
++------+--------+
 
 # LIKE Operator-
 used in a WHERE clause to search for a specified pattern in a column.
@@ -709,4 +797,125 @@ There are two wildcards often used in conjunction with the LIKE operator:
 
 1. The percent sign (%) represents zero, one, or multiple characters
 2. The underscore sign (_) represents one, single character
+
+LIKE Operator                   | Description
+
+WHERE CustomerName LIKE 'a%'    | Finds any values that start with "a"
+WHERE CustomerName LIKE '%a'    | Finds any values that end with "a"
+WHERE CustomerName LIKE '%or%'  | Finds any values that have "or" in any position
+WHERE CustomerName LIKE '_r%'   | Finds any values that have "r" in the second position
+WHERE CustomerName LIKE 'a_%'   | Finds any values that start with "a" and are at least 2 characters in length
+WHERE CustomerName LIKE 'a__%'  | Finds any values that start with "a" and are at least 3 characters in length
+WHERE ContactName LIKE 'a%o'    | Finds any values that start with "a" and ends with "o"
+
+Write a query that selects the first customer in alphabetical order whose name begins with ‘G’. 
+
+```sql
+SELECT 
+  cname 
+FROM 
+  customers 
+WHERE 
+  cname LIKE 'G%' 
+ORDER BY 
+  cname 
+LIMIT 
+  1;
+```
+	
++----------+
+| cname    |
++----------+
+| Giovanni |
++----------+
+
+# IN Operator- 
+a shorthand for multiple OR conditions.
+
+Find all customers located in cities where Serres has customers. 
+
+```sql
+SELECT 
+  cnum, 
+  cname, 
+  city 
+FROM 
+  customers 
+WHERE 
+  city IN (
+    SELECT 
+      c.city 
+    FROM 
+      customers c, 
+      salespeople s 
+    WHERE 
+      c.snum = s.snum 
+      AND s.sname = 'Serres'
+  );
+```
++------+----------+---------+
+| cnum | cname    | city    |
++------+----------+---------+
+| 2003 | Liu      | SanJose |
+| 2004 | Grass    | Berlin  |
+| 2008 | Cisneros | SanJose |
++------+----------+---------+
+
+# BETWEEN Operator-
+selects values within a given range. The values can be numbers, text, or dates.
+The BETWEEN operator is inclusive: begin and end values are included. 
+
+Find all orders whose amount lies in between 500 and 1000.
+
+```sql
+SELECT onum, amt 
+FROM orders 
+WHERE amt BETWEEN 500 and 1000; 
+```
+
++------+--------+
+| onum | amt    |
++------+--------+
+| 3003 | 767.19 |
++------+--------+
+
+# Aliases-
+used to give a table, or a column in a table, a temporary name.
+An alias is created with the AS keyword.
+
+Find max amount from the orders table.
+SELECT MAX(amt) AS "max amount" 
+FROM orders;
+
++------------+
+| max amount |
++------------+
+|    9891.88 |
++------------+
+
+# AND, OR and NOT Operators-
+
+The AND and OR operators are used to filter records based on more than one condition:
+
+* The AND operator displays a record if all the conditions separated by AND are TRUE.
+* The OR operator displays a record if any of the conditions separated by OR is TRUE.
+
+The NOT operator displays a record if the condition(s) is NOT TRUE.
+
+# IF()-
+IF ( expression 1, expression 2, expression 3)  
+
+Parameter    | Requirement | Descriptions
+
+Expression 1 | Required    | It is a value, which is used for validation.
+Expression 2 | Optional    | It returns a value when the condition evaluates to true.
+Expression 3 | Optional    | It returns a value when the condition evaluates to false.
+
+```sql
+SELECT IF(200>350,'YES','NO');  
+```
+
+Output:
+NO
+
 
