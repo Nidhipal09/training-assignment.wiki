@@ -109,7 +109,7 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
   ```sql
   ALTER TABLE table_name  
   ADD new_column_name column_definition  
-  [ FIRST | AFTER column_name ]; 
+  [ FIRST | AFTER column_name ];     (FIRST- add a column at the start of a table, AFTER- add a column after a column)
   ```
 
  2. drop a column
@@ -132,14 +132,14 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 
 ## MySQL Show Tables 
 
-  ```sqlq
+  ```sql
   mysql> SHOW TABLES; (list of tables of a database)  
   ```
 
 ## MySQL Rename Table
 
   ```sql
-  mysql> RENAME old_table TO new_table; 
+  mysql> RENAME TABLE old_table TO new_table; 
   ```
 
 ## MySQL TRUNCATE Table
@@ -166,6 +166,12 @@ This table is visible and accessible only for the current session. MySQL deletes
      column_1, column_2, ..., table_constraints  
   );  
 
+  CREATE TEMPORARY TABLE temporary_table_name 
+  SELECT * FROM original_table_name;
+
+  DROP TEMPORARY TABLE table_name; 
+
+
 # MySQL Views
 
 A view is a database object that has no values. Its contents are based on the base table. It contains rows and columns similar to the real table. In MySQL, the View is a virtual table created by a query by joining one or more tables. It is operated similarly to the base table but does not contain any data of its own. The View and table have one main difference that the views are definitions built on top of other tables (or views). If any changes occur in the underlying table, the same changes reflected in the View also.
@@ -187,9 +193,12 @@ Table Locking in MySQL is mainly used to solve concurrency problems. It will be 
 
 MySQL provides two types of locks onto the table, which are:
 
-    READ LOCK: This lock allows a user to only read the data from a table.
+    READ LOCK: This lock allows a user to only read the data from a table. If e try to write in a table having READ LOCK then its going to throw       
+    this error - "Table 'table_name' was locked with a READ lock and can't be updated".
+    Thus, we can see that once the READ lock is acquired on to the table, we cannot write data to the table in the same session.
 
-    WRITE LOCK: This lock allows a user to do both reading and writing into a table.
+    WRITE LOCK: This lock allows a user to do both reading and writing into a table. All other sessions cannot access the data of the table until
+    WRITE lock is released.
 
     mysql> LOCK TABLES table_name [READ | WRITE]; 
 
@@ -201,11 +210,17 @@ MySQL provides two types of locks onto the table, which are:
 
   ALTER USER account_name IDENTIFIED BY 'password' ACCOUNT LOCK;  
 
-## MySQL Account Unlock
+The ACCOUNT LOCK clause specifies the initial locking state for a new user account. If we do not specify this clause with the statement, then a newly created user is stored in an unlocked state by default. If we have enabled the validate_password plugin during user creation, we cannot create an account without a password, even if it is locked.
 
 If we want to release a lock from the existing user account, we need to use the ALTER USER… ACCOUNT UNLOCK statement as follows:
 
   ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
+
+SHOW CREATE USER statement to validate whether the account is unlocked or locked. If this column value is Y, it means the account is locked. If it contains N, it means the account is unlocked.
+
+## MySQL Unlock Account
+
+    ALTER USER [IF EXISTS] user_account_name ACCOUNT UNLOCK;  
 
 
 # MySQL Constraints
@@ -214,70 +229,90 @@ The constraint in MySQL is used to specify the rule that allows or restricts wha
 
 The following are the most common constraints used in the MySQL:
 
-*     NOT NULL
-*     CHECK
-*     DEFAULT
-*     PRIMARY KEY
-*     AUTO_INCREMENT
-*     UNIQUE
-*     INDEX
-*     ENUM
-*     FOREIGN KEY
+## NOT NULL- Ensures that a column cannot have a NULL value 
+ALTER TABLE Persons
+MODIFY COLUMN Age int NOT NULL; 
+   
+## UNIQUE- Ensures that all values in a column are different    
+ALTER TABLE Persons
+ADD UNIQUE (ID); 
+
+to name a constraint-
+ALTER TABLE Persons
+ADD CONSTRAINT UC_Person UNIQUE (ID,LastName); 
+
+drop a constraint-
+ALTER TABLE Persons
+DROP INDEX UC_Person; 
+
+## PRIMARY KEY- A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table    
+ALTER TABLE Persons
+ADD PRIMARY KEY (ID);
+
+ALTER TABLE Persons
+DROP PRIMARY KEY; 
+
+## FOREIGN KEY- Prevents actions that would destroy links between tables   
+ALTER TABLE Orders
+ADD FOREIGN KEY (PersonID) REFERENCES Persons(PersonID); 
+
+ALTER TABLE Orders
+DROP FOREIGN KEY FK_PersonOrder; 
+
+## CHECK- Ensures that the values in a column satisfies a specific condition    
+ALTER TABLE Persons
+ADD CHECK (Age>=18); 
+
+ALTER TABLE Persons
+DROP CHECK CHK_PersonAge; 
+
+## DEFAULT- Sets a default value for a column if no value is specified   
+ALTER TABLE Persons
+ALTER City SET DEFAULT 'Sandnes'; 
+
+ALTER TABLE Persons
+ALTER City DROP DEFAULT; 
+
+## AUTO INCREMENT- a unique number to be generated automatically when a new record is inserted into a table.
+ALTER TABLE Persons AUTO_INCREMENT=100; 
 
 # MySQL records commands-
 ## MySQL INSERT Record
 
-MySQL INSERT statement is used to store or add data in MySQL table within the database. We can perform insertion of records in two ways using a single query in MySQL:
+1. Specify both the column names and the values to be inserted:
+INSERT INTO table_name (column1, column2, column3, ...)
+VALUES (value1, value2, value, ...); 
 
-  INSERT INTO table_name ( field1, field2,...fieldN )    
-  VALUES    
-  ( value1, value2,...valueN );    
+2. If you are adding values for all the columns of the table, you do not need to specify the column names.
+INSERT INTO table_name
+VALUES (value1, value2, value, ...); 
 
 ## MySQL UPDATE Record
 
-MySQL UPDATE query is a DML statement used to modify the data of the MySQL table within the database. In a real-life scenario, records are changed over a period of time. So, we need to make changes in the values of the tables also. To do so, it is required to use the UPDATE query.
-
-The UPDATE statement is used with the SET and [WHERE clauses](https://www.javatpoint.com/mysql-where). The SET clause is used to change the values of the specified column. We can update single or multiple columns at a time.
-
-  UPDATE table_name     
-  SET column_name1 = new-value1,   
-          column_name2=new-value2, ...    
-  [WHERE Clause]
+UPDATE table_name
+SET column1 = value1, column2 = value2, ...
+WHERE condition; 
 
 ## MySQL DELETE Record
 
-MySQL DELETE statement is used to remove records from the MySQL table that is no longer required in the database. This query in MySQL deletes a full row from the table and produces the count of deleted rows. It also allows us to delete more than one record from the table within a single query, which is beneficial while removing large numbers of records from a table. By using the delete statement, we can also remove data based on conditions.
-
-Once we delete the records using this query, we cannot recover it. Therefore before deleting any records from the table, it is recommended to create a backup of your database. The database backups allow us to restore the data whenever we need it in the future.
-
-  DELETE FROM table_name WHERE condition;  
+DELETE FROM table_name WHERE condition;  
 
 ## MySQL SELECT Record
-
-The SELECT statement in MySQL is used to fetch data from one or more tables. We can retrieve records of all fields or specified fields that match specified criteria using this statement.
 
   SELECT * FROM tables [WHERE conditions]  
   [GROUP BY fieldName(s)]  
   [HAVING condition]   
   [ORDER BY fieldName(s)]  
-  [OFFSET M ][LIMIT N];  
+  [LIMIT N];  
 
-## Insert Into Select
+## Insert Into Select- 
 
-Sometimes we want to insert data of one table into the other table in the same or different database. It is not very easy to enter these data using the INSERT query manually. We can optimize this process with the use of MySQL INSERT INTO SELECT query. It allows us to populate the MySQL tables quickly. This section will cover the INSERT INTO SELECT command, syntax, and its use cases.
+copies data from one table and inserts it into another table.
 
-We must consider the following point before using this statement:
-
-    The data types in source and target tables must be the same.
-    The existing records in the target table should be unaffected.
-
-The following is the basic syntax that illustrates the use of the INSERT INTO SELECT command in MySQL. If we want to copy all data from one table into another table, we can use the below statement:
-
-  INSERT INTO table_name2  
-  SELECT * FROM table_name1  
-  WHERE condition;  umn_list)  
-  VALUES (value_list);  
-
+INSERT INTO table2 (column1, column2, column3, ...)
+SELECT column1, column2, column3, ...
+FROM table1
+WHERE condition; 
 
 # MySQL Clauses
 ## MySQL WHERE
@@ -314,6 +349,9 @@ The MYSQL ORDER BY Clause is used to sort the records in ascending or descending
   FROM tables  
   [WHERE conditions]  
   ORDER BY expression [ ASC | DESC ];  
+
+  SELECT * FROM Customers
+  ORDER BY Country, CustomerName;  (it orders by Country, but if some rows have the same Country, it orders them by CustomerName)
 
 ## MySQL GROUP BY
 
