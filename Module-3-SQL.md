@@ -12,72 +12,72 @@
 # Data Types in Mysql   
 ### Numeric Data Types:
 
-    INT: a whole number from -2147483648 to 2147483647.
-    BIGINT: a large whole number from -9223372036854775808 to 9223372036854775807.
-    DECIMAL: a fixed-point decimal number, with a maximum of 65 total digits, and up to 30 digits after the decimal point.
+* INT: a whole number from -2147483648 to 2147483647.     
+* BIGINT: a large whole number from -9223372036854775808 to 9223372036854775807.  
+* DECIMAL: a fixed-point decimal number, with a maximum of 65 total digits, and up to 30 digits after the decimal point. 
 
 ### Date and Time Data Types:
 
-    DATE: a date in the format YYYY-MM-DD.
-    TIME: a time in the format HH:MM:SS.
-    DATETIME: a date and time in the format YYYY-MM-DD HH:MM:SS.
+* DATE: a date in the format YYYY-MM-DD.         
+* TIME: a time in the format HH:MM:SS.      
+* DATETIME: a date and time in the format YYYY-MM-DD HH:MM:SS.         
 
 ### String Data Types:
 
-    CHAR: a fixed-length string up to 255 characters.
-    VARCHAR: a variable-length string up to 65,535 characters.
-    TEXT: a long text string up to 4GB.
+* CHAR: a fixed-length string up to 255 characters.     
+* VARCHAR: a variable-length string up to 65,535 characters.        
+* TEXT: a long text string up to 4GB.    
 
 ### Boolean Data Type:
 
-    BOOLEAN or BOOL: a true/false value.
+* BOOLEAN or BOOL: a true/false value.      
 
 ### Binary Data Types:
 
-    BLOB: a binary large object up to 4GB.
-    BINARY: a fixed-length binary string up to 255 bytes.
-    VARBINARY: a variable-length binary string up to 65,535 bytes.
+* BLOB: a binary large object up to 4GB.     
+* BINARY: a fixed-length binary string up to 255 bytes.     
+* VARBINARY: a variable-length binary string up to 65,535 bytes.      
 
 ### Enumerated Data Types:
 
-    ENUM: a list of possible values.
+* ENUM: a list of possible values.       
 
 ### Set Data Types:
 
-    SET: a list of possible values, where multiple values can be selected.
+* SET: a list of possible values, where multiple values can be selected.      
 
 
 # MySQL Database
 ## MySQL Create Database
 
  ```sql
- mysql> CREATE DATABASE employeesdb;
-
- mysql> SHOW CREATE DATABASE employeesdb;  (with charset and collation name) 
+ CREATE DATABASE employeesdb;   
+             
+ SHOW CREATE DATABASE employeesdb;   (with charset and collation name) 
  ```
 
 ## MySQL Select Database
 
  ```sql
- USE employeesdb;
+ USE employeesdb;       
  ``` 
 
 ## MySQL Show Databases
 
  ```sql
- mysql> SHOW DATABASES;  (list of all databases)
+ SHOW DATABASES;      (list of all databases)
  ```
 
 ## MySQL Drop Database- 
 
  ```sql
- DROP DATABASE [IF EXISTS] database_name;  ([IF EXISTS] prevents an error if the database doesn't exist.)
+ DROP DATABASE [IF EXISTS] database_name;   ([IF EXISTS] prevents an error if the database doesn't exist.)
  ```
 
 In MySQL, we can also use the below syntax for deleting the database. It is because the schema is the synonym for the database, so we can use them interchangeably.
 
  ```sql
- DROP SCHEMA [IF EXISTS] database_name;    
+ DROP SCHEMA [IF EXISTS] database_name;          
  ```
 
 # Tables
@@ -90,7 +90,7 @@ A table creation command requires three things:
 3. Definitions for each field
 
   ```sql
-  CREATE TABLE [IF NOT EXISTS] table_name(  
+  CREATE TABLE [IF NOT EXISTS] table_name(         
         column_definition1,  
         column_definition2,  
         ........,  
@@ -133,13 +133,13 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 ## MySQL Show Tables 
 
   ```sql
-  mysql> SHOW TABLES; (list of tables of a database)  
+  SHOW TABLES; (list of tables of a database)  
   ```
 
 ## MySQL Rename Table
 
   ```sql
-  mysql> RENAME TABLE old_table TO new_table; 
+  RENAME TABLE old_table TO new_table; 
   ```
 
 ## MySQL TRUNCATE Table
@@ -157,9 +157,9 @@ The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands acco
 ## MySQL DROP Table
 
 ```sql
- mysql> DROP TABLE  table_name;  
+ DROP TABLE  table_name;  
  OR,  
- mysql> DROP TABLE  schema_name.table_name;  
+ DROP TABLE  schema_name.table_name;  
 ```
 
 
@@ -169,7 +169,7 @@ MySQL has a feature to create a special table called a Temporary Table that allo
 This table is visible and accessible only for the current session. MySQL deletes this table automatically as long as the current session is closed or the user terminates the connection. 
 
 ```sql
-  mysql> CREATE TEMPORARY TABLE table_name (  
+  CREATE TEMPORARY TABLE table_name (  
      column_1, column_2, ..., table_constraints  
   );  
 
@@ -211,9 +211,9 @@ MySQL provides two types of locks onto the table, which are:
     WRITE lock is released.
 
 ```sql
-    mysql> LOCK TABLES table_name [READ | WRITE]; 
+    LOCK TABLES table_name [READ | WRITE]; 
 
-    mysql> UNLOCK TABLES;  
+    UNLOCK TABLES;  
 ```
 
 ## MySQL Account Lock
