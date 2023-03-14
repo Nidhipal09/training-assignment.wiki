@@ -104,7 +104,7 @@ MySQL ALTER statement is used when you want to change the name of your table or 
 
 The ALTER statement is always used with "ADD", "DROP" and "MODIFY" commands according to the situation.
 
-  1. add a column
+  1. add a column       
   FIRST- add a column at the start of a table, AFTER- add a column after a column
   ```sql
   ALTER TABLE table_name  
@@ -162,7 +162,7 @@ Columns and their definitions(constraints like not null, primary key etc.)
   ```sql
   DROP TABLE  table_name;  
   OR,  
-  DROP TABLE  schema_name.table_name;  
+  DROP TABLE  schema_name.table_name;  (to delete a table of another database)
   ```
 
 ## MySQL Temporary Table
