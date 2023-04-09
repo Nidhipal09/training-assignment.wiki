@@ -41,7 +41,7 @@ Disadvantages of using Jolt-
 Jolt is not "stream" based, so if you have a very large JSON document to transform, you need enough memory to hold it.
 The transform process will create and discard a lot of objects, so the garbage collector will have work to do.
 The working of Jolt involves many Java dependencies. In case, if there is any flaw in those dependencies, it would reflect in Jolt as well.
-
+Error messages can be displayed more clearly on Jolt Demp app.
 
 
 
