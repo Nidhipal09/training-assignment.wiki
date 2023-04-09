@@ -45,6 +45,58 @@ Error messages can be displayed more clearly on Jolt Demp app.
 
 
 
+1. Shift
+
+If no input field matches
+
+{
+  "a": "b"
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a": "aa",
+      "x": "xx"
+    }
+  }
+]
+
+{
+  "aa" : "b"
+}
+
+
+
+2. Default
+
+create a new object
+
+{
+  "a": "b"
+}
+
+[
+  {
+    "operation": "default",
+    "spec": {
+      "p": {
+        "x": "xx"
+      }
+    }
+  }
+]
+
+
+{
+  "a" : "b",
+  "p" : {
+    "x" : "xx"
+  }
+}
+
+
 
 
 
