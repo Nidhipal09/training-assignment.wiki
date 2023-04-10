@@ -9,17 +9,17 @@ It includes operating system settings, hardware configuration, software configur
 Git supports a command called git config that lets you get and set configuration variables that control all facets of how Git looks and operates. It is used to set Git configuration values on a global or local project level.
 
 Setting user.name and user.email are the necessary configuration options as your name and email will show up in your commit messages.
-** * Setting username- **
+**Setting username-**
 ```java
 git config --global user.name "Name"
 ```
 
-** * Setting email id- **
+**Setting email id-**
 ```java 
 git config --global user.email  "email"
 ```
 
-** * This command will list all your settings.**
+**This command will list all your settings.**
 ```java 
 git config -list
 ```
