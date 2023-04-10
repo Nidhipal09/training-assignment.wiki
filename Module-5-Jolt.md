@@ -768,7 +768,7 @@ Field doesn't exists          New field added         New field added
 Using wildcards, you can leverage the fact that you know, not just the data and its immediate key, but the whole input path to that data.      
 
 ### 1. &
-Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+* Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
 
 Usage: RHS   
 Operation: shift  
@@ -797,8 +797,63 @@ Operation: shift
 ]
 ```
 
+* path lookup
+
+```json
+{
+  "a": {
+    "b": {
+      "c": "x"
+    }
+  }
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a": {
+        "b": {
+          "c": "&1" // &0- "c", &1- "b", &2- "a"
+        }
+      }
+    }
+  }
+]
+
+{
+  "b" : "x"
+}
+```
+
+* subkey lookup
+
+```json
+{
+  "a-b-c": "x"
+}  
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a-*-*": "&(0,2)"
+        // &(0,0) - "a-b-c"
+        // &(0,1) - "b"
+        // &(0,2) - "c"
+    }
+  }
+]
+
+{
+  "c" : "x"
+}
+```
+
+
+
 ### 2. *
-References all fields and objects in a JSON without having to make their names explicit in the transformation.
+* References all fields and objects in a JSON without having to make their names explicit in the transformation.
 
 Usage: LHS    
 Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta  
@@ -831,6 +886,33 @@ Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-be
     }
   }
 ]
+```
+
+* filters the specific prefixed keys
+
+```json
+{
+  "customer": {
+    "b": "y",
+    "aa-": "xx",
+    "a-b": "xy"
+  }
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "a*": "begins with a"
+      }
+    }
+  }
+]
+
+{
+  "begins with a" : [ "xx", "xy" ]
+}
 ```
 
 ### 3. @
@@ -909,34 +991,29 @@ Operations: shift
 
 LHS-
 ```json
-{ 
-  "product": { 
-    "name": "Product Example", 
-    "value": 10, 
-    "weight": 25 
-  } 
-}
-
-{ 
-  "product": { 
-    "name": "Product Example", 
-    "value": 10, 
-    "category": "CATEG-1", 
-    "weight": 25 
-  } 
+{
+  "a": "true"
 }
 
 [
   {
     "operation": "shift",
     "spec": {
-      "product": {
-        "*": "product.&",
-        "#DEFAULT-CATEGORY": "product.category"
+      "a": {
+        "true": {
+          "#enabled": "x.y"
+        }
       }
     }
   }
 ]
+
+{
+  "x" : {
+    "y" : "enabled"
+  }
+}
+
 ```
 
 RHS-
