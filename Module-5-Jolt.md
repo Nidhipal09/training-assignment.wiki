@@ -87,8 +87,10 @@ refers to the right side of the transformation. All Json content after colon (:)
 6. Modify-default-beta: modify-default-beta will assign a value to a field if it does not exist.
 7. Modify-overwrite-beta: modify-overwrite-beta will overwrite any value even if the field already exists.
 
-### 1. Shift
+### 1. shift
 Navigate to the Json structure to the field or object we want to get value and then inform where this value should be placed in the output Json.
+
+**1.1 If the specified field exists**
 
 {
   "client": {
@@ -112,7 +114,6 @@ Navigate to the Json structure to the field or object we want to get value and t
   }
 }
 
-
 [
   {
     "operation": "shift",
@@ -127,35 +128,61 @@ Navigate to the Json structure to the field or object we want to get value and t
   }
 ]
 
-Note- 
-* Through notation "." (dot), we are able to define levels in the new JSON that we want to create. 
-* On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input JSON that is not used
-  will be discarded.
+**Note- **
+* _Through notation "." (dot), we are able to define levels in the new JSON that we want to create. _
+* _On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input JSON that is _    
+  _not used will be discarded._ eg- birthDate
 
-
-_If no input field matches in the input mentioned in the specification_
+**1.2 If the specified field doesn't exist **
+**1.2.1 Only non-existing field is used in the spec**
 
 {
-  "a": "b"
+  "client": {
+    "name": "Sample Client"
+  }
 }
 
 [
   {
     "operation": "shift",
     "spec": {
-      "a": "aa",
-      "x": "xx"
+      "client": {
+        "id": "client_id"
+      }
+    }
+  }
+]
+
+null
+
+**1.2.1 Existing field is used with the non-existing field in the spec**
+
+{
+  "client": {
+    "name": "Sample Client"
+  }
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "client": {
+        "name": "fullName",
+        "id": "client_id"
+      }
     }
   }
 ]
 
 {
-  "aa" : "b"
+  "fullName" : "Sample Client"
 }
 
-2. Default
-
+### 2. default
 Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
+
+**2.1 If the specified field doesn't exist- create a new field**
 
 {
   "costumer": {
@@ -181,38 +208,66 @@ Its use consists in navigating the JSON structure to the desired level and inser
   }
 ]
 
-
-
-In case of the field declared in the transformation already exists in the input JSON, the transformation will have no effect.
-
-create a new object
+**2.2 If the specified field doesn't exist- create a new object**
 
 {
-  "a": "b"
+  "customer": {
+    "name": "Costumer Default"
+  }
 }
 
 [
   {
     "operation": "default",
     "spec": {
-      "p": {
-        "x": "xx"
+      "customer": {
+        "order": {
+          "id": "90"
+        }
       }
     }
   }
 ]
 
-
 {
-  "a" : "b",
-  "p" : {
-    "x" : "xx"
+  "customer" : {
+    "name" : "Costumer Default",
+    "order" : {
+      "id" : "90"
+    }
   }
 }
 
-3. remove
+**2.3 If the specified field already exists**
 
-Its use consists in navigating the input JSON structure to the desired level and inform the field to be removed.
+{
+  "customer": {
+    "name": "Costumer Default"
+  }
+}
+
+[
+  {
+    "operation": "default",
+    "spec": {
+      "customer": {
+        "name": "customer1"
+      }
+    }
+  }
+]
+
+{
+  "customer" : {
+    "name" : "Costumer Default"
+  }
+}
+
+In case of the field declared in the transformation already exists in the input JSON, the transformation will have no effect.
+
+### 3. remove
+
+Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
 
 {
   "customer": {
@@ -238,9 +293,11 @@ Its use consists in navigating the input JSON structure to the desired level and
   }
 ]
 
-4. sort
+### 4. sort
 
-sort fields and object in a JSON in alphabetical order.
+sort fields and objects in a JSON in alphabetical order.
+
+**4.1 If text keys are only present**
 
 {
   "employee": {
@@ -266,11 +323,90 @@ sort fields and object in a JSON in alphabetical order.
   }
 ]
 
-5. cardinality
+**4.2 If number keys are only present**
+
+{
+  "customer": {
+    "1": "a",
+    "2": "b",
+    "11": "c",
+    "20": "e",
+    "112": "d"
+  }
+}
+
+[
+  {
+    "operation": "sort"
+  }
+]
+
+{
+  "customer" : {
+    "1" : "a",
+    "11" : "c",
+    "112" : "d",
+    "2" : "b",
+    "20" : "e"
+  }
+}
+
+**4.3 If both text and number keys are present**
+
+{
+  "customer": {
+    "1": "a",
+    "2": "b",
+    "11": "c",
+    "id": "90",
+    "name": "customer1"
+  }
+}
+
+[
+  {
+    "operation": "sort"
+  }
+]
+
+{
+  "customer" : {
+    "1" : "a",
+    "11" : "c",
+    "2" : "b",
+    "id" : "90",
+    "name" : "customer1"
+  }
+}
+
+**4.4 Presence of special characters (@,~,#,$,%,&,*) in the key- They are moved to the top**
+
+{
+  "customer": {
+    "1": "a",
+    "~2": "c"
+  }
+}
+
+[
+  {
+    "operation": "sort"
+  }
+]
+
+{
+  "customer" : {
+    "~2" : "c",
+    "1" : "a"
+  }
+}
+
+### 5. cardinality
 
 Used to transform simple fields and objects into lists objects and vice-versa.
 when we transform a list object to a simples field or object, only the first element of the list will be considered.
 
+**5.1 A single object to list**
 {
   "products": {
     "name": "Product A",
@@ -298,6 +434,8 @@ when we transform a list object to a simples field or object, only the first ele
   }
 ]
 
+**5.2 List to a single object**
+
 {
   "products": [
     {
@@ -321,7 +459,6 @@ when we transform a list object to a simples field or object, only the first ele
   }
 }
 
-
 [
   {
     "operation": "cardinality",
@@ -331,9 +468,9 @@ when we transform a list object to a simples field or object, only the first ele
   }
 ]
 
-6. modify-default-beta
+### 6. modify-default-beta
 
-If the field already exists-
+**6.1 If the field already exists-**
 {
   "client": {
     "name": "Sample Client",
@@ -360,7 +497,7 @@ If the field already exists-
   }
 }
 
-If the field doesn't exists-
+**6.2 If the field doesn't exists-**
 {
   "client": {
     "name": "Sample Client",
@@ -389,7 +526,7 @@ If the field doesn't exists-
 
 7. modify-overwrite-beta 
 
-If the field already exists
+**7.1 If the field already exists**
 
 {
   "client": {
@@ -417,8 +554,7 @@ If the field already exists
   }
 }
 
-
-If the field doesn't exists
+**7.2 If the field doesn't exist**
 
 {
   "client": {
@@ -455,10 +591,10 @@ Four different cases-
 ----------------------------------------------------------------------------------
 
 modify-overwrite-beta also allows us to apply functions to our JSON.
-1. String- toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad
-2. Number- min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound
-3. Type- toInteger, toDouble, ,toLong, toBoolean, toString, recursivelySquashNulls
-4. List- firstElement, lastElement, toList, sort
+**1. String-** toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad
+**2. Number-** min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound
+**3. Type-** toInteger, toDouble, ,toLong, toBoolean, toString, recursivelySquashNulls
+**4. List-** firstElement, lastElement, toList, sort
 
 {
   "STRING": {
@@ -582,15 +718,6 @@ modify-overwrite-beta also allows us to apply functions to our JSON.
     "orderedArray": [ "a", "c", "m", "t" ]
   }
 }
-
-
- 
-
-
-
-
-
-
 
 ## Wildcards-
 
