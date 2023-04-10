@@ -50,7 +50,7 @@ Streaming JsonPath processor dedicated to processing big and complicated JSON da
 1. Jolt is **not "stream" based**, so if you have a very large JSON document to transform, you need enough memory to hold it.
 2. The transform process will create and discard a lot of objects, so the **garbage collector will have work to do**.
 3. The working of Jolt involves **many Java dependencies**. In case, if there is any flaw in those dependencies, it would reflect in Jolt as well.
-4. **Error messages are not displayed clearly** on Jolt Demp app.
+4. **Error messages are not discriptive** on Jolt Demp app.
 
 ### Specification
 ```json
