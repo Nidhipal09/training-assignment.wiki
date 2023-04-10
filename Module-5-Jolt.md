@@ -50,17 +50,32 @@ Streaming JsonPath processor dedicated to processing big and complicated JSON da
 3. The working of Jolt involves **many Java dependencies**. In case, if there is any flaw in those dependencies, it would reflect in Jolt as well.
 4. **Error messages are not displayed clearly** on Jolt Demp app.
 
+### specification- 
+[ 
+  { 
+    "operation": "", 
+    "spec": { 
+        
+    } 
+  } 
+] 
+
+where, **operation**- the type of transformation to be applied
+**spec**- path of input data (tree structure as displayed in input) and output data (tree structure in the form of dot-notation)
+_The "specification" for the transform is itself a JSON document with an array to allow chaining multiple operations in one go._
+
+
 ## Operators-
 
-1. shift       : copy data from the input tree and put it the output tree
-2. default     : apply default values to the tree
-3. remove      : remove data from the tree
-4. sort        : sort the Map key values alphabetically ( for debugging and human readability )
-5. cardinality : "fix" the cardinality of input data.  Eg, the "urls" element is usually a List, but if there is only one, then it is a String
+1. Shift: copies data from input to the output tree
+2. Default: applies default values to the tree.
+3. Remove: removes data from the tree.
+4. Sort: sorts the values. 
+5. Cardinality: adjusts the cardinality of input data.
 6. Modify-default-beta: modify-default-beta will assign a value to a field if it does not exist.
 7. Modify-overwrite-beta: modify-overwrite-beta will overwrite any value even if the field already exists.
 
-1. Shift
+### 1. Shift
 
 If no input field matches
 
