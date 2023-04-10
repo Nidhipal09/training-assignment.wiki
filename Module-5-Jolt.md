@@ -64,6 +64,18 @@ where, **operation**- the type of transformation to be applied
 **spec**- path of input data (tree structure as displayed in input) and output data (tree structure in the form of dot-notation)
 _The "specification" for the transform is itself a JSON document with an array to allow chaining multiple operations in one go._
 
+**LHS**- Left hand side
+Refers to the left side of the transformation. All Json content before colon (:).
+**RHS**- Right hand side
+refers to the right side of the transformation. All Json content after colon (:).
+
+{
+  "rating": {
+    "primary": {
+     LHS- "value": 3 - RHS
+    }
+  }
+}
 
 ## Operators-
 
@@ -74,6 +86,13 @@ _The "specification" for the transform is itself a JSON document with an array t
 5. Cardinality: adjusts the cardinality of input data.
 6. Modify-default-beta: modify-default-beta will assign a value to a field if it does not exist.
 7. Modify-overwrite-beta: modify-overwrite-beta will overwrite any value even if the field already exists.
+
+
+
+
+
+## Wildcards-
+
 
 ### 1. Shift
 
