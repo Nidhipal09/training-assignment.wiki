@@ -64,9 +64,10 @@ Streaming JsonPath processor dedicated to processing big and complicated JSON da
 ] 
 ```
 
-Where, **operation**- the type of transformation to be applied   
-**spec**- path of input data (tree structure as displayed in input) and output data (tree structure in the form of dot-notation)    
-_The "specification" for the transform is itself a JSON document with an array to allow chaining multiple operations in one go._   
+Where, 
+* **operation**- the type of transformation to be applied   
+* **spec**- path of input data (tree structure as displayed in input) and output data (tree structure in the form of dot-notation)    
+* _The "specification" for the transform is itself a JSON document with an array to allow chaining multiple operations in one go._   
 
 **LHS**- Left hand side   
 Refers to the left side of the transformation. All Json content before colon (:).    
@@ -136,14 +137,15 @@ Navigate to the Json structure to the field or object we want to get value and t
 ]
 ```
 
-**Note- **
-* _Through notation "." (dot), we are able to define levels in the new JSON that we want to create. _
-* _On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input JSON that is _    
-  _not used will be discarded._ eg- birthDate
+**Note-**     
+*_Through the notation "." (dot), we are able to define levels in the new JSON that we want to create._    
+*_On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input JSON that is_       
+ _not used will be discarded. eg- birthDate_     
 
-**1.2 If the specified field doesn't exist **
+**1.2 If the specified field doesn't exist**    
 **1.2.1 Only non-existing field is used in the spec**
 
+```json
 {
   "client": {
     "name": "Sample Client"
@@ -162,9 +164,11 @@ Navigate to the Json structure to the field or object we want to get value and t
 ]
 
 null
+```
 
 **1.2.1 Existing field is used with the non-existing field in the spec**
 
+```json
 {
   "client": {
     "name": "Sample Client"
@@ -186,12 +190,14 @@ null
 {
   "fullName" : "Sample Client"
 }
+```
 
 ### 2. default
 Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
 
 **2.1 If the specified field doesn't exist- create a new field**
 
+```json
 {
   "costumer": {
     "name": "Costumer Default"
@@ -215,9 +221,11 @@ Its use consists in navigating the JSON structure to the desired level and inser
     }
   }
 ]
+```
 
 **2.2 If the specified field doesn't exist- create a new object**
 
+```json
 {
   "customer": {
     "name": "Costumer Default"
@@ -245,9 +253,11 @@ Its use consists in navigating the JSON structure to the desired level and inser
     }
   }
 }
+```
 
 **2.3 If the specified field already exists**
 
+```json
 {
   "customer": {
     "name": "Costumer Default"
@@ -270,6 +280,7 @@ Its use consists in navigating the JSON structure to the desired level and inser
     "name" : "Costumer Default"
   }
 }
+```
 
 In case of the field declared in the transformation already exists in the input JSON, the transformation will have no effect.
 
@@ -277,6 +288,7 @@ In case of the field declared in the transformation already exists in the input 
 
 Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
 
+```json
 {
   "customer": {
     "name": "Costumer Default",
@@ -300,13 +312,15 @@ Its use consists in navigating the input JSON structure to the desired level and
     }
   }
 ]
+```
 
 ### 4. sort
 
 sort fields and objects in a JSON in alphabetical order.
 
-**4.1 If text keys are only present**
+**4.1 If only text keys are present**
 
+```json
 {
   "employee": {
     "phone": "9 9999-9999",
@@ -330,9 +344,11 @@ sort fields and objects in a JSON in alphabetical order.
     "operation": "sort"
   }
 ]
+```
 
-**4.2 If number keys are only present**
+**4.2 If only number keys are present**
 
+```json
 {
   "customer": {
     "1": "a",
@@ -358,9 +374,11 @@ sort fields and objects in a JSON in alphabetical order.
     "20" : "e"
   }
 }
+```
 
 **4.3 If both text and number keys are present**
 
+```json
 {
   "customer": {
     "1": "a",
@@ -386,9 +404,11 @@ sort fields and objects in a JSON in alphabetical order.
     "name" : "customer1"
   }
 }
+```
 
 **4.4 Presence of special characters (@,~,#,$,%,&,*) in the key- They are moved to the top**
 
+```json
 {
   "customer": {
     "1": "a",
@@ -408,13 +428,16 @@ sort fields and objects in a JSON in alphabetical order.
     "1" : "a"
   }
 }
+```
 
 ### 5. cardinality
 
-Used to transform simple fields and objects into lists objects and vice-versa.
-when we transform a list object to a simples field or object, only the first element of the list will be considered.
+Used to transform simple **fields and objects into lists objects and vice-versa**.         
+When we transform a list object to a simple field or object, only the first element of the list will be considered.
 
 **5.1 A single object to list**
+
+```json
 {
   "products": {
     "name": "Product A",
@@ -441,9 +464,11 @@ when we transform a list object to a simples field or object, only the first ele
     }
   }
 ]
+```
 
 **5.2 List to a single object**
 
+```json
 {
   "products": [
     {
@@ -475,10 +500,13 @@ when we transform a list object to a simples field or object, only the first ele
     }
   }
 ]
+```
 
 ### 6. modify-default-beta
 
 **6.1 If the field already exists-**
+
+```json
 {
   "client": {
     "name": "Sample Client",
@@ -497,15 +525,17 @@ when we transform a list object to a simples field or object, only the first ele
   }
 ]
 
-
 {
   "client" : {
     "name" : "Sample Client",
     "birthDate" : "20/10/2001"
   }
 }
+```
 
 **6.2 If the field doesn't exists-**
+
+```json
 {
   "client": {
     "name": "Sample Client",
@@ -531,11 +561,13 @@ when we transform a list object to a simples field or object, only the first ele
     "city" : "Indore"
   }
 }
+```
 
-7. modify-overwrite-beta 
+### 7. modify-overwrite-beta 
 
 **7.1 If the field already exists**
 
+```json
 {
   "client": {
     "name": "Sample Client",
@@ -561,9 +593,11 @@ when we transform a list object to a simples field or object, only the first ele
     "birthDate" : "20/10/2001"
   }
 }
+```
 
 **7.2 If the field doesn't exist**
 
+```json
 {
   "client": {
     "name": "Sample Client",
@@ -582,7 +616,6 @@ when we transform a list object to a simples field or object, only the first ele
   }
 ]
 
-
 {
   "client" : {
     "name" : "Sample Client",
@@ -590,20 +623,23 @@ when we transform a list object to a simples field or object, only the first ele
     "city" : "Indore"
   }
 }
+```
 
-Four different cases- 
-----------------------------------------------------------------------------------
-                            **modify-default-beta**    **modify-overwrite-beta**
-**Field already exists**    No effect                    Field value gets changed
-**Field doesn't exists**    New field added              New field added
-----------------------------------------------------------------------------------
+**Four different cases-**  
+  
+```java    
+                              modify-default-beta     modify-overwrite-beta
+Field already exists          No effect               Field value gets changed
+Field doesn't exists          New field added         New field added 
+```
 
-modify-overwrite-beta also allows us to apply functions to our JSON.
-**1. String-** toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad
-**2. Number-** min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound
-**3. Type-** toInteger, toDouble, ,toLong, toBoolean, toString, recursivelySquashNulls
-**4. List-** firstElement, lastElement, toList, sort
+**modify-overwrite-beta also allows us to apply functions to our JSON**         
+**1. String-** toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad   
+**2. Number-** min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound   
+**3. Type-** toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls  
+**4. List-** firstElement, lastElement, toList, sort    
 
+```json
 {
   "STRING": {
     "product": "Product A",
@@ -726,8 +762,244 @@ modify-overwrite-beta also allows us to apply functions to our JSON.
     "orderedArray": [ "a", "c", "m", "t" ]
   }
 }
+```
 
-## Wildcards-
+## Wildcards
+Using wildcards, you can leverage the fact that you know, not just the data and its immediate key, but the whole input path to that data.      
+
+### 1. &
+Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+
+Usage: RHS
+Operation: shift
+
+```json
+{
+  "name": "Client Example",
+  "email": "client-example@email.com"
+}
+
+{
+  "client": {
+    "name": "Client Example",
+    "email": "client-example@email.com"
+  }
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "client.&",
+      "email": "client.&"
+    }
+  }
+]
+```
+
+### 2. *
+References all fields and objects in a JSON without having to make their names explicit in the transformation.
+
+Usage: LHS
+Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta
+
+```json
+{
+  "name": "Customer Example",
+  "email": "cliente-exemplo@email.com",
+  "document": "1234567890",
+  "birthDate": "10/31/1990",
+  "address": "Customer Example Street"
+}
+
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "client-example@email.com",
+    "document": "1234567890",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "customer.&",
+      "document": "customer.ssn"
+    }
+  }
+]
+```
+
+### 3. @
+References the value of a field or object contained in the input JSON.
+
+Usage: LHS or RHS
+Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-beta (RHS)
+
+{  
+    "product": {    
+        "code": "123-ABC"  
+    }
+}
+
+{  
+    "key": "code",  
+    "value": "123-ABC"
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+
+### 4. $
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+```json
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+```
+
+### 5. #
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+Usage: LHS e RHS
+Operations: shift
+
+LHS-
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "weight": 25 
+  } 
+}
+
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "category": "CATEG-1", 
+    "weight": 25 
+  } 
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#DEFAULT-CATEGORY": "product.category"
+      }
+    }
+  }
+]
+
+RHS-
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "price": 10
+    },
+    {
+      "code": "PROD-B",
+      "price": 20
+    }
+  ]
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {                      <- level 2 
+        "*": {                           <- level 1    
+          "code": "products[#2].&",      <- level 0
+
+          "value": "products[#2].price"  <- level 0 
+        }
+      }
+    }
+  }
+]
+
+### 6. |
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+Operations: shift
+
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+
+
+
+
 
 
 
