@@ -770,8 +770,8 @@ Using wildcards, you can leverage the fact that you know, not just the data and 
 ### 1. &
 Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
 
-Usage: RHS
-Operation: shift
+Usage: RHS   
+Operation: shift  
 
 ```json
 {
@@ -800,8 +800,8 @@ Operation: shift
 ### 2. *
 References all fields and objects in a JSON without having to make their names explicit in the transformation.
 
-Usage: LHS
-Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta
+Usage: LHS    
+Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-beta  
 
 ```json
 {
@@ -836,9 +836,10 @@ Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-be
 ### 3. @
 References the value of a field or object contained in the input JSON.
 
-Usage: LHS or RHS
-Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-beta (RHS)
+Usage: LHS or RHS   
+Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-beta (RHS)  
 
+```json
 {  
     "product": {    
         "code": "123-ABC"  
@@ -858,12 +859,13 @@ Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-bet
     }
   }
 ]
+```
 
 ### 4. $
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
-Usage: LHS
-Operations: shift
+Usage: LHS   
+Operations: shift  
 
 ```json
 {
@@ -902,10 +904,11 @@ Operations: shift
 If used in LHS, it has the function of entering values ​​manually in the output JSON.
 In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
-Usage: LHS e RHS
-Operations: shift
+Usage: LHS, RHS   
+Operations: shift  
 
 LHS-
+```json
 { 
   "product": { 
     "name": "Product Example", 
@@ -934,8 +937,10 @@ LHS-
     }
   }
 ]
+```
 
 RHS-
+```json
 {
   "products": [
     {
@@ -976,13 +981,15 @@ RHS-
     }
   }
 ]
+```
 
 ### 6. |
 It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
 
-Usage: LHS
-Operations: shift
+Usage: LHS   
+Operations: shift  
 
+```json
 {
   "customer": {
     "fullName": "Customer Example",
@@ -996,6 +1003,20 @@ Operations: shift
     "email": "customer-example@email.com"
   }
 }
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.name",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+
 
 
 
