@@ -871,7 +871,7 @@ Field doesn't exists          New field added         New field added
 ## Wildcards
 Using wildcards, you can leverage the fact that you know, not just the data and its immediate key, but the whole input path to that data.      
 
-### 1. &
+### 1. '&'
 * Uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
 
 Usage: RHS   
@@ -956,7 +956,7 @@ Operation: shift
 
 
 
-### 2. *
+### 2. '*'
 * References all fields and objects in a JSON without having to make their names explicit in the transformation.
 
 Usage: LHS    
@@ -1019,7 +1019,7 @@ Operations: shift, remove, cardinality, modify-default-beta, modify-overwrite-be
 }
 ```
 
-### 3. @
+### 3. '@'
 References the value of a field or object contained in the input JSON.
 
 Usage: LHS or RHS   
@@ -1047,7 +1047,7 @@ Operations: shift (LHS e RHS), modify-overwrite-beta (RHS), modify-overwrite-bet
 ]
 ```
 
-### 4. $
+### 4. '$'
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
 Usage: LHS   
@@ -1164,7 +1164,7 @@ RHS-
 ]
 ```
 
-### 6. |
+### 6. '|'
 It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
 
 Usage: LHS   
