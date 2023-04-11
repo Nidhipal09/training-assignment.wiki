@@ -192,7 +192,7 @@ null
 }
 ```
 
-**1.3 Playing with arrays**
+**1.3 Playing with arrays**     
 **1.3.1 Array in the input JSON- Array to Map**
 
 Shiftr treats JSON arrays in the input data as Maps with numeric keys. So on transformation array gets converted to a map.
