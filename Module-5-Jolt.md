@@ -166,7 +166,7 @@ Navigate to the Json structure to the field or object we want to get value and t
 null
 ```
 
-**1.2.1 Existing field is used with the non-existing field in the spec**
+**1.2.2 Existing field is used with the non-existing field in the spec**
 
 ```json
 {
@@ -192,6 +192,110 @@ null
 }
 ```
 
+**1.3 Playing with arrays**
+**1.3.1 Array in the input JSON- Array to Map**
+
+Shiftr treats JSON arrays in the input data as Maps with numeric keys. So on transformation array gets converted to a map.
+
+```json
+{
+  "a": [
+    "p",
+    "q"
+  ]
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a": {
+        "0": "ap",
+        "1": "aq"
+      }
+    }
+  }
+]
+
+{
+  "ap" : "p",
+  "aq" : "q"
+}
+```
+
+**1.3.2 Map to Array of Map**
+
+```json
+{
+  "a-b": "p",
+  "a-c": "q"
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a-b": "R[1].ap",
+      "a-c": "R[1].aq"
+    }
+  }
+]
+
+{
+  "R" : [ null, {
+    "ap" : "p",
+    "aq" : "q"
+  } ]
+}
+```
+
+**1.3.3 Array in the spec to replace a field with multiple values**
+
+```json
+{
+  "a": 10
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a": ["p", "q", "r"]
+    }
+  }
+]
+
+{
+  "p" : 10,
+  "q" : 10,
+  "r" : 10
+}
+```
+
+**1.3.4 Implicit Array creation- multiple fields are assigned the same value in the spec**
+
+```json
+{
+  "a": 10,
+  "b": 20
+}
+
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "a": "p",
+      "b": "p"
+    }
+  }
+]
+
+{
+  "p" : [ 10, 20 ]
+}
+
+```
+  
 ### 2. default
 Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
 
