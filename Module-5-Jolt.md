@@ -1086,7 +1086,7 @@ Operations: shift
 ]
 ```
 
-### 5. #
+### 5. '#'
 If used in LHS, it has the function of entering values ​​manually in the output JSON.
 In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
