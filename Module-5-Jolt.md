@@ -138,8 +138,8 @@ Navigate to the Json structure to the field or object we want to get value and t
 ```
 
 **Note-**     
-*_Through the notation "." (dot), we are able to define levels in the new JSON that we want to create._    
-*_On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input_ 
+_*Through the notation "." (dot), we are able to define levels in the new JSON that we want to create._    
+_*On this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input_ 
 _JSON that is not used will be discarded. eg- birthDate_  
 
 **1.2 If the specified field doesn't exist**    
