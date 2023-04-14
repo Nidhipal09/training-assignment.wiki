@@ -51,6 +51,7 @@ Streaming JsonPath processor dedicated to processing big and complicated JSON da
 2. The transform process will create and discard a lot of objects, so the **garbage collector will have work to do**.
 3. The working of Jolt involves **many Java dependencies**. In case, if there is any flaw in those dependencies, it would reflect in Jolt as well.
 4. **Error messages are not descriptive** on Jolt Demo app.
+5. No stable release.
 
 ### Specification
 ```json
