@@ -1199,6 +1199,14 @@ Operations: shift
 ]
 ```
 
+| WildCard | LHS                                                           | RHS                                                          | Operations                                                                                 |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `*`      | It is used to loop over an array of objects or map of objects | ❌                                                           | `shift`, `remove`, `cardinality`, `modify-default-beta`, `modify-overwrite-beta`,`default` |
+| `$`      | It selects keys also used with `*` to match pattern           | ❌                                                           | `shift`                                                                                   |
+| `&`      | It is  used to selecting subparts of a key when used with `*` | It is used to specify key name instead of explicitly writing | `shift`,`modify-default-beta`, `modify-overwrite-beta`                                     |
+| `@`      | Select the key of each value when used with `*`               | Used to get value                                            | `shift` (LHS and RHS), `modify-overwrite-beta` (RHS) and `modify-overwrite-beta` (RHS).    |
+| `#`      | Used to apply default value or constant value                 | only valid in the context of arrays                          | `shift`                                                                                    |
+| `\|`     | Match multiple input keys                                     | ❌                                                           | `shift`                                                                                    |
 
 
 
