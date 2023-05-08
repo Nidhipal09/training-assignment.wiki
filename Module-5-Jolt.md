@@ -28,7 +28,7 @@ An **open-source JSON to JSON transformation library** written in **Java** devel
 
 * Provides a set of transforms, that can be "chained" together to form the overall JSON to JSON transform.
 * Changes the **structure** of JSON data, **not specific values** 
-* A **declarative** rather than **imperative** transform.
+* A **declarative** rather than an **imperative** transform.
 
 ## Data transformation from one format to another- without Jolt.
 1. JSON -> XML -> XSLT or STX -> XML -> JSON
