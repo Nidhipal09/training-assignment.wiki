@@ -97,7 +97,7 @@ refers to the right side of the transformation. All Json content after colon (:)
 
 1. &: uses the content of what is declared in the LHS to compose the structure of the output JSON.
 2. *: References all fields and objects in a JSON without having to make their names explicit in the transformation.
-3. @: References the value of a field or object contained in the input JSON.
+3. @: References the value of a field or object in the input JSON.
 4. $: References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 5. #: For LHS- enter values ​​manually in the output JSON. For RHS- to create lists. 
 6. |: References multiple fields or objects of an input JSON.
@@ -109,36 +109,40 @@ Navigate to the Json structure to the field or object we want to get value and t
 
 ```json
 {
-  "client": {
-    "name": "Sample Client",
+  "student": {
+    "name": "John doe",
     "birthDate": "20/10/2001",
-    "address": "Sample Client street, 123",
-    "country": "United States",
-    "number": "8888-8888"
+    "address": "123 Main St",
+    "city": "Anytown",
+    "number": "555-1234"
   }
 }
+```
 
+```json
 {
-  "customer" : {
-    "fullName" : "Sample Client",
+  "employee" : {
+    "fullName" : "John doe",
     "address" : {
-      "street" : "Sample Client street, 123",
-      "country" : "United States"
+      "street" : "123 Main St",
+      "city" : "Anytown"
     },
-    "phoneNumber" : "8888-8888",
-    "mobileNumber" : "8888-8888"
+    "mobileNumber" : "555-1234",
+    "phoneNumber" : "555-1234"
   }
 }
+```
 
+```json
 [
   {
     "operation": "shift",
     "spec": {
-      "client": {
-        "name": "customer.fullName",
-        "address": "customer.address.street",
-        "country": "customer.address.country",
-        "number": ["customer.phoneNumber", "customer.mobileNumber"]
+      "student": {
+        "name": "employee.fullName",
+        "address": "employee.address.street",
+        "city": "employee.address.city",
+        "number": ["employee.mobileNumber", "employee.phoneNumber"]
       }
     }
   }
