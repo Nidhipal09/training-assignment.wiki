@@ -35,7 +35,7 @@ An **open-source JSON to JSON transformation library** written in **Java** devel
 
 ## Alternatives to Jolt-
 ### 1. jq 
-Command-line JSON processor   
+A command-line JSON processor.   
 jq is written in portable **C**, and it has **zero runtime dependencies**. You can download a single binary, scp it to a faraway machine of the same type, and expect it to work.
 
 ### 2. JsonPath 
@@ -64,7 +64,7 @@ Streaming JsonPath processor dedicated to processing big and complicated JSON da
 ```
 
 Where, 
-* **operation**- the type of transformation to be applied   
+* **operation**- the type of transformation to be applied.   
 * **spec**- path of input data (tree structure as displayed in input) and output data (tree structure in the form of dot-notation)    
 * _The "specification" for the transform is itself a JSON document with an array to allow chaining multiple operations in one go._   
 
@@ -85,13 +85,22 @@ refers to the right side of the transformation. All Json content after colon (:)
 
 ## Operations
 
-1. Shift: copies data from input to the output tree
+1. Shift: copies data from input to the output tree.
 2. Default: applies default values to the tree.
 3. Remove: removes data from the tree.
 4. Sort: sorts the values. 
 5. Cardinality: adjusts the cardinality of input data.
 6. Modify-default-beta: will assign a value to a field if it does not exist.
 7. Modify-overwrite-beta: will overwrite any value even if the field already exists.
+
+## Wildcards
+
+1. &: uses the content of what is declared in the LHS to compose the structure of the output JSON.
+2. *: References all fields and objects in a JSON without having to make their names explicit in the transformation.
+3. @: References the value of a field or object contained in the input JSON.
+4. $: References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+5. #: For LHS- enter values ​​manually in the output JSON. For RHS- to create lists. 
+6. |: References multiple fields or objects of an input JSON.
 
 ### 1. shift
 Navigate to the Json structure to the field or object we want to get value and then inform where this value should be placed in the output Json.
