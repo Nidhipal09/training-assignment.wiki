@@ -663,6 +663,7 @@ When we transform a list object to a simple field or object, only the first elem
 **5.1 A single object to list**
 
 ```json
+input
 {
   "products": {
     "name": "Product A",
@@ -670,7 +671,10 @@ When we transform a list object to a simple field or object, only the first elem
     "value": 10
   }
 }
+```
 
+```json
+output
 {
   "products": [
     {
@@ -681,6 +685,10 @@ When we transform a list object to a simple field or object, only the first elem
   ]
 }
 
+```
+
+```json
+spec
 [
   {
     "operation": "cardinality",
@@ -694,6 +702,7 @@ When we transform a list object to a simple field or object, only the first elem
 **5.2 List to a single object**
 
 ```json
+input
 {
   "products": [
     {
@@ -708,7 +717,10 @@ When we transform a list object to a simple field or object, only the first elem
     }
   ]
 }
+```
 
+```json
+output
 {
   "products": {
     "name": "Product A",
@@ -717,6 +729,10 @@ When we transform a list object to a simple field or object, only the first elem
   }
 }
 
+```
+
+```json
+spec
 [
   {
     "operation": "cardinality",
@@ -732,60 +748,70 @@ When we transform a list object to a simple field or object, only the first elem
 **6.1 If the field already exists-**
 
 ```json
+input
 {
   "client": {
-    "name": "Sample Client",
-    "birthDate": "20/10/2001"
+    "name": "John Smith"
   }
 }
+```
 
+```json
+output
+{
+  "client" : {
+    "name" : "John Smith"
+  }
+}
+```
+
+```json
+spec
 [
   {
     "operation": "modify-default-beta",
     "spec": {
       "client": {
-        "name": "client1"
+        "name": "John Doe"
       }
     }
   }
 ]
-
-{
-  "client" : {
-    "name" : "Sample Client",
-    "birthDate" : "20/10/2001"
-  }
-}
 ```
 
 **6.2 If the field doesn't exists-**
 
 ```json
+input
 {
   "client": {
-    "name": "Sample Client",
-    "birthDate": "20/10/2001"
+    "name": "John Smith"
   }
 }
+```
 
+```json
+output
+{
+  "client" : {
+    "name" : "John Smith",
+    "country" : "USA"
+  }
+}
+```
+
+```json
+spec
 [
   {
     "operation": "modify-default-beta",
     "spec": {
       "client": {
-        "city": "Indore"
+        "country" : "USA"
       }
     }
   }
 ]
-
-{
-  "client" : {
-    "name" : "Sample Client",
-    "birthDate" : "20/10/2001",
-    "city" : "Indore"
-  }
-}
 ```
 
 ### 7. modify-overwrite-beta 
@@ -793,200 +819,337 @@ When we transform a list object to a simple field or object, only the first elem
 **7.1 If the field already exists**
 
 ```json
+input
 {
   "client": {
-    "name": "Sample Client",
-    "birthDate": "20/10/2001"
+    "name": "John Smith"
   }
 }
+```
 
+```json
+output
+{
+  "client" : {
+    "name" : "John Doe"
+  }
+}
+```
+
+```json
+spec
 [
   {
     "operation": "modify-overwrite-beta",
     "spec": {
       "client": {
-        "name": "client1"
+        "name": "John Doe"
       }
     }
   }
 ]
-
-
-{
-  "client" : {
-    "name" : "client1",
-    "birthDate" : "20/10/2001"
-  }
-}
 ```
 
 **7.2 If the field doesn't exist**
 
 ```json
+input
 {
   "client": {
-    "name": "Sample Client",
-    "birthDate": "20/10/2001"
+    "name": "John Smith"
   }
 }
+```
 
+```json
+output
+{
+  "client" : {
+    "name" : "John Smith",
+    "country" : "USA"
+  }
+}
+```
+
+```json
+spec
 [
   {
     "operation": "modify-overwrite-beta",
     "spec": {
       "client": {
-        "city": "Indore"
+        "country" : "USA"
       }
     }
   }
 ]
-
-{
-  "client" : {
-    "name" : "Sample Client",
-    "birthDate" : "20/10/2001",
-    "city" : "Indore"
-  }
-}
 ```
 
 **Four different cases-**  
-  
-```java    
-                              modify-default-beta     modify-overwrite-beta
-Field already exists          No effect               Field value gets changed
-Field doesn't exists          New field added         New field added 
-```
+   
+|                            | modify-default-beta | modify-overwrite-beta   |
+|----------------------------|---------------------|-------------------------|
+|Field already exists        | No effect           | Field value gets changed|
+|Field doesn't exists        | New field added     | New field added         |
 
-**modify-overwrite-beta also allows us to apply functions to our JSON**         
-**1. String-** toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad   
-**2. Number-** min, max, abs, avg, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound   
-**3. Type-** toInteger, toDouble, toLong, toBoolean, toString, recursivelySquashNulls  
-**4. List-** firstElement, lastElement, toList, sort    
+
+**modify-default-beta and modify-overwrite-beta also allows us to apply functions to our JSON**         
+**1. String-** toLower, toUpper, concat, join, split, substring, trim, leftPad, rightPad, trim   
+**2. List-** min, max, avg, intSum, firstElement, lastElement, elementAt, toList, sort    
+**3. Number-** abs, intSum, doubleSum, longSum, intSubtract, doubleSubtract, longSubtract, divide, divideAndRound  
+**3. Type-** toInteger, toDouble, toLong, toBoolean, toString,
+**4. Object-** recursivelySquashNulls, squashNulls
+
+#### String functions-
 
 ```json
+input
 {
-  "STRING": {
-    "product": "Product A",
-    "company": "company a",
-    "value": "100",
-    "measureWithSpaces": "  10 meters "
-  },
-  "NUMBER": {
-    "array": [ 3, 5, 2, 7, 1 ],
-    "negativeValue": -100,
-    "positiveValue": 50
-  },
-  "TYPE": {
-    "value": 10.5,
-    "stringBoolean": "true",
-    "objectWithNull": {
-      "fielWithValue": "ABC",
-      "nullField": null
-    }
-  },
-  "LIST": {
-    "array": [ "c", "t", "m", "a" ],
-    "stringField": "123"
-  }
+  "product": "iPhone 14 Pro",
+  "company": "APPLE",
+  "address": "123 Main St, Anytown, CA",
+  "anyValue": "123",
+  "containsSpaces": "     223674   9939   "
 }
+```
 
+```json
+output
+{
+  "product" : "IPHONE 14 PRO",
+  "company" : "apple",
+  "address" : [ "123 Main St", "Anytown", "CA" ],
+  "anyValue" : "123",
+  "containsSpaces" : "     223674   9939   ",
+  "productAndCompany1" : "IPHONE 14 PRO, apple",
+  "productAndCompany2" : "IPHONE 14 PRO, apple",
+  "companySubstring" : "ppl",
+  "leftPaddedValue" : "999123",
+  "rightPaddedValue" : "123999",
+  "withoutSpaces" : "223674   9939"
+}
+```
+
+```json
+spec
 [
   {
     "operation": "modify-overwrite-beta",
     "spec": {
-      "STRING": {
-        "product": "=toLower(@(1,product))",
-        "company": "=toUpper(@(1,company))",
-        "product_company": "=concat(@(1,product),'_',@(1,company))",
-        "joinProductCompany": "=join(' - ',@(1,product),@(1,company))",
-        "splitProductCompany": "=split('[-]',@(1,joinProductCompany))",
-        "substringProduct": "=substring(@(1,product),0,4)",
-        "value": "=leftPad(@(1,value),6,'A')",
-        "measure": "=trim(@(1,measureWithSpaces))"
-      },
-      "NUMBER": {
-        "minArray": "=min(@(1,array))",
-        "maxArray": "=max(@(1,array))",
-        "absoluteValue": "=abs(@(1,negativeValue))",
-        "averageArray": "=avg(@(1,array))",
-        "sumArray": "=intSum(@(1,array))",
-        "subtrArray": "=intSubtract(@(1,positiveValue), 20)",
-        "division": "=divide(@(1,positiveValue),2)",
-        "divisionRound": "=divideAndRound(3,@(1,positiveValue),3)"
-      },
-      "TYPE": {
-        "integerValue": "=toInteger(@(1,value))",
-        "booleano": "=toBoolean(@(1,stringBoolean))",
-        "stringValue": "=toString(@(1,value))",
-        "stringBoolean": "=size",
-        "objectWithNull": "=recursivelySquashNulls"
-      },
-      "LIST": {
-        "arrayFirstItem": "=firstElement(@(1,array))",
-        "arrayLastItem": "=lastElement(@(1,array))",
-        "arrayElement": "=elementAt(@(1,array),2)",
-        "fieldToList": "=toList(@(1,stringField))",
-        "orderedArray": "=sort(@(1,array))"
-      }
+      "product": "=toUpper(@(1,product))",
+      "company": "=toLower(@(1,company))",
+      "productAndCompany1": "=concat(@(1,product),', ', @(1,company))",
+      "productAndCompany2": "=join(', ' , @(1,product), @(1,company))",
+      "address": "=split(', ', @(1,address))",
+      "companySubstring": "=substring(@(1,company), 1, 4)",
+      "leftPaddedValue": "=leftPad(@(1,anyValue), 6, '9')",
+      "rightPaddedValue": "=rightPad(@(1,anyValue), 6, '9')",
+      "withoutSpaces": "=trim(@(1,containsSpaces))"
     }
   }
 ]
+```
 
+#### List functions-
+
+```json
+input
 {
-  "STRING": {
-    "product": "product a",
-    "company": "COMPANY A",
-    "value": "AAA100",
-    "measureWithSpaces": "  10 meters ",
-    "product_company": "product a_COMPANY A",
-    "joinProductCompany": "product a - COMPANY A",
-    "splitProductCompany": [
-      "product a ",
-      " COMPANY A"
-    ],
-    "substringProduct": "prod",
-    "measure": "10 meters"
+  "nums": [
+    99,
+    22,
+    11,
+    88
+  ],
+  "strings": [
+    "c",
+    "a"
+  ],
+  "x": 100
+}
+```
+
+```json
+output
+{
+  "nums" : [ 99, 22, 11, 88 ],
+  "strings" : [ "c", "a" ],
+  "x" : 100,
+  "minElement" : 11,
+  "maxElement" : 99,
+  "arraySum" : 220,
+  "arrayAvg" : 55.0,
+  "arrayFirstElement" : 99,
+  "arrayLastElement" : 88,
+  "specificElement" : 11,
+  "numsSortedArray" : [ 11, 22, 88, 99 ],
+  "stringsSortedArray" : [ "a", "c" ],
+  "fieldToList" : [ 100 ]
+}
+```
+
+```json
+spec
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "minElement": "=min(@(1,nums))",
+      "maxElement": "=max(@(1,nums))",
+      "arraySum": "=intSum(@(1,nums))",
+      "arrayAvg": "=avg(@(1,nums))",
+      "arrayFirstElement": "=firstElement(@(1,nums))",
+      "arrayLastElement": "=lastElement(@(1,nums))",
+      "specificElement": "=elementAt(2, @(1,nums))",
+      "numsSortedArray": "=sort(@(1,nums))",
+      "stringsSortedArray": "=sort(@(1,strings))",
+      "fieldToList": "=toList(@(1,x))"
+    }
+  }
+]
+```
+
+#### Number functions-
+
+```json
+input
+{
+  "a": 50,
+  "b": -10
+}
+```
+
+```json
+output
+{
+  "a" : 50,
+  "b" : 10,
+  "sum" : 60,
+  "difference" : 40,
+  "division" : 5.0,
+  "divideAndRound" : 16.67,
+  "sum1" : 51,
+  "sum2" : 51.9
+}
+
+```
+
+```json
+spec
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "b": "=abs(@(1,b))",
+      "sum": "=intSum(@(1,a),@(1,b))",
+      "sum1": "=intSum(@(1,a), 1.9)",
+      "sum2": "=doubleSum(@(1,a), 1.9)",
+      "difference": "=intSubtract(@(1,a), @(1,b))",
+      "division": "=divide(@(1,a), @(1,b))",
+      "divideAndRound": "=divideAndRound(2, @(1,a), 3)"
+    }
+  }
+]
+```
+
+#### Type functions-
+
+```json
+input
+{
+  "a": "100",
+  "b": 200,
+  "c": "true",
+  "d": "89.98",
+  "e": 89.98
+}
+```
+
+```json
+output
+{
+  "a" : 100,
+  "b" : "200",
+  "c" : true,
+  "d" : "89.98",
+  "e" : 89.98,
+  "x" : 100.0,
+  "y" : 89,
+  "z" : 89
+}
+```
+
+```json
+spec
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "a": "=toInteger(@(1,a))",
+      "b": "=toString(@(1,b))",
+      "c": "=toBoolean(@(1,c))",
+      "x": "=toDouble(@(1,a))",
+      "y": "=toInteger(@(1,d))",
+      "z": "=toInteger(@(1,e))"
+    }
+  }
+]
+``` 
+
+#### Object functions-
+
+```json
+input
+{
+  "a": {
+    "p": "x",
+    "q": null,
+    "r": {
+      "rp": "y",
+      "rq": null
+    }
   },
-  "NUMBER": {
-    "array": [ 3, 5, 2, 7, 1 ],
-    "negativeValue": -100,
-    "positiveValue": 50,
-    "minArray": 1,
-    "maxArray": 7,
-    "absoluteValue": 100,
-    "averageArray": 3.6,
-    "sumArray": 18,
-    "subtrArray": 30,
-    "division": 25,
-    "divisionRound": 16.667
-  },
-  "TYPE": {
-    "value": 10.5,
-    "stringBoolean": 4,
-    "objectWithNull": {
-      "fielWithValue": "ABC"
-    },
-    "integerValue": 10,
-    "booleano": true,
-    "stringValue": "10.5"
-  },
-  "LIST": {
-    "array": [
-      "c",
-      "t",
-      "m",
-      "a"
-    ],
-    "stringField": "123",
-    "arrayFirstItem": "c",
-    "arrayLastItem": "a",
-    "fieldToList": [
-      "123"
-    ],
-    "orderedArray": [ "a", "c", "m", "t" ]
+  "b": {
+    "p": "x",
+    "q": null,
+    "r": {
+      "rp": "y",
+      "rq": null
+    }
   }
 }
+```
+
+```json
+output
+{
+  "a" : {
+    "p" : "x",
+    "r" : {
+      "rp" : "y"
+    }
+  },
+  "b" : {
+    "p" : "x",
+    "r" : {
+      "rp" : "y",
+      "rq" : null
+    }
+  }
+}
+```
+
+```json
+spec
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "a": "=recursivelySquashNulls",
+      "b": "=squashNulls"
+    }
+  }
+]
 ```
 
 ## Wildcards
