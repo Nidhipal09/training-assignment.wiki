@@ -1,6 +1,6 @@
 # JSON- JavaScript Object Notation
 * A text format for storing and transporting data   
-* A lightweight data exchange format  
+* A data exchange format  
 * language independent  
 
 _The JSON format is syntactically similar to the code for creating JavaScript objects._
