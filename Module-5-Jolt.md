@@ -33,7 +33,6 @@ An **open-source JSON to JSON transformation library** written in **Java** devel
 
 ## Data transformation from one format to another- without Jolt.
 1. JSON -> XML -> XSLT or STX -> XML -> JSON
-2. There is another approach where you work backward from the output format to the input, which is complex for any non-trivial transform. Eg, the structure of your template will be dictated by the output JSON format, and you will end up coding a parallel tree walk of the input data and the output format in your template. Jolt works forward from the input data to the output format, which is simpler and does the parallel tree walk for you.
 
 ## Alternatives to Jolt-
 ### 1. jq 
@@ -85,7 +84,7 @@ refers to the right side of the transformation. All Json content after colon (:)
 }
 ```
 
-## Operators
+## Operations
 
 1. Shift: copies data from input to the output tree
 2. Default: applies default values to the tree.
