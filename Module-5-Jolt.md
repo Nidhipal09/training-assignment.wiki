@@ -105,9 +105,10 @@ refers to the right side of the transformation. All Json content after colon (:)
 ### 1. shift
 Navigate to the Json structure to the field or object we want to get value and then inform where this value should be placed in the output Json.
 
-**1.1 If the specified field exists**
+**1.1 If the specified fields exists**
 
 ```json
+input 
 {
   "student": {
     "name": "John doe",
@@ -120,6 +121,7 @@ Navigate to the Json structure to the field or object we want to get value and t
 ```
 
 ```json
+output 
 {
   "employee" : {
     "fullName" : "John doe",
@@ -134,6 +136,7 @@ Navigate to the Json structure to the field or object we want to get value and t
 ```
 
 ```json
+spec
 [
   {
     "operation": "shift",
@@ -150,43 +153,31 @@ Navigate to the Json structure to the field or object we want to get value and t
 ```
 
 **Note-**     
-* _Through the notation "." (dot), we are able to define levels in the new JSON that we want to create._
+* _Through the notation "." (dot), we are able to define levels in the new output JSON that we want to create._
 * _In this operation, only the fields that are manipulated in the transformation will be considered, so any data in the input_
 _JSON that is not used will be discarded. eg- birthDate_  
+* _We are able to put the same value to multiple destinations with the help of an array. eg- "number" is put into two fields "mobileNumber" and "phoneNumber"._
 
-**1.2 If the specified field doesn't exist**    
-**1.2.1 Only non-existing field is used in the spec**
+**1.2 If the specified field doesn't exist**
 
 ```json
+input 
 {
   "client": {
     "name": "Sample Client"
   }
 }
-
-[
-  {
-    "operation": "shift",
-    "spec": {
-      "client": {
-        "id": "client_id"
-      }
-    }
-  }
-]
-
-null
 ```
 
-**1.2.2 Existing field is used with the non-existing field in the spec**
+```json
+output
+{
+  "fullName" : "Sample Client"
+}
+```
 
 ```json
-{
-  "client": {
-    "name": "Sample Client"
-  }
-}
-
+spec
 [
   {
     "operation": "shift",
@@ -198,76 +189,129 @@ null
     }
   }
 ]
-
-{
-  "fullName" : "Sample Client"
-}
 ```
 
 **1.3 Playing with arrays**     
 **1.3.1 Array in the input JSON- Array to Map**
 
-Shiftr treats JSON arrays in the input data as Maps with numeric keys. So on transformation array gets converted to a map.
+Shift treats JSON arrays in the input data as Maps with numeric keys. So on transformation array gets converted to a map.
 
 ```json
+input
 {
   "a": [
     "p",
     "q"
   ]
 }
+```
 
+```json
+output
+{
+  "a_0" : "p",
+  "a_1" : "q"
+}
+```
+
+```json
+spec
 [
   {
     "operation": "shift",
     "spec": {
       "a": {
-        "0": "ap",
-        "1": "aq"
+        "*": "&1_&"
       }
     }
   }
 ]
-
-{
-  "ap" : "p",
-  "aq" : "q"
-}
 ```
 
 **1.3.2 Map to Array of Map**
 
 ```json
+input
 {
-  "a-b": "p",
-  "a-c": "q"
+  "p": "x",
+  "q": "y"
 }
+```
 
-[
-  {
-    "operation": "shift",
-    "spec": {
-      "a-b": "R[1].ap",
-      "a-c": "R[1].aq"
-    }
-  }
-]
-
+```json
+output
 {
-  "R" : [ null, {
-    "ap" : "p",
-    "aq" : "q"
+  "R" : [ {
+    "p" : "x"
+  }, {
+    "q" : "y"
   } ]
 }
 ```
 
-**1.3.3 Array in the spec to replace a field with multiple values**
+```json
+spec
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "R[].&"
+    }
+  }
+]
+```
+
+another use- 
+```json
+input
+{
+  "p": "x",
+  "q": "y"
+}
+```
 
 ```json
+output
+{
+  "R" : [ null, null, {
+    "p" : "x",
+    "q" : "y"
+  } ]
+}
+```
+
+```json
+spec
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "R[2].&"
+    }
+  }
+]
+```
+
+**1.3.3 Array in the spec to place the same value to multiple destinations**
+
+```json
+input
 {
   "a": 10
 }
+```
 
+```json
+output
+{
+  "p" : 10,
+  "q" : 10,
+  "r" : 10
+}
+```
+
+```json
+spec
 [
   {
     "operation": "shift",
@@ -276,22 +320,27 @@ Shiftr treats JSON arrays in the input data as Maps with numeric keys. So on tra
     }
   }
 ]
-
-{
-  "p" : 10,
-  "q" : 10,
-  "r" : 10
-}
 ```
 
 **1.3.4 Implicit Array creation- multiple fields are assigned the same value in the spec**
 
 ```json
+input
 {
   "a": 10,
   "b": 20
 }
+```
 
+```json
+output
+{
+  "p" : [ 10, 20 ]
+}
+```
+
+```json
+spec
 [
   {
     "operation": "shift",
@@ -301,32 +350,34 @@ Shiftr treats JSON arrays in the input data as Maps with numeric keys. So on tra
     }
   }
 ]
-
-{
-  "p" : [ 10, 20 ]
-}
-
 ```
   
 ### 2. default
-Its use consists in navigating the JSON structure to the desired level and inserting the field or object with its respective value.
+Navigate the JSON structure to the desired level and insert a new field or object with its respective value.
 
 **2.1 If the specified field doesn't exist- create a new field**
 
 ```json
-{
-  "costumer": {
-    "name": "Costumer Default"
-  }
-}
-
+input
 {
   "customer": {
-    "name": "Costumer Default",
+    "name": "John Smith"
+  }
+}
+```
+
+```json
+output
+{
+  "customer": {
+    "name": "John Smith",
     "birthDate": "01/01/1970"
   }
 }
+```
 
+```json
+spec
 [  
   {
     "operation": "default",
@@ -339,16 +390,32 @@ Its use consists in navigating the JSON structure to the desired level and inser
 ]
 ```
 
-**2.2 If the specified field doesn't exist- create a new object**
+**2.2 If the specified object doesn't exist- create a new object**
 
 ```json
+input
 {
   "customer": {
-    "name": "Costumer Default"
+    "name": "John Smith"
   }
 }
+```
 
-[
+```json
+output
+{
+  "customer": {
+    "name": "John Smith",
+    "order" : {
+      "id" : "90"
+    }
+  }
+}
+```
+
+```json
+spec
+[  
   {
     "operation": "default",
     "spec": {
@@ -360,64 +427,67 @@ Its use consists in navigating the JSON structure to the desired level and inser
     }
   }
 ]
+```
 
+**2.3 If the specified field already exists- no effect**
+
+```json
+input
 {
-  "customer" : {
-    "name" : "Costumer Default",
-    "order" : {
-      "id" : "90"
-    }
+  "customer": {
+    "name": "John Smith"
   }
 }
 ```
 
-**2.3 If the specified field already exists**
-
 ```json
+output
 {
   "customer": {
-    "name": "Costumer Default"
+    "name": "John Smith"
   }
 }
+```
 
-[
+```json
+spec
+[  
   {
     "operation": "default",
     "spec": {
       "customer": {
-        "name": "customer1"
+        "name": "John Doe"
       }
     }
   }
 ]
+```
 
+### 3. remove
+
+Navigate the input JSON structure to the desired level and inform the field to be removed.
+
+```json
+input
 {
-  "customer" : {
-    "name" : "Costumer Default"
+  "customer": {
+    "name": "John Smith",
+    "birthDate": "01/01/1970"
   }
 }
 ```
 
-In case of the field declared in the transformation already exists in the input JSON, the transformation will have no effect.
-
-### 3. remove
-
-Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
-
 ```json
+output
 {
   "customer": {
-    "name": "Costumer Default",
-    "birthDate": "01/01/1970"
+    "name": "John Smith"
   }
 }
+```
 
-{
-  "costumer": {
-    "name": "Costumer Default"
-  }
-}
-
+```json
+spec
 [
   {
     "operation": "remove",
@@ -432,7 +502,7 @@ Its use consists in navigating the input JSON structure to the desired level and
 
 ### 4. sort
 
-sort fields and objects in a JSON in alphabetical order.
+sort fields and objects keys in alphabetical order.
 
 **4.1 If only text keys are present**
 
