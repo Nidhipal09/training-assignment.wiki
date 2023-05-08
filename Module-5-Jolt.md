@@ -502,29 +502,45 @@ spec
 
 ### 4. sort
 
-sort fields and objects keys in alphabetical order.
+sort fields and objects in alphabetical order and on the basis of ASCII value.
 
 **4.1 If only text keys are present**
 
 ```json
+input
 {
   "employee": {
-    "phone": "9 9999-9999",
-    "name": "Employee Sort",
+    "phone": "9999-9999",
+    "name": "John Smith",
     "birthDate": "01/01/1980",
-    "role": "JOLT Analyst"
+    "role": "Data Analyst",
+    "address": {
+      "state": "CA",
+      "city": "Anytown"
+    }
+  }
+}
+```
+
+```json
+output
+{
+  "employee" : {
+    "address" : {
+      "city" : "Anytown",
+      "state" : "CA"
+    },
+    "birthDate" : "01/01/1980",
+    "name" : "John Smith",
+    "phone" : "9999-9999",
+    "role" : "Data Analyst"
   }
 }
 
-{
-  "employee": {
-    "birthDate": "01/01/1980",
-    "name": "Employee Sort",
-    "phone": "9 9999-9999",
-    "role": "JOLT Analyst"
-  }
-}
+```
 
+```json
+spec
 [
   {
     "operation": "sort"
@@ -535,6 +551,7 @@ sort fields and objects keys in alphabetical order.
 **4.2 If only number keys are present**
 
 ```json
+input
 {
   "customer": {
     "1": "a",
@@ -544,13 +561,10 @@ sort fields and objects keys in alphabetical order.
     "112": "d"
   }
 }
+```
 
-[
-  {
-    "operation": "sort"
-  }
-]
-
+```json
+output
 {
   "customer" : {
     "1" : "a",
@@ -560,11 +574,22 @@ sort fields and objects keys in alphabetical order.
     "20" : "e"
   }
 }
+
+```
+
+```json
+spec
+[
+  {
+    "operation": "sort"
+  }
+]
 ```
 
 **4.3 If both text and number keys are present**
 
 ```json
+input
 {
   "customer": {
     "1": "a",
@@ -574,13 +599,10 @@ sort fields and objects keys in alphabetical order.
     "name": "customer1"
   }
 }
+```
 
-[
-  {
-    "operation": "sort"
-  }
-]
-
+```json
+output
 {
   "customer" : {
     "1" : "a",
@@ -590,35 +612,52 @@ sort fields and objects keys in alphabetical order.
     "name" : "customer1"
   }
 }
+
 ```
 
-**4.4 Presence of special characters (@,~,#,$,%,&,*) in the key- They are moved to the top**
-
 ```json
+spec
+[
+  {
+    "operation": "sort"
+  }
+]
+```
+
+**4.4 Presence of special characters (~,!,#,$,%,&,*,+,-,/) in the key- They are moved to the top**
+```json
+input
 {
   "customer": {
     "1": "a",
     "~2": "c"
   }
 }
+```
 
-[
-  {
-    "operation": "sort"
-  }
-]
-
+```json
+output
 {
   "customer" : {
     "~2" : "c",
     "1" : "a"
   }
 }
+
+```
+
+```json
+spec
+[
+  {
+    "operation": "sort"
+  }
+]
 ```
 
 ### 5. cardinality
 
-Used to transform simple **fields and objects into lists objects and vice-versa**.         
+Used to transform **simple fields and objects into lists objects and vice-versa**.         
 When we transform a list object to a simple field or object, only the first element of the list will be considered.
 
 **5.1 A single object to list**
