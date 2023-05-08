@@ -28,7 +28,6 @@ An **open-source JSON to JSON transformation library** written in **Java** devel
 
 * Provides a set of transforms, that can be "chained" together to form the overall JSON to JSON transform.
 * Changes the **structure** of JSON data, **not specific values** 
-* Consumes and produces "hydrated" (an object loaded with data) JSON: **in-memory tree of Maps, Lists, Strings,** etc. 
 * A **declarative** rather than **imperative** transform.
 
 ## Data transformation from one format to another- without Jolt.
@@ -36,7 +35,7 @@ An **open-source JSON to JSON transformation library** written in **Java** devel
 
 ## Alternatives to Jolt-
 ### 1. jq 
-command-line JSON processor
+Command-line JSON processor   
 jq is written in portable **C**, and it has **zero runtime dependencies**. You can download a single binary, scp it to a faraway machine of the same type, and expect it to work.
 
 ### 2. JsonPath 
